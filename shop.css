@@ -1,0 +1,64 @@
+.coin{display:inline-grid;place-items:center;flex:none;width:1.27em;height:1.27em;background:#ffbc31;border-radius:50%}
+.coin:before{content:"";width:63%;height:63%;background:#fff6d7;clip-path:polygon(50% 0,65% 33%,100% 38%,74% 63%,82% 100%,50% 82%,18% 100%,26% 63%,0 38%,35% 33%)}
+#wallet,.balance,.reward{display:flex;align-items:center;gap:8px;background:#fff5d5;border:1px solid #ffdf8c;color:#814600;border-radius:30px;padding:8px 14px;width:max-content}
+#wallet{font-size:17px;min-width:70px}
+.prize{display:flex;gap:6px;align-items:center;color:#865000;font-size:14px;margin-top:5px}
+.paid{color:#137442}
+.quest{padding:14px 0}
+.reward{border-radius:14px;width:100%;margin-bottom:12px}
+.reward small{display:block}
+.store{width:min(620px,96vw);max-height:94dvh;padding:24px}
+.store .balance{position:absolute;top:19px;right:62px;font-size:15px}
+.store .close{top:26px}
+.shopnote{margin:16px 0;color:#466456}
+.tabs{display:flex;gap:3px;border-radius:14px;background:#f0f4f2;padding:5px;margin-bottom:14px}
+.tabs button{flex:1;padding:9px 1px;font-size:15px;border-radius:10px}
+.tabs [aria-pressed=true]{background:white;box-shadow:0 2px 4px #193c311c;color:#147443}
+.catalog{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.product{border-radius:16px;border:2px solid var(--line);padding:10px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:7px}
+.product.active{border-color:var(--accent)}
+.product strong{font-size:16px}
+.product button{color:white;background:#167a43;border-radius:11px;gap:6px;padding:8px 11px;font-size:14px;min-height:35px}
+.product button:disabled{color:#55655d;background:#edf1ef;cursor:default;transform:none}
+.active button:disabled{background:var(--soft);color:#183830}
+.product small{grid-column:1/-1;color:#55655d;font-size:13px}
+.sample{grid-column:1/-1;height:82px;border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.sample svg{height:100%}
+.palette{align-content:center;background:var(--b);display:grid;grid-template-columns:46% 30%;grid-template-rows:24px 24px;gap:7px}
+.palette i{border-radius:7px;background:white;box-shadow:0 3px 0 #0001;height:100%}
+.palette i:first-child{grid-row:span 2;background:var(--a)}
+.mascot{background:#f2f7f3}
+.mascot img{height:92%}
+.receipt{text-align:center;color:#17673c;margin-top:10px}
+.receipt:empty{display:none}
+.hero,.tools img{filter:hue-rotate(var(--skin))}
+.sample[data-trail=dots]{background:radial-gradient(#d3e7dc 1.5px,transparent 2px) center/15px 15px,#f7fcf7;color:#57aa7b}
+[data-trail=graph] .map,.sample[data-trail=graph]{background:linear-gradient(#cfe2f1 1px,transparent 1px),linear-gradient(90deg,#cfe2f1 1px,transparent 1px),#f2faff;background-size:23px 23px;color:#4283bd}
+[data-trail=stars] .map,.sample[data-trail=stars]{background:radial-gradient(circle at 20% 40%,#e2edff 1px,transparent 1.6px) 0 0/63px 73px,radial-gradient(circle at 73% 66%,#ddccff 1px,transparent 2px) 0 0/93px 99px,linear-gradient(145deg,#192844,#47356d);color:#ffdf73}
+[data-trail=honey] .map,.sample[data-trail=honey]{background:#fff8dc url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='60'%3E%3Cpath d='M0 0L26 15V45L0 60M26 15L52 0M26 45L52 60' stroke='%23f7e5aa' fill='none'/%3E%3C/svg%3E");color:#ce8422}
+@media(max-width:540px){
+.store{padding:16px}.store .balance{top:13px;right:52px}.store .close{top:19px;right:14px}
+.tabs button{font-size:14px}.catalog{gap:8px}.product{display:flex;flex-direction:column;padding:7px}.sample{width:100%;height:65px}.product small{text-align:center;font-size:12px}
+}
+#level strong,.quizScore{background:var(--soft);color:#193c31;border-radius:14px;padding:7px 12px}
+.quizScore{font-size:15px;margin-top:16px}
+.correction{background:#fff1e9;color:#8b3918;padding:12px;border-radius:14px}
+body:not([data-theme=forest]) :is(.controls .advance,.product button:enabled){background:var(--accent);border-color:var(--accent);color:white}
+body:not([data-theme=forest]) .tabs [aria-pressed=true]{color:var(--accent)}
+/* Only the product list scrolls. Keep categories, balance and purchase feedback in view. */
+.store #panel{display:flex;flex-direction:column;max-height:calc(94dvh - 54px)}
+.store .catalog{overflow-y:auto;overscroll-behavior:contain;min-height:110px;padding:3px 5px 7px 3px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.store .product{min-width:0}
+.store .product button{min-height:39px}
+.store .receipt:not(:empty){background:#e6f8eb;padding:8px;border-radius:12px}
+.store .tabs button{min-height:40px}
+@media(max-height:590px){
+ .store .shopnote{display:none}
+ .store .tabs{margin:12px 0 6px}
+ .store .tabs button{min-height:32px;padding:4px}
+ .store .receipt:not(:empty){margin-top:2px;padding:3px}
+}
+@media(max-width:380px){
+ .store .balance{font-size:13px;padding:7px 9px}
+ .store .product button{font-size:13px;padding:7px}
+}

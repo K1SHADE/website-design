@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#282467"/><stop offset=".3" stop-color="#8454c5"/><stop offset=".48" stop-color="#f88292"/><stop offset=".64" stop-color="#ffcb76"/></linearGradient>
+ <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#7649ac"/><stop offset="1" stop-color="#171c4f"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#ffc787"/><stop offset="1" stop-color="#ff966f" stop-opacity="0"/></radialGradient>
+ <pattern id="windows" width="22" height="33" patternUnits="userSpaceOnUse"><path fill="#ffd590" d="M3 3h5v9H3zM14 17h5v9h-5z"/></pattern>
+ <g id="city">
+  <path d="M0 0V-152H52V-99H75V-222H98V-249H113V-222H137V-58H161V-128H203V-88H242V-174H305V-65H326V-114H388V0Z"/>
+  <path fill="url(#windows)" opacity=".72" d="M9-138H43V-74H9ZM83-209H129V-70H83ZM172-122H193V-52H172ZM253-161H295V-95H253Z"/>
+  <path stroke="#302866" stroke-width="4" d="M106-249v-42"/><circle cx="106" cy="-291" r="5" fill="#ff977d"/>
+ </g>
+<linearGradient id="daySky" x2="0" y2="1"><stop offset="0" stop-color="#6ecded"/><stop offset=".25" stop-color="#9be8ed"/><stop offset=".48" stop-color="#fff2c2"/><stop offset="1" stop-color="#ffdfa0"/></linearGradient>
+<linearGradient id="nightSky" x2="0" y2="1"><stop offset="0" stop-color="#0a123a"/><stop offset=".25" stop-color="#202059"/><stop offset=".48" stop-color="#55398a"/><stop offset="1" stop-color="#9764b3"/></linearGradient>
+</defs>
+<path fill="url(#sky)" d="M0 0H1440V900H0Z"/>
+<style>#night:target ~ circle{fill:#fff6da}#night:target ~ circle[r="299"]{opacity:.15}#night:target ~ path{filter:brightness(.64)}.lighting{display:none}.lighting:target{display:inline}</style><rect class="lighting" id="day" width="1440" height="900" fill="url(#daySky)"/>
+<rect class="lighting" id="night" width="1440" height="900" fill="url(#nightSky)"/>
+<circle cx="239" cy="392" r="299" fill="url(#glow)"/><circle cx="239" cy="392" r="99" fill="#ffe299"/>
+<path fill="#fff0db" opacity=".2" d="M0 237Q78 237 108 218Q193 184 278 237ZM1018 258Q1140 254 1170 230Q1261 196 1335 240L1440 258Z"/>
+<path fill="#9657a0" d="M0 450L119 380 285 477 435 383 638 477 1070 440 1284 363 1440 456V600H0Z"/>
+<path fill="#59418f" d="M0 438Q204 493 366 465T810 476T1440 448V600H0Z"/>
+<g fill="#433580"><use href="#city" transform="translate(320 565) scale(.72)"/><use href="#city" transform="translate(985 565) scale(.81)"/></g>
+<g fill="#27265e"><use href="#city" transform="translate(-22 575)"/><use href="#city" transform="translate(1450 575) scale(-1 1)"/></g>
+<path fill="url(#sea)" d="M0 571H1440V900H0Z"/>
+<path stroke="#ffada1" stroke-width="4" opacity=".48" stroke-linecap="round" d="M42 593h88m-73 17h51m-36 24h50m-24 19h25m1109-57h188m-138 14h77m-52 18h67m-38 20h30"/>
+<path fill="#202357" d="M0 645Q219 712 535 720T1440 640V900H0Z"/>
+<path fill="#141d49" d="M0 707Q480 864 1010 781T1440 738V900H0Z"/>
+</svg>

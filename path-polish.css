@@ -1,0 +1,139 @@
+/* A chapter heading in the sky, aligned with the learning controls. */
+[data-page=learn] article .chapter{
+ display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.14em
+}
+[data-page=learn] article .chapter::after{
+ content:"";height:2px;width:36px;background:currentColor;opacity:.45;border-radius:2px
+}
+[data-page=learn] article .banner h2{font-weight:925;letter-spacing:-.033em;margin-top:6px}
+@media(min-width:701px){
+ body[data-page=learn] main article .banner{margin-left:calc(var(--title-edge) - var(--inset))}
+}
+
+/* Size the row from its actual space, including a change of sidebar width. */
+.lessonTrack{container:route / inline-size}
+.lessonTrack .map{--visible:2}
+@container route (min-width:550px){.lessonTrack .map{--visible:3}}
+@container route (min-width:758px){.lessonTrack .map{--visible:4}}
+@container route (min-width:973px){.lessonTrack .map{--visible:5}}
+@container route (min-width:1290px){.lessonTrack .map{--visible:6}}
+
+[data-page=learn] .lessonTrack>button{
+ color:#12364a;background:#fffef7;box-shadow:0 3px #0b273b42,0 5px 14px #071e3626
+}
+[data-page=learn] .lessonTrack>button .icon{stroke-width:2.8;width:22px;height:22px}
+[data-page=learn] .lessonTrack>button:disabled{
+ background:color-mix(in srgb,var(--route-base) 22%,#eff6f6);color:#526d78
+}
+[data-page=learn] .lessonTrack>button:enabled:hover{background:var(--soft)}
+[data-page=learn] .lessonTrack>button:active:enabled{transform:translateY(2px)}
+[data-page=learn] .courseCurve{filter:drop-shadow(0 2px 1px #09233455)}
+[data-page=learn] .courseCurve #trailMark>circle{
+ stroke:var(--route-light);stroke-opacity:.4;stroke-width:1.5
+}
+
+/* The current stop is the focus. Tinted locks and collected landmarks use
+   the selected trail colors, independently of the selected UI theme. */
+[data-page=learn] .lessonTrack .node.locked .disc{
+ width:calc(var(--diameter) - 16px);height:calc(var(--diameter) - 16px);
+ outline:3px solid color-mix(in srgb,var(--route-light) 30%,white);
+ background:linear-gradient(#fcfdff,color-mix(in srgb,var(--route-light) 13%,#dbe7ee));
+ color:color-mix(in srgb,var(--route-base) 42%,#8298ab);
+ box-shadow:0 6px color-mix(in srgb,var(--route-base) 28%,#b3c8cf),0 10px 14px #06243544
+}
+[data-page=learn] .lessonTrack .node.locked .glyph{width:47%;height:47%}
+[data-page=learn] .lessonTrack .node:is(.current,.done) .disc{
+ background:linear-gradient(color-mix(in srgb,var(--accent) 84%,white),var(--accent) 75%);
+ box-shadow:inset 0 3px #ffffff40,0 5px var(--action),0 9px 18px #081e3333
+}
+[data-page=learn] .lessonTrack .stop .current::before{
+ border:4px solid #ffe292;box-shadow:0 5px 15px #08284040,0 0 0 6px #fff8d731
+}
+[data-page=learn] .lessonTrack .node.current .disc .glyph{filter:drop-shadow(0 3px 0 #122d4730)}
+[data-page=learn] .lessonTrack .node.done .disc{
+ background:var(--action);outline:3px solid #f6fffb
+}
+[data-page=learn] .lessonTrack .stop .startTag{
+ background:#ffdf79;color:#12364a;border:2px solid #fff4be;letter-spacing:.08em;
+ box-shadow:0 3px #b57623,0 5px 12px #172c4430;padding:6px 15px;font-size:.8rem
+}
+[data-page=learn] .lessonTrack .stop .startTag::after{
+ background:#ffdf79;border-color:#fff4be;box-shadow:2px 2px #b57623
+}
+[data-page=learn] .lessonTrack .node:focus-visible{outline:none}
+[data-page=learn] .lessonTrack .node:focus-visible .disc{outline:4px solid #ffda66;outline-offset:8px}
+[data-page=learn] .lessonTrack .stop .caption{
+ line-height:1.22;font-weight:850;letter-spacing:-.008em;text-wrap:balance;
+ text-shadow:0 1px 4px #071c32a3
+}
+[data-page=learn] .lessonTrack .stop .caption small{
+ display:flex;align-items:center;justify-content:center;gap:5px;
+ font-size:.75em;font-weight:900;letter-spacing:.1em;margin-bottom:5px
+}
+[data-page=learn] .lessonTrack .stop .caption small .art{width:1.35em;height:1.35em}
+@media(max-height:820px),(max-width:700px) and (max-height:930px){
+ [data-page=learn] .lessonTrack .stop .startTag{padding:3px 12px;font-size:.73rem}
+}
+@container route (max-width:440px){
+ [data-page=learn] .lessonTrack .stop .caption{font-size:clamp(.77rem,3.65cqw,.9rem);width:96%;left:2%}
+ [data-page=learn] .lessonTrack .stop .landmark{width:33px}
+ [data-page=learn] .lessonTrack .stop .done .disc .icon{width:48%;height:48%}
+ [data-page=learn] .lessonTrack .stop .caption small{font-size:.8em;letter-spacing:.07em}
+}
+
+/* A single progress strip. Keep the entire overview target clickable. */
+[data-page=learn] #courseSummary{
+ background:#fffef8;border:1px solid #ffffff96;box-shadow:0 4px #0b233934,0 12px 32px #031a3226;
+ color:#12364a;container:summary / inline-size
+}
+#courseSummary .overview{min-width:0}
+#courseSummary .overview strong{font-weight:900;letter-spacing:-.02em}
+#courseSummary .overview small{font-weight:700;color:#536a7b}
+#courseSummary .overview .icon{color:var(--action);stroke-width:3}
+#courseSummary .overview:hover strong{color:var(--action);text-decoration:none}
+#courseSummary .ring{font-variant-numeric:tabular-nums}
+#courseSummary .tools :is(#wallet,#flame,#xp){padding-inline:13px;gap:6px;font-weight:900}
+@container summary (min-width:650px){
+ #courseSummary .tools{padding-left:20px;border-left:1px solid #dce6ea;gap:12px}
+ #courseSummary .ring{width:54px}
+ #courseSummary .overview .icon{margin-left:10px}
+}
+@container summary (max-width:649px){
+ #courseSummary .tools :is(#wallet,#flame,#xp){padding-inline:6px;gap:3px;font-size:.84rem}
+ #courseSummary .tools .glyph{width:20px;height:20px}
+ #courseSummary .overview strong{font-size:.95rem}
+ #courseSummary .overview small{font-size:.77rem}
+}
+@media(max-width:490px){
+ [data-page=learn] #courseSummary .overview{flex:auto}
+ #courseSummary .tools :is(#wallet,#flame,#xp){min-height:34px}
+}
+@media(max-width:700px) and (max-height:600px){
+ body[data-page=learn] article .lessonTrack{--sky:44px}
+}
+@media(min-width:701px) and (max-height:745px){
+ body[data-page=learn] article .lessonTrack{--sky:88px;--rise:46px}
+}
+@media(min-width:701px) and (max-width:850px){
+ [data-page=learn] #courseSummary{padding:12px;gap:8px;flex-wrap:wrap}
+ #courseSummary .overview{gap:8px;min-width:186px}
+ #courseSummary .overview .icon{display:none}
+ #courseSummary .ring{width:42px;font-size:.8rem}
+ #courseSummary .tools{flex:auto;gap:5px}
+ #courseSummary .tools :is(#wallet,#flame,#xp){flex:auto;padding-inline:4px}
+ #courseSummary .tools #flame{background:#ffede3}
+ #courseSummary .tools #xp{background:#def3fe}
+ #courseSummary .tools #wallet{background:#fff1c6}
+}
+
+.lessonTrack .gameNode .disc{
+ background:linear-gradient(#ffe692,#ffbd42);color:#17384e;
+ box-shadow:inset 0 3px #fff7,0 6px #b76c20,0 10px 16px #06243544
+}
+.lessonTrack .gameNode .disc svg{width:62%;height:62%}
+body[data-page=game]{background:#0e454c;isolation:isolate;overflow:hidden}
+body[data-page=game][data-scene="1"]{background:#113549}
+body[data-page=game][data-scene="2"]{background:#09102b}
+body[data-page=game]>:not(.panorama){display:none!important}
+body[data-page=game] .panorama{display:block;position:fixed;inset:0;overflow:hidden}
+body[data-page=game] .landscape{height:100%;min-width:190%;mask-image:none}

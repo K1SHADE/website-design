@@ -1,0 +1,52 @@
+#rankLink,.rankResult{width:100%;padding:11px 12px;margin:12px 0;border-radius:15px;text-align:left;justify-content:start;background:var(--soft);color:#193c31}
+:is(#rankLink,.rankResult) .art{width:36px;height:36px}
+:is(#rankLink,.rankResult) small{display:block;font-size:14px}
+:is(#rankLink,.rankResult) .icon{margin-left:auto;transform:rotate(-90deg);width:17px}
+.rankResult.promoted{background:#fff3cd;color:#774414}
+dialog:has(.rankBoard){width:min(520px,95vw);max-height:95dvh;padding:22px;overscroll-behavior:contain}
+.rankBoard p,.rule{font-size:14px;color:#4d625b;line-height:1.35;display:block;margin:8px 0 12px}
+.podium{display:flex;gap:6px;justify-content:center;align-items:end;background:linear-gradient(150deg,#242050,#493b96);overflow:hidden;border-radius:20px;color:white;padding:12px 5% 0;position:relative}
+.podium:before,.podium:after{content:'✦';color:#ffd66f;position:absolute;top:12%;left:12%;font-size:23px}
+.podium:after{left:auto;right:12%;font-size:16px}
+.place{flex:1;text-align:center;display:grid;justify-items:center}
+.place b{color:#334766;background:linear-gradient(#edf5ff,#adc4df);width:100%;height:31px;border-radius:11px 11px 0 0;font-size:17px;padding-top:3px;margin-top:6px}
+.place1 b{height:46px;color:#70400a;background:linear-gradient(#ffea8a,#ffb129)}
+.place3 b{height:24px;background:linear-gradient(#ffcfaa,#ef9e64);color:#733618}
+.botFace{width:32px;height:32px;display:block;border-radius:50%;background:hsl(var(--h) 88% 93%);color:hsl(var(--h) 76% 47%);flex:none}
+.place .botFace{width:40px;height:40px;margin-bottom:3px}
+.place1 .botFace{border:3px solid #ffd666;width:51px;height:51px}
+.learner{background:var(--soft);overflow:hidden}
+.learner img{width:100%;filter:hue-rotate(var(--skin));transform:translateY(10%)}
+.rankGoal{border:2px solid var(--line);padding:12px;border-radius:16px;margin-top:12px}
+.rankGoal>div:not(.bar),.rankHead{display:flex;justify-content:space-between;align-items:center;gap:4px;flex-wrap:wrap}
+.rankGoal .bar{margin:8px 0;height:8px}
+.rankGoal>div:last-child{font-size:15px}
+.rankHead{margin:10px 0 6px}
+.rankHead button{padding:4px 10px;border-radius:10px;background:var(--soft);font-size:14px}
+.standings{list-style:none;padding:0;margin:0;position:relative;height:clamp(135px,23dvh,225px);overflow:auto;overscroll-behavior:contain}
+.standings li{display:flex;gap:10px;align-items:center;padding:6px 12px;border-radius:13px}
+.standings li span:first-child{min-width:34px;color:#53645e}
+.standings li[aria-current]{background:var(--soft);box-shadow:inset 0 0 0 2px var(--accent);color:#193c31}
+.standings li small{margin-left:auto;font-size:15px}
+.rankBoard .primary{margin-top:0}
+@media(max-width:520px),(max-height:760px){
+ dialog:has(.rankBoard){padding:15px}
+ .podium{padding-top:7px}
+ .rankGoal{padding:8px;margin-top:8px}
+ .rankGoal>div:last-child{font-size:14px}
+ .rankBoard p,.rule{font-size:13px;margin:6px 0}
+ .standings li{padding:5px 8px;gap:5px}
+}
+.tools button[aria-label="Profile"]{padding:0;border-color:var(--soft)}
+.tools button .botFace{width:100%;height:100%}
+.tools button:last-child .learner img{width:100%;transform:translateY(10%)}
+.sample.portrait{background:var(--soft)}
+.sample.portrait .botFace{width:66px;height:66px;box-shadow:0 0 0 3px white,0 3px 6px #142a482b}
+@media(max-width:520px){
+ .store .tabs{display:grid;grid-template-columns:1fr 1fr}
+ .sample.portrait .botFace{width:54px;height:54px}
+}
+
+.profilePicture .botFace{width:88px;height:88px;margin:12px auto}
+.botFace.learner,.tools button:last-child .botFace.learner{display:grid;place-items:center}
+.botFace.learner img,.tools button:last-child .botFace.learner img{display:block;width:95%;transform:none}

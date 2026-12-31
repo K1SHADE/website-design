@@ -1,0 +1,28 @@
+.runStat{justify-content:flex-start;text-align:left}
+#stats{row-gap:14px}
+.runLink,.runNotice{display:flex;justify-content:space-between;border-radius:14px;padding:10px 13px;background:#fff2df;color:#874008;grid-column:1/-1;font-size:15px}
+.runLink span+span{color:#145781}
+.runNotice{width:100%;margin:14px 0;text-align:left}
+.runNotice span{flex:1}
+.runNotice small{display:block;font-size:14px}
+.runNotice img{width:34px;height:38px}
+dialog.streakPanel{width:min(520px,94vw);max-height:94dvh;overflow:auto;padding:24px}
+.runHero{display:flex;align-items:center;gap:16px;background:linear-gradient(115deg,#fff4d4,#ffeadf);color:#803915;border-radius:18px;margin-top:16px;padding:16px}
+.runHero img{width:54px;height:64px}
+.runHero strong{font-size:26px}
+.ice{background:#e8f6ff;color:#164c6c;border-radius:16px;padding:14px;line-height:1.42;font-size:15px}
+.ice strong{font-size:17px}
+.ice div{margin-top:5px}
+.streakPanel h3{font-size:17px;margin:16px 0 9px}
+.streakPanel p{font-size:14px;line-height:1.4;margin:9px 0}
+.runScores{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.runScores span{display:grid;text-align:center;align-content:space-between;background:var(--soft);padding:8px 2px;border-radius:12px;font-size:14px}
+.runScores b{font-size:19px}
+.runPrizes{padding:0;margin:8px 0;list-style:none}
+.runPrizes li{padding:11px 0;border-top:1px solid var(--line)}
+.runPrizes li>div:not(.bar){display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;align-items:center}
+.runPrizes b{font-size:14px;color:#146a43}
+.runPrizes .bar{margin:7px 0;height:9px}
+.runPrizes .timing{font-variant-numeric:tabular-nums;font-size:13px;color:#415f57}
+.streakPanel .timerNote{color:#47645b;margin:0 0 14px}
+@media(max-width:500px){dialog.streakPanel{padding:16px}.runPrizes strong{font-size:14px}.runHero{padding:12px}.runHero strong{font-size:22px}}

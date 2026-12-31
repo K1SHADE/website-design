@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 360" preserveAspectRatio="none">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#7bcde9"/><stop offset=".64" stop-color="#e6f7ff"/><stop offset="1" stop-color="#c8d7ff"/></linearGradient>
+ <g id="pine"><path fill="#498ebc" d="M0 0L-24 67-15 64-32 103-19 99-42 147H42L19 99 32 103 15 64 24 67Z"/><path fill="#f2fcff" d="M0 0L-24 67-7 56 2 65 7 55 24 67ZM-19 74L-32 103-16 94-8 98Z"/></g>
+</defs>
+<rect width="400" height="360" fill="url(#sky)"/>
+<path fill="#a2cce9" d="M0 156L99 86 220 184 316 98 400 152V350H0Z"/>
+<path fill="#edfaff" d="M47 123L99 86 157 133 113 115 104 125 90 111ZM272 138L316 98 392 147 324 124 310 131 313 119Z"/>
+<path fill="#79b3d9" d="M0 151Q200 265 400 144V360H0Z"/>
+<use href="#pine" x="46" y="94"/><use href="#pine" transform="translate(356 132) scale(.8)"/>
+<path fill="#deefff" d="M0 222Q200 274 400 208V360H0Z"/>
+<use href="#pine" transform="translate(395 73) scale(1.4)"/><use href="#pine" transform="translate(0 152) scale(.95)"/>
+<g fill="white"><circle cx="39" cy="53" r="3"/><circle cx="117" cy="36" r="4"/><circle cx="170" cy="69" r="2"/><circle cx="224" cy="25" r="3"/><circle cx="289" cy="66" r="4"/><circle cx="345" cy="35" r="2"/><circle cx="356" cy="94" r="3"/><circle cx="64" cy="166" r="3"/></g>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="5400" height="900" viewBox="0 0 5400 900" preserveAspectRatio="none">
+<title>Foreground hills</title>
+<defs>
+  <linearGradient id="slope">
+    <stop stop-color="#387665"/><stop offset=".3" stop-color="#347e7c"/>
+    <stop offset=".52" stop-color="#376788"/><stop offset=".75" stop-color="#79596e"/>
+    <stop offset="1" stop-color="#444f78"/>
+  </linearGradient>
+  <linearGradient id="ground">
+    <stop stop-color="#183f39"/><stop offset=".28" stop-color="#174548"/>
+    <stop offset=".52" stop-color="#1f425c"/><stop offset=".74" stop-color="#473952"/>
+    <stop offset="1" stop-color="#28304f"/>
+  </linearGradient>
+</defs>
+<path fill="url(#slope)" d="M0 355Q160 340 360 357T711 354T1090 355T1490 350T1850 353T2200 350T2600 354T3000 352T3470 353T3910 354T4310 350T4780 354T5400 355V900H0Z"/>
+<path fill="url(#ground)" d="M0 419Q287 470 564 437T1080 434T1640 448T2166 440T2710 425T3321 435T3912 439T4501 438T5108 433T5400 426V900H0Z"/>
+<path fill="#081a31" opacity=".13" d="M0 721Q310 615 699 697T1401 700T2098 707T2810 677T3540 702T4233 685T4936 718T5400 684V900H0Z"/>
+</svg>

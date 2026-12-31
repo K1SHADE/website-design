@@ -1,0 +1,31 @@
+#events{position:relative}
+#events.live:after{content:"";position:absolute;right:6px;top:7px;border:2px solid white;background:#f38629;width:9px;height:9px;border-radius:50%}
+body:has(dialog.winter[open]) #events{background:var(--soft);color:#193c31}
+dialog.winter{width:min(560px,95vw);padding:24px;max-height:94dvh}
+.winter h3{font-size:22px;margin:12px 0 4px}
+.winter p{margin:6px 0 14px;line-height:1.42}
+.snowBanner{isolation:isolate;position:relative;overflow:hidden;margin-top:14px;background:radial-gradient(circle,#fff 1px,transparent 2px) 0 0/37px 31px,linear-gradient(110deg,#203761,#376ba1);border-radius:18px;color:white;padding:20px}
+.snowBanner:before{content:'';position:absolute;bottom:0;right:0;width:54%;height:95%;z-index:-2;background:linear-gradient(#a1dbf4,#e0f7ff);clip-path:polygon(0 100%,35% 45%,51% 69%,83% 20%,100% 56%,100% 100%)}
+.snowBanner h3{font-size:clamp(23px,5vw,32px);letter-spacing:-1px;-webkit-text-stroke:.025em}
+.snowBanner p{font-size:13px;margin:0;text-shadow:0 1px 4px #174b78;width:66%}
+.snowBanner .hero{right:4%;width:31%;max-width:31%;height:90%;bottom:3%}
+#countdown{font-size:14px;background:#132c55;color:white;display:inline-block;padding:6px 11px;border-radius:20px;font-variant-numeric:tabular-nums}
+.collection,.drop{display:flex;align-items:center;gap:18px;margin:20px 0}
+.puzzle{width:33%;max-width:155px;background:linear-gradient(130deg,#97daff,#dddfff);border-radius:16px;flex:none}
+.collection h3{margin:0}
+.collection strong,.drop{color:#205683}
+.drop{width:100%;border:2px solid #bedcf6;background:#eff8ff;border-radius:16px;padding:12px;text-align:left;font-size:14px;gap:12px;cursor:pointer}
+.drop:hover{background:#dff2ff}
+.drop .puzzle{width:66px;border-radius:10px}
+.drop span{flex:1}
+.drop strong{display:block;margin-top:4px;font-size:16px}
+@media(max-width:460px){.collection{flex-direction:column;text-align:center;gap:8px}.collection .puzzle{width:112px}}
+[data-trail=frost] .map,.sample[data-trail=frost]{background:radial-gradient(circle,#fff 2px,transparent 3px) 0 0/35px 47px,radial-gradient(circle,#ffffffac 1px,transparent 2px) 10px 11px/25px 21px,linear-gradient(150deg,#c4efff,#94c1ef 53%,#dcd4ff);color:#226393}
+[data-trail=frost] .trail path{stroke:#3277ad}
+[data-trail=frost] .sprig svg{visibility:hidden}
+[data-trail=frost] .sprig:before{content:"❄";color:white;text-shadow:0 2px 4px #3983c2;font-size:42px;position:absolute}
+@media(max-width:1080px){nav{gap:0;margin-left:2%}nav button{padding:10px 9px;gap:5px;font-size:15px}.tools{gap:6px}#events.live:after{right:0;top:2px}}
+@media(min-width:801px) and (max-width:940px){nav .icon{display:none}.brand{font-size:25px}.brand img{width:40px}}
+@media(max-width:800px){nav{margin:10px 0 0}}
+@media(max-width:530px){nav button{flex-direction:column;flex:1;font-size:14px;padding:6px 2px;gap:3px}#events.live:after{right:18%}dialog.winter{padding:17px}.snowBanner{padding:14px}.snowBanner:before{width:41%}.snowBanner p{font-size:12px}#countdown{font-size:13px}}
+.puzzle image{filter:hue-rotate(var(--skin))}

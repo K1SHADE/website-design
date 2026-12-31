@@ -1,0 +1,146 @@
+.primary,.controls .advance{box-shadow:0 4px color-mix(in srgb,var(--accent),black 25%);margin-bottom:5px}
+.answerGrid .option{box-shadow:0 4px #dbe7e0}
+.answerGrid .option:hover{box-shadow:0 4px var(--accent)}
+.roundTrack{display:flex;gap:4px;margin:14px 0;justify-content:center}
+.roundTrack i{display:grid;place-items:center;height:19px;flex:1;max-width:56px;font-size:12px;line-height:1;border-radius:7px;font-style:normal;background:#e7eeeb;color:white}
+.roundTrack .hit{background:#168351}
+.roundTrack .miss{background:#c13b51}
+.roundTrack .now{box-shadow:inset 0 0 0 2px var(--accent);background:var(--soft)}
+.verdict{display:grid;justify-items:center;position:relative;margin:18px 0 12px;gap:10px}
+.medal{position:relative;display:grid;place-items:center;border-radius:50%;background:#dcfbe6;border:3px solid white;box-shadow:0 0 0 3px #9ee6b7,0 6px #70bb89;color:#13743f;width:56px;height:56px}
+.medal .icon{stroke-width:3;width:30px;height:30px}
+.mistake .medal{background:#ffebec;color:#af2840;box-shadow:0 0 0 3px #ffd0d8,0 6px #f29fa7}
+.victory .medal{width:82px;height:82px;background:#fff3ca;box-shadow:0 0 0 3px #ffc95d,0 6px #eb9d23}
+.victory .art{width:58px;height:58px}
+.combo{font-size:14px;color:#884507;background:#fff2c7;border-radius:25px;padding:5px 14px;margin-top:4px}
+.burst{position:absolute;top:30px;left:50%;pointer-events:none}
+.burst i{position:absolute;opacity:0;width:7px;height:12px;border-radius:2px;background:#ffbd29}
+.burst i:nth-child(3n){background:#24cb91;border-radius:50%;height:7px}
+.burst i:nth-child(3n+1){background:#9175fc}
+.burst i:nth-child(4n){background:#ff7494}
+@keyframes hop{0%,72%,100%{transform:none}78%{transform:scale(1.04,.96)}85%{transform:translateY(-7%) rotate(3deg)}93%{transform:scale(1.035,.975)}}
+@keyframes twinkle{0%,100%{opacity:.3;transform:scale(.55)}50%{opacity:1;transform:scale(1.1) rotate(30deg)}}
+@keyframes popIn{from{opacity:0;scale:.78}68%{scale:1.055}to{opacity:1;scale:1}}
+@keyframes arrive{from{opacity:.1;transform:translateY(9px)}to{opacity:1;transform:none}}
+
+@keyframes roll{from{rotate:y 360deg}}
+@keyframes wiggle{25%,75%{rotate:8deg}50%{rotate:-9deg}}
+@keyframes scatter{0%{opacity:0;transform:scale(.4)}15%{opacity:1}70%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(320deg)}}
+@media(prefers-reduced-motion:no-preference){
+ body[data-motion=on]{
+  & .hero{animation:hop 5s ease-in-out infinite}
+  & .bar>div{transition:width .3s ease-out}
+  & button:active{transform:translateY(3px) scale(.97)}
+  & :is(.locked:hover .lockBadge,.gateTarget .lockBadge,.mistake .medal,nav button:hover svg,.quest:hover .art,.product:hover .sample){animation:wiggle .4s ease}
+  & :is(.reward .coin,#wallet:hover .coin,.balance .coin){animation:roll .65s ease-out}
+  & dialog[open] #panel,& .picture,& .product,& .answerGrid button{animation:arrive .22s ease-out backwards}
+  & .answerGrid button:nth-child(2){animation-delay:35ms}
+  & .answerGrid button:nth-child(3){animation-delay:70ms}
+  & .answerGrid button:nth-child(4){animation-delay:105ms}
+  & :is(.medal,.combo,.drop,.reward,.runNotice,.receipt:not(:empty),.collection .puzzle){animation:popIn .38s ease-out backwards}
+  & .combo,& .reward,& .drop{animation-delay:.15s}
+  & .burst i{animation:scatter .88s ease-out var(--delay) both}
+  & .victory .burst i{animation-duration:1.2s}
+ }
+}
+body[data-motion=off] *{transition:none!important;animation:none!important}
+.volume{display:flex;gap:12px;align-items:center;margin:18px 0}
+/* A full-width track, independent of text field padding and browser defaults. */
+.volume input[type=range]{
+ appearance:none;-webkit-appearance:none;min-width:0;flex:1;height:34px;
+ padding:0;margin:0;border:0;cursor:pointer;outline-offset:2px;
+ background:linear-gradient(to right,var(--accent) 0 var(--volume),#dce6df var(--volume) 100%) center/100% 8px no-repeat
+}
+.volume input::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;background:var(--accent);border:2px solid white;border-radius:50%;box-shadow:0 0 0 1px #143e3650}
+.volume input::-moz-range-track{background:transparent;border:0}
+.volume input::-moz-range-thumb{width:14px;height:14px;background:var(--accent);border:2px solid white;border-radius:50%;box-shadow:0 0 0 1px #143e3650}
+.volume output{min-width:44px;text-align:right}
+
+@keyframes logoHop {
+  30% { transform: translateY(-6px) rotate(-10deg) }
+  60% { transform: translateY(1px) rotate(5deg) }
+  80% { transform: translateY(-2px) }
+}
+@keyframes avatarTilt {
+  35% { transform: scale(1.14) rotate(11deg) }
+  70% { transform: scale(1.06) rotate(-5deg) }
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  body[data-motion=on] :is(.brand,.mobileBrand):hover img {
+    animation: logoHop .55s ease-in-out;
+  }
+  body[data-motion=on] .avatar:hover .botFace {
+    animation: avatarTilt .5s ease-in-out;
+  }
+}
+
+/* Landscape motion runs in the local coordinate system of the panoramic SVG.
+   The parent stays free for the horizontal scroll transform. */
+@media (prefers-reduced-motion:no-preference){
+  body[data-motion=on]:is([data-page=learn],[data-page=study]) .landscape{
+    & .sunrise{animation:dawn 9s cubic-bezier(.18,.7,.34,1) both}
+    & .halo{animation:sunGlow 8s ease-in-out infinite alternate}
+    & .cloudBank{animation:cloudDrift var(--drift,35s) ease-in-out var(--phase,-13s) infinite alternate}
+    & .flock{animation:soar 14s ease-in-out -4s infinite alternate}
+    & .birdWings path{animation:wingbeat var(--beat,1.45s) ease-in-out var(--phase,0s) infinite;transform-origin:0 0}
+    & .birdWings path:last-child{animation-name:otherWing}
+    & .pines>g{transform-box:fill-box;transform-origin:50% 100%;animation:breeze 6.2s ease-in-out infinite}
+    & .pines>g:nth-child(even){animation-delay:-1.6s;animation-duration:7.3s}
+    & .pines>g:nth-child(3n){animation-delay:-3.7s;animation-duration:5.5s}
+    & .skyline use{animation:cityLights 9.6s ease-in-out infinite}
+    & .skyline use:nth-of-type(2){animation-delay:-3s}
+    & .skyline use:nth-of-type(3){animation-delay:-7.4s}
+    & .skyline use:nth-of-type(4){animation-delay:-5s}
+    & .beacon{animation:towerGlow 3.5s ease-in-out infinite}
+    & .train{animation:crossBridge 13s linear -2s infinite}
+    & .constellation>*{transform-box:fill-box;transform-origin:center;animation:starlight 4.6s ease-in-out infinite}
+    & .constellation>:nth-child(even){animation-duration:3.7s;animation-delay:-2s}
+    & .constellation>:nth-child(3n){animation-delay:-3.5s;animation-duration:5.1s}
+    & .constellation>:nth-child(5n){animation-delay:-1s}
+    & .station{animation:orbit 34s linear -10s infinite}
+  }
+}
+@keyframes dawn{from{transform:translate(-12px,40px)}to{transform:translate(0,-7px)}}
+@keyframes sunGlow{from{opacity:.48}to{opacity:.88}}
+@keyframes cloudDrift{from{transform:translateX(-55px)}to{transform:translateX(65px)}}
+@keyframes soar{
+  0%{transform:translate(-29px,-12px)}
+  42%{transform:translate(-6px,-21px)}
+  76%{transform:translate(17px,-10px)}
+  100%{transform:translate(29px,-16px)}
+}
+@keyframes wingbeat{
+  0%,70%,100%{transform:rotate(3deg)}
+  19%{transform:rotate(22deg)}
+  39%{transform:rotate(-39deg)}
+  56%{transform:rotate(14deg)}
+}
+@keyframes otherWing{
+  0%,70%,100%{transform:rotate(-3deg)}
+  19%{transform:rotate(-22deg)}
+  39%{transform:rotate(39deg)}
+  56%{transform:rotate(-14deg)}
+}
+@keyframes breeze{
+  0%,100%{transform:skewX(-1deg)}
+  28%{transform:skewX(3.7deg)}
+  53%{transform:skewX(-2.8deg)}
+  78%{transform:skewX(1deg)}
+}
+@keyframes cityLights{0%,27%,80%,100%{opacity:1}35%,72%{opacity:.18}}
+@keyframes towerGlow{0%,48%,100%{opacity:1}70%{opacity:.35}}
+@keyframes crossBridge{0%{transform:translateX(-84px)}60%,100%{transform:translateX(90px)}}
+@keyframes starlight{
+  0%,100%{transform:scale(.66);opacity:.36}
+  44%{transform:scale(1.24);opacity:1}
+  72%{transform:scale(.85);opacity:.68}
+}
+@keyframes orbit{
+  0%{transform:translate(-136px,26px) rotate(-9deg);opacity:0}
+  12%{opacity:1}
+  25%{transform:translate(-52px,-2px) rotate(-3deg)}
+  50%{transform:translate(32px,-19px) rotate(5deg)}
+  75%{transform:translate(116px,-22px) rotate(12deg)}
+  88%{opacity:1}
+  100%{transform:translate(200px,-12px) rotate(20deg);opacity:0}
+}

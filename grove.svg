@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 86">
+<style>@media(prefers-reduced-motion:no-preference){g{transform-origin:57px 71px;animation:breeze 7s ease-in-out infinite}@keyframes breeze{35%,65%{transform:skewX(-3deg)}50%{transform:skewX(1deg)}}}</style>
+<path fill="#daebcd" d="M3 72Q52 57 115 69Q99 84 29 80Z"/>
+<g><path fill="#398668" d="M42 72C-6 37 16 17 43 51C20-15 77-11 62 54C85 4 105 32 76 70Z"/>
+<path fill="none" stroke="#94c97d" stroke-width="3" d="M56 70 48 21M52 48 38 34M61 70 80 39"/>
+<path fill="#87bf60" d="M14 74C-6 46 20 41 37 66Q33 31 58 62Q69 40 81 61Q114 31 104 69Q81 79 14 74"/>
+<path fill="#fff9da" d="M79 48c-17-5-6-18 1-9-2-18 16-12 9 0 13-10 19 8 4 8 11 10-6 16-7 4-6 13-17 3-7-3"/>
+<circle cx="85" cy="45" r="5" fill="#ed9732"/></g>
+<path stroke="#397e58" stroke-width="4" stroke-linecap="round" d="M26 68l-4-5m11 6 1-4m35 4 5-5"/>
+</svg>

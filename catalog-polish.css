@@ -1,0 +1,213 @@
+/* Rankings, seasonal activities and the catalog share a warm reading surface. */
+#destination .rankBoard, #destination.store, #destination .rescuePanel {
+  --sheet:#fffdf7;
+  --card-shadow:0 1px 2px #101d3624,0 16px 46px #101d3626;
+  --card-line:#dae5ea;
+  --subtext:#516878;
+  color:#12364a;
+}
+#destination .rankPersonal,#destination .rankList,#destination.store,#destination .rescuePanel {
+  background:var(--sheet);
+  box-shadow:var(--card-shadow);
+  border-radius:22px;
+}
+#destination :is(.rankHead,.rankGoal,.eventActions) button:focus-visible,
+#destination.store :is(button,summary,.product):focus-visible{
+  outline:3px solid #237ace;outline-offset:3px
+}
+
+/* The three podium steps share a horizon and align on the ground. */
+#destination .podium {
+  isolation:isolate;
+  gap:4px;
+  padding:47px 7% 0;
+  background:
+    radial-gradient(ellipse at 50% 115%,#977fff 2%,transparent 66%),
+    radial-gradient(ellipse at 90% 22%,#6549b266,transparent 54%),
+    linear-gradient(170deg,#1b254f,#483483);
+}
+#destination .podium::before,#destination .podium::after{
+  inset:0;z-index:-1;content:"";pointer-events:none
+}
+#destination .podium::before{
+  background:repeating-conic-gradient(from 0deg at 50% 115%,#c8baff16 0 9deg,transparent 9deg 21deg);
+  mask-image:linear-gradient(transparent,#000 80%)
+}
+#destination .podium::after{
+  background:
+    radial-gradient(circle at 10% 22%,#ffd976 2px,transparent 3px),
+    radial-gradient(circle at 66% 13%,#ffeba8 1.5px,transparent 2px),
+    radial-gradient(circle at 88% 17%,#fff 1px,transparent 2px),
+    radial-gradient(circle at 76% 38%,#ffd976 2px,transparent 3px),
+    radial-gradient(circle at 28% 12%,#fff 1px,transparent 2px),
+    radial-gradient(circle at 34% 33%,#fff7 1px,transparent 2px),
+    radial-gradient(circle at 6% 58%,#fff9 1px,transparent 2px),
+    radial-gradient(circle at 94% 68%,#edd9ff9e 1px,transparent 2px)
+}
+.place{position:relative;min-width:0}
+.winnerCrown{position:absolute;bottom:calc(100% + 4px);width:33px;filter:drop-shadow(0 2px 3px #251c6450)}
+.rankBoard .place .botFace{box-shadow:0 4px 8px #19134d66}
+.rankBoard .place1 .botFace{box-shadow:0 4px 12px #24115066,0 0 23px #ffde864d}
+.rankBoard .place small{font-weight:600;letter-spacing:.01em;margin-bottom:17px}
+.rankBoard .place b{
+  --top:#eef7ff;--front:#b0cae4;--bottom:#7697bc;--edge:#e9f3ff;
+  background:linear-gradient(90deg,#ffffff21,transparent 24% 68%,#0000000d),linear-gradient(var(--front),var(--bottom));
+  position:relative;padding:7px 0 0;border-radius:3px 3px 0 0;border-top:2px solid var(--edge);
+  text-shadow:0 1px #fff6;color:#1c3656
+}
+.rankBoard .place1 b{--top:#ffed9b;--front:#ffce4d;--bottom:#ed9224;--edge:#fff9bd;color:#693905}
+.rankBoard .place3 b{--top:#ffe0c3;--front:#ffba82;--bottom:#cb784f;--edge:#ffdfc3;color:#653421}
+.rankBoard .place b:before{
+  content:"";position:absolute;inset:-12px 0 auto;height:11px;
+  background:var(--top);clip-path:polygon(10% 0,90% 0,100% 100%,0 100%)
+}
+.rankBoard .rankGoal{padding:22px 26px 26px}
+.rankGoal .yourRank{flex-wrap:nowrap;column-gap:12px}
+.rankGoal .yourRank .botFace{height:42px;width:42px}
+.yourRank>div{display:grid;margin-right:auto}
+.yourRank small,.yourRank strong span,.rankBoard .goalNote small{font-size:14px;font-weight:650;color:var(--subtext)}
+.yourRank>span{display:flex;align-items:center;font-size:18px;gap:5px;color:#0c688d}
+.yourRank .glyph{width:19px}
+.rankBoard .rankGoal .bar{height:8px;margin:14px 0 11px}
+.rankBoard .goalNote{color:#20445b;margin-bottom:20px}
+.rankBoard .goalNote strong{font-size:15px;font-weight:750}
+#destination .rankBoard .primary{margin:0;line-height:1.3}
+.rankList .rankHead button{min-height:38px;padding:8px 12px;border-radius:12px;gap:6px;font-weight:750}
+.rankHead .icon{width:16px;height:16px}
+#destination .rankList .standings{flex-grow:1;scrollbar-gutter:auto;overscroll-behavior-y:auto}
+.rankList .standings li>span:first-child{font-size:14px;font-weight:700;color:var(--subtext)}
+.rankList .standings li small{color:var(--subtext)}
+.rankList .standings li[aria-current]{background:var(--soft);color:#12364a;box-shadow:inset 3px 0 var(--action)}
+.rankList .standings li[aria-current] small{color:var(--action);font-weight:850}
+.rankList .rule{font-weight:550;line-height:1.5}
+@container(max-width:770px){
+  #destination .podium{padding:35px 6% 0}
+  .rankBoard .place small{margin-bottom:12px}
+  .rankBoard .place b{padding-top:2px}
+  .rankBoard .winnerCrown{width:26px}
+  .rankBoard .rankGoal{padding:16px 18px 20px}
+  .rankGoal .yourRank{column-gap:8px}
+  .yourRank>span{font-size:16px}
+  .rankBoard .goalNote{gap:5px;margin-bottom:14px}
+}
+
+/* Use color and text together for purchased, equipped and unavailable products. */
+#destination.store .tabs button{
+  position:relative;font-weight:750;transition:color .18s ease
+}
+#destination.store .tabs button:hover{color:var(--action)}
+#destination.store .ownedCount{font-variant-numeric:tabular-nums}
+#destination.store .product{
+  border-color:var(--card-line);border-radius:16px;
+  box-shadow:0 3px 6px #0d244305;
+}
+#destination.store .product.active{
+  background:color-mix(in srgb,var(--soft) 36%,white);border-color:var(--accent);
+  box-shadow:inset 0 0 0 1px var(--accent)
+}
+#destination.store .product .sample{
+  position:relative;border-radius:10px;isolation:isolate
+}
+#destination.store .productInfo strong{font-size:16px;font-weight:800}
+#destination.store .product .sample:is(.mascot,.portrait){
+  background:radial-gradient(ellipse at 50% 124%,#ffffff80,transparent 78%),var(--soft)
+}
+#destination.store .product .mascot img{
+  width:85%;height:85%;object-fit:contain;position:relative
+}
+#destination.store .product .mascot:before{
+  content:"";position:absolute;width:48%;height:9%;background:#0939511c;bottom:6%;border-radius:50%
+}
+#destination.store .product .portrait .botFace{box-shadow:0 0 0 4px white,0 5px 14px #12364a2b}
+#destination.store .product button{
+  background:var(--action);color:white;min-height:40px;
+  font-size:14px;padding:8px 12px;gap:5px
+}
+#destination.store .product button:hover:enabled{filter:brightness(1.08)}
+#destination.store .active button:disabled{
+  color:var(--action);background:transparent;min-width:0;padding:5px
+}
+#destination.store .product button .icon{width:16px;height:16px;stroke-width:3}
+#destination.store .product[data-condition=owned] button{
+  background:var(--soft);color:var(--action)
+}
+#destination.store .product[data-condition=short] button{
+  color:var(--subtext);background:#eaf0f4
+}
+#destination.store .product .coin{font-size:14px}
+#destination.store .receipt:not(:empty){
+  display:flex;align-items:center;justify-content:center;padding:12px 14px;gap:8px;
+  background:#e1f6eb;color:#185737;line-height:1.4;font-weight:700
+}
+.receipt .icon{width:18px;height:18px}
+@container (min-width:541px) and (max-width:990px){
+  #destination.store .product button{padding-inline:7px;font-size:13px;gap:3px}
+  #destination.store .productInfo{padding-left:1px}
+  #destination.store .productInfo strong{font-size:15px}
+}
+@container(max-width:540px){
+  #destination.store .catalog{gap:12px}
+  #destination.store .product{border-radius:14px}
+  #destination.store .product button{min-height:42px}
+  #destination.store .product .sample{height:clamp(75px,27cqw,120px)}
+}
+@container(max-width:330px){
+  #destination.store .shopBar .tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding-top:12px}
+  #destination.store .shopBar .tabs button{font-size:13px;padding:10px 0;border:0;border-radius:10px}
+  #destination.store .shopBar .tabs button[aria-pressed=true]{background:var(--soft)}
+}
+
+/* Winter Rescue */
+#destination .winterTitle .eventDates{display:flex;align-items:center;gap:7px}
+.eventDates .icon{height:17px;width:17px}
+#destination #countdown{display:inline-flex;align-items:center;gap:8px;letter-spacing:.01em}
+#countdown[data-phase=live]:before{
+ content:"";width:7px;height:7px;background:#75efba;border-radius:50%;box-shadow:0 0 0 3px #68edb836
+}
+#destination .rescuePanel:not(.rescued){padding:0;gap:0;grid-template-columns:36% 1fr;overflow:hidden;align-items:stretch}
+#destination .rescuePanel .puzzleBoard{
+  align-content:center;gap:14px;padding:28px 18px;color:#174364;
+  background:linear-gradient(165deg,#d9ebff,#e7f8ff 56%,#c1e6f8)
+}
+.puzzlePicture{width:min(100%,192px);padding:6px;background:#fff;border-radius:20px;box-shadow:0 6px 0 #4996c329,0 11px 23px #184f7c1c}
+.puzzleBoard .puzzlePicture .puzzle{width:100%;max-width:none;display:block;box-shadow:none;border-radius:15px}
+.puzzleBoard .pieceTrack{max-width:100%;width:175px}
+.puzzleBoard .pieceTrack i:not(.found){background:#a7c7e0}
+.rescueInfo{padding:clamp(24px,3vw,40px)}
+.rescueInfo h3,.rescueSummary h3{font-size:clamp(24px,2.15vw,31px);line-height:1.15;font-weight:825}
+#destination .rescueInfo p{line-height:1.55;margin-bottom:10px}
+.rescueInfo .eventRule{color:var(--subtext);font-weight:550}
+.rescueInfo .eventPrizes{gap:8px 22px;padding-top:16px;margin-block:18px 22px}
+.rescueInfo .eventPrizes strong{width:100%;font-size:14px;font-weight:650;color:var(--subtext)}
+.rescueInfo .eventPrizes span{gap:8px;font-size:16px}
+.rescueInfo .eventPrizes b{width:20px;text-align:center}
+#destination .eventActions .primary{line-height:1.35}
+#destination .eventActions .option{box-shadow:none;background:transparent}
+@media(max-width:940px){
+  .rescueInfo .eventActions{flex-direction:column}
+  #destination .rescueInfo .eventActions .option{width:100%}
+}
+@media(max-width:760px){
+  #destination .rescuePanel:not(.rescued){grid-template-columns:1fr}
+  #destination .rescuePanel .puzzleBoard{
+    grid-template-columns:minmax(82px,34%) 1fr;align-content:center;
+    align-items:end;gap:10px 16px;padding:18px 20px
+  }
+  .puzzlePicture{grid-row:span 2;padding:4px;border-radius:13px}
+  .puzzleBoard .puzzlePicture .puzzle{border-radius:10px}
+  .puzzleBoard .pieceTrack{width:100%;align-self:start}
+  .rescueInfo{padding:20px}
+  .rescueInfo .eventPrizes{margin-block:12px 16px;gap:8px 15px}
+  .rescueInfo .eventPrizes span{font-size:15px}
+}
+@media(prefers-reduced-motion:no-preference){
+  body[data-motion=on] .rankBoard .place{animation:standTall .52s cubic-bezier(.2,.72,.2,1) backwards}
+  body[data-motion=on] .rankBoard .place1{animation-delay:.09s}
+  body[data-motion=on] #destination.store .product:hover .sample{animation:none}
+  body[data-motion=on] #destination.store .product{transition:box-shadow .22s ease,transform .22s ease}
+  body[data-motion=on] #destination.store .product:has(button:enabled):hover{
+    transform:translateY(-2px);box-shadow:0 5px 16px #112f4314
+  }
+  body[data-motion=on] .puzzlePicture{animation:arrive .38s ease-out backwards}
+}
+@keyframes standTall{from{opacity:0;transform:translateY(22px)}}

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="5400" height="900" viewBox="0 0 5400 900" preserveAspectRatio="none">
+<title>Cache Valley from morning to dusk</title>
+<defs>
+  <!-- The colors shift along the course, from morning to dusk. -->
+  <linearGradient id="sky">
+    <stop stop-color="#cde9e3"/><stop offset=".28" stop-color="#dcefe8"/>
+    <stop offset=".49" stop-color="#c6e1f1"/><stop offset=".71" stop-color="#f7d6bf"/>
+    <stop offset="1" stop-color="#b6bada"/>
+  </linearGradient>
+  <linearGradient id="far">
+    <stop stop-color="#a4cec0"/><stop offset=".28" stop-color="#9bcbc9"/>
+    <stop offset=".5" stop-color="#91b8ce"/><stop offset=".72" stop-color="#daa8a0"/>
+    <stop offset="1" stop-color="#9296c3"/>
+  </linearGradient>
+  <linearGradient id="near">
+    <stop stop-color="#69a797"/><stop offset=".26" stop-color="#71afa8"/>
+    <stop offset=".5" stop-color="#6095b3"/><stop offset=".73" stop-color="#ac7c88"/>
+    <stop offset="1" stop-color="#676e9b"/>
+  </linearGradient>
+  <path id="star" d="M0-8 2-2 8 0 2 2 0 8-2 2-8 0-2-2Z" fill="#fffae8"/>
+</defs>
+
+<path fill="url(#sky)" d="M0 0H5400V900H0Z"/>
+<circle cx="714" cy="292" r="59" fill="#ffce74"/>
+<circle cx="3720" cy="321" r="74" fill="#ffedb8"/>
+<path d="M5038 199a56 56 0 1 0 72 66 64 64 0 0 1-72-66" fill="#fff6da"/>
+<use xlink:href="#star" x="4204" y="227"/>
+<use xlink:href="#star" x="4681" y="255"/>
+<use xlink:href="#star" x="4811" y="190"/>
+<use xlink:href="#star" x="5163" y="250"/>
+<use xlink:href="#star" x="5291" y="162"/>
+<path d="M467 246q8-1 13 6 4-8 13-9m6-15q6 0 10 5 3-6 10-7" fill="none" stroke="#528d86" stroke-width="3" stroke-linecap="round"/>
+
+<!-- A continuous silhouette, with open space above the ridges. -->
+<path fill="url(#far)" d="M0 298L213 385 456 319 511 336 647 266 837 390 1110 286 1381 395 1540 317 1746 382 1950 308 2221 386 2610 319 2927 365 3124 277 3387 384 3575 290 3790 392 3990 249 4170 371 4348 314 4482 361 4671 234 4840 367 4930 337 5046 393 5241 261 5400 345V900H0Z"/>
+<path fill="#fff9e9" d="M582 299L647 266 711 308 651 289 630 302 632 289ZM3925 295L3990 249 4051 290 3990 271 3980 282 3974 272ZM4600 282L4671 234 4734 284 4676 261 4658 270 4654 261Z"/>
+<path fill="url(#near)" d="M0 344Q135 284 338 368T693 377T1085 354T1490 353T1870 384T2275 361T2712 352T3090 366T3463 349T3845 367T4230 360T4630 372T5060 360T5400 341V900H0Z"/>
+
+</svg>

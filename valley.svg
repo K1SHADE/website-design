@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 186" preserveAspectRatio="none">
+<style>@media(prefers-reduced-motion:no-preference){.cloud{animation:drift 19s ease-in-out infinite alternate}@keyframes drift{to{transform:translateX(-24px)}}}</style>
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#9de2f6"/><stop offset="1" stop-color="#e9fbf3"/></linearGradient></defs>
+<path fill="url(#sky)" d="M0 0H700V186H0Z"/>
+<circle cx="632" cy="52" r="47" fill="#fffce6" opacity=".33"/>
+<path d="M426 34q7-1 11 6 3-8 12-8m-48 23q6 0 9 5 3-6 9-6" fill="none" stroke="#45979e" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="632" cy="52" r="34" fill="#ffda82"/>
+<g fill="#fffdf3" class="cloud"><path d="M583 69q4-13 20-11c9-25 42-19 44 0q24-3 27 10Z"/><path d="M337 37q5-11 18-9c6-19 30-17 35 0q16-2 20 8Z"/></g>
+<path fill="#a5d6ce" d="M182 186Q355 163 423 96T548 95Q585 123 700 71V186"/>
+<path fill="#78bda4" d="M276 186Q367 116 480 134T700 95V186"/>
+<path fill="#b6d984" d="M0 175Q92 154 255 171Q381 184 468 147T700 150V186H0"/>
+<path fill="#51977b" d="M305 186Q399 154 529 166T700 141V186"/>
+<g fill="#327460"><path d="M362 186q-29-27-13-25l20 15q-15-48 3-34l8 31q24-28 18-9l-16 22M656 186q-32-32-11-24l17 14q-7-50 9-33l3 29q27-57 26-26v40"/></g>
+<path stroke="#ffecae" stroke-width="4" stroke-linecap="round" d="M289 175l4-3m6 4 2-4m111-20 5-2m-15 5 2-4m271 26 4-4m7 2 1-5"/>
+<path fill="#85c568" d="M0 174Q76 182 132 170T320 186H0Z"/>
+<path fill="none" d="M54 179l-4-4m10 4 3-6m108 5-3-6m8 4 4-4" stroke="#e7f597" stroke-width="4" stroke-linecap="round"/>
+</svg>

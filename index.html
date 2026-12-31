@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learning Path | Cache AI</title>
+<meta name="description" content="Learn how AI works, try practical tools, and explore AI ethics in 24 short lessons and three chapter challenges.">
+<link rel="icon" href="cache.png">
+<link rel="stylesheet" href="nunito.css">
+<link rel="stylesheet" href="lesson.css"><link rel="stylesheet" href="shop.css">
+<link rel="stylesheet" href="streak.css"><link rel="stylesheet" href="motion.css">
+<link rel="stylesheet" href="scenery.css"><link rel="stylesheet" href="ranks.css">
+<link rel="stylesheet" href="events.css"><link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="path-polish.css?v=19">
+<link rel="stylesheet" href="study-polish.css">
+<link rel="stylesheet" href="catalog-polish.css">
+<link rel="stylesheet" href="interface.css?v=21">
+</head>
+<body data-page="learn">
+<div hidden role="status" id="saveWarning"></div>
+<div class="panorama" aria-hidden="true"><div class="landscape">
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" focusable="false" viewBox="0 0 1800 600">
+<defs>
+  <linearGradient id="sunset-sky" x2="0" y2="1">
+    <stop stop-color="#849fe5"/><stop offset=".43" stop-color="#e4aff0"/>
+    <stop offset=".74" stop-color="#ffaf81"/><stop offset="1" stop-color="#ffdf89"/>
+  </linearGradient>
+  <linearGradient id="midnight-sky" x2="0" y2="1">
+    <stop stop-color="#080e34"/><stop offset=".53" stop-color="#202c69"/>
+    <stop offset=".81" stop-color="#6553a4"/><stop offset="1" stop-color="#ef80a4"/>
+  </linearGradient>
+  <radialGradient id="moon-halo">
+    <stop stop-color="#fff6ca" stop-opacity=".42"/><stop offset="1" stop-color="#bbc6ff" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="far-ridge">
+    <stop stop-color="#86ccc9"/><stop offset=".32" stop-color="#81c8cd"/><stop offset=".54" stop-color="#bc83a3"/><stop offset="1" stop-color="#7666ae"/>
+  </linearGradient>
+  <linearGradient id="scene-sky">
+    <stop stop-color="#95e3db"/><stop offset=".31" stop-color="#76d2f4"/><stop offset=".57" stop-color="#98b9f7"/><stop offset=".85" stop-color="#c7a7ec"/><stop offset="1" stop-color="#f7b1be"/>
+  </linearGradient>
+  <linearGradient id="scene-haze" x2="0" y2="1">
+    <stop stop-color="#fffee5" stop-opacity="0"/><stop offset="1" stop-color="#fff4c8" stop-opacity=".93"/>
+  </linearGradient>
+  <radialGradient id="scene-shine"><stop stop-color="#ffdf81"/><stop offset="1" stop-color="#ffefa3" stop-opacity="0"/></radialGradient>
+  <linearGradient id="scene-sun" x2="0" y2="1"><stop stop-color="#ffdf66"/><stop offset="1" stop-color="#ff9b45"/></linearGradient>
+  <linearGradient id="scene-peaks">
+    <stop stop-color="#5dbdb1"/><stop offset=".5" stop-color="#6164a2"/><stop offset="1" stop-color="#42498b"/>
+  </linearGradient>
+  <linearGradient id="scene-hills">
+    <stop stop-color="#40ae83"/><stop offset=".33" stop-color="#238f8b"/><stop offset=".6" stop-color="#35477a"/><stop offset="1" stop-color="#20285b"/>
+  </linearGradient>
+  <linearGradient id="scene-meadow">
+    <stop stop-color="#97d958"/><stop offset=".29" stop-color="#53c486"/><stop offset=".62" stop-color="#33969c"/><stop offset="1" stop-color="#5589bd"/>
+  </linearGradient>
+  <linearGradient id="scene-forest" x2="0" y2="1">
+    <stop stop-color="#137866"/><stop offset=".38" stop-color="#12605a"/><stop offset="1" stop-color="#0b424a"/>
+  </linearGradient>
+  <g id="scene-pine">
+    <path d="M-1 0v-12h2V0zM0-34l-6 16 3-1-6 9 5-1-7 8 11-2 11 2-7-8 5 1-6-9 3 1Z"/>
+    <path fill="#073f4c" opacity=".32" d="M0-34l6 16-3-1 6 9-5-1 7 8L0-5Z"/>
+  </g>
+  <g id="scene-grove">
+    <use href="#scene-pine" transform="translate(-12 0) scale(.68)"/><use href="#scene-pine" transform="translate(12 2) scale(.48)"/><use href="#scene-pine"/>
+  </g>
+  <path id="scene-cloud" fill="#fffef1" d="M0 0q2-7 15-7a14 14 0 0 1 26-3q10-4 14 5 13 0 15 5Z"/>
+
+  <path id="scene-spark" fill="#fffacb" d="M0-5Q.5 0 4 0Q0 .5 0 5Q-.5 0-4 0Q0-.5 0-5"/>
+  <g id="scene-windows" fill="#ffdd73"><path d="M0 0h3v4H0zm6 0h3v4H6zM0 8h3v4H0zm6 8h3v4H6zM0 16h3v4H0z"/></g>
+  <path id="scene-arch" fill="#ffefd0" d="M0 0H26V22H23V14A10 10 0 0 0 3 14V22H0Z"/>
+</defs>
+<path fill="url(#scene-sky)" d="M0 0H1800V600H0Z"/>
+<path fill="url(#scene-haze)" d="M0 0H1800V302H0Z"/>
+<path fill="url(#sunset-sky)" style="opacity:var(--sunset,0)" d="M0 0H1800V302H0Z"/>
+<path fill="url(#midnight-sky)" style="opacity:var(--night,0)" d="M0 0H1800V302H0Z"/>
+<g style="opacity:var(--night,0)" fill="#e2edff">
+  <path stroke="#dfedff" stroke-width="2.3" stroke-linecap="round" stroke-dasharray=".1 47 1 118 .1 69" d="M900 43l920 64M982 131l860-62M1010 187l770-53M1090 81l510 117M1240 29l571 180"/>
+</g>
+<g class="sunrise">
+  <circle class="halo" cx="489" cy="212" r="114" fill="url(#scene-shine)" opacity=".7"/>
+  <circle cx="489" cy="212" r="38" fill="url(#scene-sun)"/>
+</g>
+<g fill="#fffef1" style="opacity:calc(.76 - var(--night,0)*.6)">
+  <g class="cloudBank"><use href="#scene-cloud" transform="translate(355 161) scale(.72)"/></g>
+  <g class="cloudBank" style="--drift:46s;--phase:-22s"><use href="#scene-cloud" transform="translate(574 184) scale(1.18)"/></g>
+  <g class="cloudBank" style="--drift:32s;--phase:-10s"><use href="#scene-cloud" x="813" y="202"/></g>
+  <g class="cloudBank" style="--drift:40s;--phase:-29s"><use href="#scene-cloud" x="1062" y="164"/></g>
+  <g class="cloudBank" style="--drift:29s;--phase:-7s"><use href="#scene-cloud" transform="translate(1304 220) scale(.72)"/></g>
+</g>
+<g class="flock" stroke="#236579" fill="none" stroke-width="2.4" stroke-linecap="round">
+  <g transform="translate(412 201)">
+    <g class="birdWings"><path d="M0 0Q-4-5-10-5"/><path d="M0 0Q3-6 10-7"/></g>
+  </g>
+  <g transform="translate(429 185) scale(.72)">
+    <g class="birdWings" style="--beat:1.24s;--phase:-.5s"><path d="M0 0Q-4-5-10-5"/><path d="M0 0Q3-6 10-7"/></g>
+  </g>
+</g>
+<g class="orbitalSky">
+<circle cx="1585" cy="177" r="77" fill="url(#moon-halo)"/>
+<path fill="#fff8d7" d="M1594 156a24 24 0 1 1-27 38 23 23 0 0 0 27-38"/>
+<g class="constellation" fill="#fffcdf">
+  <use href="#scene-spark" x="1401" y="170"/><use href="#scene-spark" x="1442" y="210"/><use href="#scene-spark" x="1523" y="120"/>
+  <use href="#scene-spark" x="1648" y="188"/><use href="#scene-spark" x="1729" y="151"/>
+  <circle cx="1390" cy="208" r="2"/><circle cx="1495" cy="164" r="2"/><circle cx="1560" cy="143" r="1.6"/><circle cx="1663" cy="131" r="1.8"/>
+</g>
+<!-- The station is parked over the observatory when motion is disabled. -->
+<g transform="translate(1500 151)">
+  <g class="station">
+    <g transform="rotate(-18)">
+      <path stroke="#43597a" stroke-width="3" d="M-29 0H29M0-12V13"/>
+      <g id="scene-array" fill="#405d96" stroke="#fff0c8" stroke-width=".9">
+        <rect x="-29" y="-12" width="7" height="24" rx="1"/>
+        <rect x="-19" y="-12" width="7" height="24" rx="1"/>
+        <path stroke="#9dc7eb" stroke-width=".7" d="M-28-6h5m5 0h5m-15 6h5m5 0h5m-15 6h5m5 0h5"/>
+      </g>
+      <use href="#scene-array" transform="scale(-1 1)"/>
+      <rect x="-10" y="-4" width="20" height="8" rx="3" fill="#fff7e6"/>
+      <rect x="-4" y="-10" width="8" height="22" rx="3" fill="#fff5ce" stroke="#627697" stroke-width=".8"/>
+      <path stroke="#fa8854" stroke-width="2.5" d="M-4-6H4M-4 7H4"/>
+      <circle r="2.7" fill="#477f9c"/>
+      <path stroke="#576985" stroke-width="1.5" d="M-8-2v-8l4-5"/>
+      <circle class="beacon" cx="-4" cy="-15" r="1.7" fill="#ff7048"/>
+    </g>
+  </g>
+</g>
+</g>
+<!-- Distant summits and the lake -->
+<path fill="url(#far-ridge)" d="M0 245L101 217 179 247 213 234 341 263 448 201 531 245 601 220 756 274 854 237 918 259 1022 211 1120 259 1209 232 1297 275 1435 225 1537 254 1683 202 1800 243V350H0Z"/>
+<path fill="#182960" opacity=".34" d="M448 201L341 263 371 310H490L432 226ZM1022 211L918 259 934 307H1071L1009 234ZM1683 202L1537 254 1550 310H1735L1664 224Z"/>
+<path fill="#fff8e7" d="M401 228l47-27 47 25-35-8-12 7-8-6Zm586 0 35-17 45 22-37-10-8 6-8-6Zm645-8 51-18 39 14-30-3-8 5-15-5Z"/>
+<path fill="url(#scene-peaks)" d="M0 261Q85 216 227 248T493 267Q643 222 733 255T912 277Q1023 248 1144 265T1356 274Q1435 257 1513 268T1800 230V353H0Z"/>
+<path fill="url(#scene-hills)" d="M0 233C140 221 240 315 375 288S540 262 698 288S867 269 1033 297Q1204 243 1334 267T1592 290Q1708 238 1800 264V360H0Z"/>
+<path class="lake" fill="#74d4dd" d="M385 318Q463 293 557 293H1190Q1250 293 1300 318L1159 336H500Z"/>
+<path stroke="#fffad1" opacity=".72" stroke-linecap="round" stroke-width="2" d="M555 298h36m8 0h11m251 3h28m9 0h15m9 5h38m144-6h33"/>
+<!-- Radio telescope -->
+<g transform="translate(347 296)">
+  <path fill="#184c55" d="M-23 4L-6-38H5L23 4Z"/>
+  <path fill="#60a99d" d="M-12 0L-1-24 10 0Z"/>
+  <path fill="none" stroke="#17535c" stroke-width="2.7" d="M-35-72L14-68 33-31"/>
+  <path fill="#ffb657" d="M-36-73Q-33-6 35-30Z"/>
+  <path fill="#fff7dc" d="M-36-73Q-26-18 35-30Z"/>
+  <path stroke="#17535c" stroke-width="3" d="M-36-73L35-30"/>
+  <circle cx="14" cy="-68" r="4.5" fill="#ff693f"/>
+  <g stroke="#246e78" fill="none" stroke-linecap="round" stroke-width="2"><path d="M17-79q8 2 9 10M19-86q12 2 14 15"/></g>
+  <path fill="#f78242" d="M25 4v-20h28V4Z"/>
+  <path fill="#fff2b0" d="M30-12h6v6h-6zm10 0h6v6h-6z"/>
+  <path stroke="#164b52" stroke-width="3" d="M22-16h34M46-16V-38"/>
+</g>
+<path stroke="#ffda85" stroke-width="2.5" stroke-linecap="round" opacity=".85" d="M892 299h11m7 3h26m-20 4h13m-8 4h4m28-11h7"/>
+<!-- Connected city and viaduct -->
+<g class="skyline" transform="translate(922 294)">
+  <path fill="#283465" d="M-87 1v-22h14v-12h13v21h6v-39h16v37h8v-23h18v37H7v-52h14v19h12v9h18v21Z"/>
+  <path fill="#ffe7ae" d="M-71 1v-19h21v19zm38 0v-26h14v26zm59 0v-35h18V1Z"/>
+  <path fill="#2b6282" d="M-17 1l5-69h14L8 1Zm62 0v-23h16v23z"/>
+  <path fill="#191b49" opacity=".52" d="M-5-70L2-75 8 0H-5ZM14-50H21V0H14ZM35-34H44V0H35Z"/>
+  <path fill="#ff8658" d="M-12-68l14-9v9zm-46 45h12V1h-12Z"/>
+  <path stroke="#235978" stroke-width="2" d="M-5-70v-21"/>
+  <circle class="beacon" cx="-5" cy="-92" r="3" fill="#ff7653"/>
+  <use href="#scene-windows" x="-51" y="-46"/><use href="#scene-windows" x="-9" y="-60"/><use href="#scene-windows" x="-9" y="-35"/><use href="#scene-windows" x="10" y="-46"/>
+  <path fill="#205778" d="M-117 2q18-13 39-9h133q24-6 53 9Z"/>
+</g>
+<g transform="translate(983 283)">
+  <use href="#scene-arch"/><use href="#scene-arch" x="26"/><use href="#scene-arch" x="52"/><use href="#scene-arch" x="78"/>
+  <path fill="#ec815e" d="M-5-3h122v4H-5Z"/>
+  <clipPath id="scene-viaduct"><rect x="-4" y="-16" width="121" height="13"/></clipPath>
+  <g clip-path="url(#scene-viaduct)">
+    <g class="train">
+      <path fill="#fff7e6" d="M32-3Q32-12 40-12H68Q74-12 78-3Z"/>
+      <path fill="#22556b" d="M38-10h8v4h-10zm11 0h7v4h-7zm10 0h7v4h-7zm10 0h2l4 4h-6Z"/>
+      <path stroke="#fc8040" stroke-width="1.5" d="M33-4H77"/>
+    </g>
+  </g>
+</g>
+<!-- Observatory -->
+<g transform="translate(1512 283)">
+  <path fill="#fff2d9" d="M-45 14v-32h14v-19a31 31 0 0 1 62 0v19h14V14Z"/>
+  <path fill="#ff9367" d="M-31-37a31 31 0 0 1 62 0Z"/>
+  <path fill="#c45065" d="M0-68Q24-65 21-37h10A31 31 0 0 0 0-68"/>
+  <path fill="#344a70" d="M-12-37q0-29 12-31-5 10-3 31zm-21 0h66v4h-66zm-16 17h98v5h-98zM-7 10V-9H7V4Z"/>
+  <path fill="#242953" opacity=".52" d="M-31-37Q-31-65 0-68Q-21-59-14-37V-19H4V12H-45V-18H-31Z"/>
+  <path stroke="#ffcf67" stroke-width="5" d="M-24-28v5m9-5v5m9-5v5m9-5v5m9-5v5m9-5v5"/>
+  <path fill="#ffca66" d="M-36-10h7v7h-7zm12 0h7v7h-7zm44 0h7v7h-7zm12 0h7v7h-7z"/>
+  <path stroke="#16214b" stroke-width="9" d="M-9-51L-38-77"/>
+  <path stroke="#fef2c2" stroke-width="4" d="M-43-71l11-12"/>
+</g>
+<g class="pines" fill="#176453">
+  <g><use href="#scene-grove" transform="translate(57 293) scale(1.4)"/></g><g><use href="#scene-grove" transform="translate(112 300) scale(.8)"/></g>
+  <g><use href="#scene-grove" transform="translate(291 300) scale(.84)"/></g><g><use href="#scene-pine" x="412" y="299"/></g>
+  <g><use href="#scene-grove" transform="translate(698 302) scale(1.6)"/></g><g><use href="#scene-grove" x="745" y="301"/></g>
+  <g><use href="#scene-grove" x="1164" y="304"/></g><g><use href="#scene-grove" transform="translate(1194 304) scale(1.5)"/></g>
+  <g><use href="#scene-grove" x="1450" y="295"/></g><g><use href="#scene-grove" transform="translate(1620 296) scale(1.3)"/></g>
+</g>
+<path fill="url(#scene-meadow)" d="M0 269C162 307 189 304 331 294S523 339 674 302S846 337 1052 303S1270 332 1464 290S1669 327 1800 288V390H0Z"/>
+<!-- Long wedges of shade fall away from the light across the slopes. -->
+<path fill="#09234a" opacity=".34" d="M325 295l42 1-78 13-48-3Zm-48 5h30l-57 7-30-3Zm124-4h21l-35 8-18-2Zm1036-2 23-3-42 17-19-2Zm32-4 83-12-81 30-84 5Zm133-9 32 3-48 15-28-4Z"/>
+<path class="lowerRidge" fill="#268961" opacity=".65" d="M0 291Q101 273 227 308T481 309T784 327T1058 312T1359 325T1593 310T1800 308V390H0Z"/>
+<defs><path id="scene-ground" d="M0 300C184 311 197 355 433 320S651 337 814 328S1040 303 1186 324S1398 344 1531 318S1674 301 1800 325V600H0Z"/></defs>
+<use href="#scene-ground" fill="url(#scene-forest)"/>
+<use href="#scene-ground" fill="#121638" style="opacity:calc(var(--night,0)*.72 + var(--sunset,0)*.19)"/>
+<path fill="#094a50" opacity=".34" d="M0 434Q178 470 305 438T592 446T938 442T1269 454T1555 442T1800 451V600H0Z"/>
+<path fill="#093d45" opacity=".44" d="M0 539Q115 503 282 533T606 520T933 535T1250 522T1603 539T1800 521V600H0Z"/>
+</svg>
+</div><div class="finish"></div></div>
+<div class="sidebar">
+ <div class="railHeader">
+  <button class="brand" onclick="home()" aria-label="Cache AI home"><img src="cache.png" alt=""><strong>Cache<span>AI</span></strong></button>
+  <button class="railSwitch" aria-label="Collapse sidebar" aria-controls="mainNav" aria-expanded="true">
+   <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="M9 4v16M16.5 9.5 14 12l2.5 2.5"/></svg>
+  </button>
+ </div>
+ <nav id="mainNav" aria-label="Main navigation">
+  <span class="navGroup">Learning</span>
+  <button class="selected" aria-label="Learn" onclick="home()" data-icon="book"><span>Learn</span></button>
+  <button aria-label="Practice" onclick="practice()" data-icon="practice"><span>Practice</span></button>
+  <button aria-label="Progress" onclick="showProgress()" data-icon="clockfire"><span>Progress</span></button>
+  <span class="navGroup">Explore</span>
+  <button aria-label="Leaderboard" onclick="ranks.open()" data-icon="ranks"><span>Leaderboard</span></button>
+  <button id="events" aria-label="Events" onclick="winter()" data-icon="calendar"><span>Events</span></button>
+  <button aria-label="Shop" onclick="shop()" data-icon="shop"><span>Shop</span></button>
+  <span class="navGroup" id="resourcesLabel">Resources</span>
+  <button aria-label="Paperwork" onclick="paperwork()" data-icon="paperwork"><span>Paperwork</span></button>
+  <button id="moreButton" popovertarget="moreMenu" aria-label="More" aria-controls="moreMenu" data-icon="more"><span>More</span></button>
+  <div id="moreMenu" popover="auto" aria-label="More pages" role="group"></div>
+ </nav>
+ <div class="utility">
+  <button class="avatar" aria-label="Profile" onclick="profile()"><span class="sidePortrait"></span><span>Profile</span></button>
+  <button onclick="settings()" data-icon="gear" aria-label="Settings"><span>Settings</span></button>
+ </div>
+</div>
+<div id="railHint" aria-hidden="true" hidden></div>
+<main>
+<div class="pageTitle"><h1 tabindex="-1">Learning Path</h1><div class="pathActions"><button class="chapterPicker" aria-label="Chapters" popovertarget="roads" aria-controls="roads"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><b>Chapters</b><span data-icon="down"></span></button><div id="roads" popover="auto" role="navigation" aria-label="Chapters"></div>
+<button class="lessonSearch" aria-label="Search Lessons" popovertarget="lessonFinder" aria-controls="lessonFinder"><span data-icon="search"></span><span class="searchLabel">Search</span></button>
+<div id="lessonFinder" popover="auto" role="search" aria-label="Search Lessons"></div></div></div>
+<div class="tools">
+<button class="mobileBrand" onclick="home()" aria-label="Cache AI"><img src="cache.png" alt=""><strong>Cache <span>AI</span></strong></button>
+<button id="flame" onclick="showStreak()" title="Day Streak"></button>
+<button id="xp" onclick="ranks.open()" title="View Your Rank"></button>
+<button id="wallet" onclick="shop()"></button>
+<button class="avatar" aria-label="Profile" onclick="profile()"></button>
+</div>
+<article aria-label="Course map">
+<section class="unit">
+<div class="banner">
+<div class="copy"><div class="chapter"></div><h2></h2></div>
+</div>
+<div class="lessonTrack">
+ <svg class="courseCurve" aria-hidden="true">
+  <path id="lessonRoute"/><g clip-path="url(#routeWindow)"><g class="waypoints"></g></g><clipPath id="routeWindow"><rect y="-300" height="1000"/></clipPath>
+  <defs>
+   <g id="trailMark">
+    <circle r="12" fill="var(--route-base)"/>
+    <g style="display:var(--leaf-display,none)" fill="currentColor">
+     <path d="M-1 6Q-11 4-9-5Q0-4-1 6M1 4Q0-7 10-8Q10 3 1 4"/>
+     <circle cy="7" r="1.6"/>
+    </g>
+    <g style="display:var(--grid-display,none)" fill="none" stroke="currentColor" stroke-width="2">
+     <rect x="-7" y="-7" width="14" height="14" rx="3"/><rect x="-2" y="-2" width="4" height="4" fill="currentColor"/>
+    </g>
+    <path style="display:var(--star-display,none)" fill="currentColor" d="M0-11Q1-1 10 0Q1 1 0 11Q-1 1-10 0Q-1-1 0-11"/>
+    <path style="display:var(--hex-display,none)" fill="currentColor" fill-rule="evenodd" d="M0-10 9-5V5L0 10-9 5V-5ZM0-6-5-3V3L0 6 5 3V-3Z"/>
+    <path style="display:var(--ice-display,none)" fill="none" stroke="currentColor" stroke-width="2" d="M0-10V10M-9-5 9 5M-9 5 9-5M-4-7 0-4 4-7M-4 7 0 4 4 7"/>
+   </g>
+  </defs>
+ </svg>
+ <button class="previous" aria-label="Previous lessons" data-icon="down"></button>
+ <div class="map" role="region" aria-label="All lessons, scroll horizontally" tabindex="0"></div>
+ <button class="following" aria-label="Next lessons" data-icon="down"></button>
+</div></section>
+</article>
+<footer id="courseSummary"><div class="tools"></div></footer>
+<header id="studyHeader"></header>
+<section id="destination"></section>
+<aside>
+<section class="sideCard">
+<div class="cardHeader"><h2>Daily Quests</h2><button class="clock" onclick="showQuests()" aria-label="View Daily Quest Rewards"><svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.4"><circle cx="12" cy="12" r="9.4"/><path d="M12 6.8v5.5l3 2"/></svg><span id="timeLeft"></span></button></div>
+<div id="quests"></div>
+</section>
+<section class="sideCard week"><div class="cardHeader"><h2>Day Streak</h2><button onclick="showStreak()">View Rewards</button></div><div id="stats"></div></section>
+<button class="overview sideCard" onclick="showProgress()"></button>
+</aside>
+</main>
+<dialog aria-labelledby="panelTitle"><button class="close" aria-label="Close" data-icon="close" onclick="modal.close()"></button><div id="panel"></div></dialog>
+<script src="icons.js"></script><script src="app.js"></script><script src="slides.js"></script><script src="questions.js"></script><script src="sets.js"></script><script src="lessonSets.js"></script><script src="portraits.js"></script><script src="shop.js"></script><script src="streak.js"></script><script src="effects.js"></script><script src="scenery.js"></script><script src="ranks.js"></script><script src="path.js?v=22"></script><script src="logic.js?v=22"></script><script src="events.js"></script>
+<script src="shell.js"></script><script src="navigation.js?v=22"></script><script src="developer.js?v=16"></script></body></html>

@@ -1,0 +1,16 @@
+.landmark{position:absolute;left:var(--side);translate:-50% -50%;width:min(29%,166px);isolation:isolate}
+.landmark svg,.newScene svg{display:block;width:100%;overflow:visible;transform-origin:50% 82%}
+.newScene{display:flex;align-items:center;justify-content:center;gap:16px;padding:8px 12px;margin:12px 0;border:2px solid var(--accent);background:var(--soft);color:#183c35;border-radius:18px}
+.newScene svg{width:min(36%,108px);flex:none}
+.newScene span{font-size:14px}
+.newScene strong{display:block;font-size:18px;line-height:1.2;margin-top:4px}
+@keyframes landmarkPop{0%{opacity:0;transform:translateY(8px) scale(.15)}54%{opacity:1;transform:translateY(-7px) scale(1.12) rotate(-4deg)}78%{transform:scale(.95) rotate(2deg)}100%{transform:none}}
+@media(prefers-reduced-motion:no-preference){
+ body[data-motion=on] :is(.newScene,.landmark.appear) svg{animation:landmarkPop .68s .09s backwards}
+ body[data-motion=on] .landmark:not(.appear):hover svg{animation:hop 1.6s -.99s}
+}
+@media(max-width:580px){
+ .landmark{left:var(--edge);width:20%}
+ .newScene{gap:9px;padding:7px}
+ .newScene strong{font-size:16px}
+}
