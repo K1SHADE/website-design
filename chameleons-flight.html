@@ -1,0 +1,354 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>Chameleon's Flight</title>
+<style>*{margin:0}canvas{display:block;width:100vw;height:100dvh;touch-action:none;background:#adebfa;cursor:pointer}
+dialog{margin:auto;box-sizing:border-box;width:min(440px,92vw);padding:clamp(18px,5vw,32px);border:0;border-radius:28px;background:#fffef8;color:#194933;text-align:center;font:600 17px "Avenir Next",system-ui;box-shadow:0 8px 0 #19493322,0 22px 70px #19493326;max-height:94dvh}
+dialog::backdrop{background:#14483f38;backdrop-filter:blur(5px)}
+#round{color:#38775a;text-transform:uppercase;letter-spacing:1.6px;font:bold 12px system-ui}
+h2{font:800 clamp(21px,5vw,26px)/1.2 "Arial Rounded MT Bold",system-ui;margin:12px 0 22px;text-wrap:balance}
+button{display:flex;align-items:center;gap:14px;width:100%;border:2px solid transparent;border-radius:16px;padding:10px 14px;margin-top:10px;background:#edf4ea;color:inherit;font:inherit;cursor:pointer;text-align:left}
+button span{display:grid;place-items:center;background:white;border-radius:10px;width:32px;height:32px;font:bold 15px system-ui}
+@media(hover:hover){button:enabled:hover{border-color:#69b26a;background:#e0f6d6}}
+button:focus-visible{outline:3px solid #367758;outline-offset:2px}
+button:disabled{cursor:default;opacity:1}
+button.correct{background:#d7f8bb;border-color:#68b949}
+button.wrong{background:#ffe5db;border-color:#ed957c;color:#853926}
+#resume{background:#194933;color:white;border-radius:28px;justify-content:center;padding:12px}
+#resume:hover{background:#276747}
+[hidden]{display:none}
+#result{margin-top:19px;font-size:15px}
+@media(max-height:490px){dialog{padding:12px 18px}button{padding:3px 10px;margin-top:5px}h2,#result{margin:5px;font-size:17px}#resume{padding:6px}}
+#choices button,h2,#result{overflow-wrap:anywhere}
+#choices span{flex-shrink:0}
+</style>
+<canvas aria-label="Chameleon's Flight. Tap or press Space to fly through bamboo. P pauses."></canvas>
+<dialog aria-labelledby="question"><div id="round"></div><h2 id="question"></h2><div id="choices"></div><p id="result" role="status"></p><button id="resume" hidden>Keep flying</button></dialog>
+<script type="application/json" id="bank">
+[
+  [
+    "Which animal has three hearts?",
+    "Octopus",
+    "Dolphin",
+    "Sea turtle"
+  ],
+  [
+    "Which mammal lays eggs?",
+    "Platypus",
+    "Otter",
+    "Beaver"
+  ],
+  [
+    "What does a tadpole grow into?",
+    "Frog",
+    "Lizard",
+    "Fish"
+  ],
+  [
+    "Which animal can move its eyes independently?",
+    "Chameleon",
+    "Rabbit",
+    "Wolf"
+  ],
+  [
+    "Which bird can fly backward?",
+    "Hummingbird",
+    "Ostrich",
+    "Penguin"
+  ],
+  [
+    "What do giant pandas mostly eat?",
+    "Bamboo",
+    "Fish",
+    "Acorns"
+  ],
+  [
+    "Which animal is the fastest on land?",
+    "Cheetah",
+    "Lion",
+    "Gazelle"
+  ],
+  [
+    "Which of these animals is a mammal?",
+    "Whale",
+    "Shark",
+    "Stingray"
+  ],
+  [
+    "How many legs does a spider have?",
+    "Eight",
+    "Six",
+    "Ten"
+  ],
+  [
+    "Which animal builds dams?",
+    "Beaver",
+    "Badger",
+    "Squirrel"
+  ],
+  [
+    "Which animal is the largest alive today?",
+    "Blue whale",
+    "African elephant",
+    "Whale shark"
+  ],
+  [
+    "Which animal uses echolocation to hunt at night?",
+    "Bat",
+    "Owl",
+    "Fox"
+  ],
+  [
+    "What is a baby kangaroo called?",
+    "Joey",
+    "Cub",
+    "Calf"
+  ],
+  [
+    "Which animal has black skin under its white fur?",
+    "Polar bear",
+    "Arctic hare",
+    "Snow leopard"
+  ],
+  [
+    "Which reptile carries a shell?",
+    "Tortoise",
+    "Iguana",
+    "Gecko"
+  ],
+  [
+    "Which animal has a horn made of keratin?",
+    "Rhinoceros",
+    "Elephant",
+    "Walrus"
+  ]
+]
+</script>
+<script>
+const bank=document.getElementById('bank')
+const facts=JSON.parse(bank.textContent)
+
+const c=document.querySelector('canvas'),g=c.getContext('2d'),ink='#194933',lime='#a5df2c',green='#299f49',white='#fffef5',pi=Math.PI
+let W,H=800,X,y=400,v=0,t=0,mode='ready',score=0,best=0,poles=[],audio,dead=0
+try{best=+localStorage.chromaQuizBest||0}catch{}
+let cleared=0
+function recordCorrectAnswer(){
+ score++
+ if(score>best){
+   best=score
+   try{localStorage.chromaQuizBest=best}catch{}
+ }
+}
+function resize(){
+ const old=X
+ W=H*innerWidth/innerHeight
+ X=Math.min(W*.27,360)
+ if(old)for(let p of poles)p.x+=X-old
+ const scale=Math.min(devicePixelRatio*innerHeight/H,3)
+ c.width=W*scale;c.height=H*scale;g.setTransform(scale,0,0,scale,0,0)
+}
+resize();onresize=resize
+function paint(p,f,s,w){g.fillStyle=f;g.fill(p);if(s){g.strokeStyle=s;g.lineWidth=w;g.stroke(p)}}
+function path(d,...a){paint(new Path2D(d),...a)}
+function box(x,y,w,h,r,...a){let p=new Path2D;p.roundRect(x,y,w,h,r);paint(p,...a)}
+function oval(x,y,w,h,f,r=0){let p=new Path2D;p.ellipse(x,y,w,h,r,0,pi*2);paint(p,f)}
+function at(x,y,s,fn){g.save();g.translate(x,y);g.scale(s,s);fn();g.restore()}
+function label(str,x,y,size,f=ink,stroke=0){
+ g.font='1000 '+size+'px "Arial Rounded MT Bold","Avenir Next",sans-serif';g.textAlign='center';g.textBaseline='middle';g.lineJoin='round'
+ if(stroke){g.strokeStyle=ink;g.lineWidth=stroke;g.strokeText(str,x,y)}
+ g.fillStyle=f;g.fillText(str,x,y)
+}
+function hero(){
+ oval(-14,22,65,32,'#348d38')
+ oval(-76,24,34,33,green)
+ path('M-88 49 C-123 35 -98 -12 -68 2 C-37 17 -62 50 -82 38 C-99 28 -85 10 -75 17 C-68 22 -76 30 -78 24 C-84 30 -68 35 -66 24 C-63 5 -97 7 -96 28 Q-94 42 -88 49','#8fce17')
+ for(let x of [-35,28])at(x,37,1,()=>path('M0 0 Q-3 11 -13 18 Q-19 25 -10 26 L6 26 Q13 20 3 18 Q26 0 10 -5Z',green))
+ box(4,-86,9,40,4,ink)
+ path('M-39 3 Q-48 -30 -26 -51 C-9 -68 -24 -89 5 -78 Q28 -72 47 -48 Q92 -37 91 8 Q88 46 27 43 Q-27 42 -39 3','#82c813')
+ path('M-33 15 C-38 -18 -5 -56 30 -22 Q48 -3 51 -22 Q57 -51 79 -30 C118 21 78 46 27 43 Q-19 41 -33 15',lime)
+ for(let [x,a,r] of [[1,-11,21],[67,-20,17]]){
+ oval(x,a,r,r+2,'white');oval(x+4,a, r*.56,r*.68,'#324f34');oval(x+2,a-5,3.7,4.8,'white')}
+ oval(40,6,2.8,5,'#58982c',-.4);oval(49,6,2.8,5,'#58982c',.4)
+ path('M19 15 Q43 26 68 19 Q73 19 68 24 Q43 44 19 21 Q15 16 19 15',ink)
+ for(let x of [-53,47])at(x,32,1,()=>path('M0 0 Q-10 15 -6 33 Q-3 39 5 35 Q15 39 16 33 Q16 28 9 27 Q22 -3 0 0',green))
+ box(-14,-82,45,11,5,'#f59a24')
+ at(8,-93,.18+.82*Math.abs(Math.cos(t*14)),()=>{
+ for(let k of [-1,1]){g.scale(k,1);path('M0 0 Q75 -20 80 -5 Q89 12 0 3','#ff8043');g.scale(k,1)}})
+ oval(8,-94,11,10,'#ffbc35')
+}
+function scene(){
+ let sky=g.createLinearGradient(0,0,0,750);sky.addColorStop(0,'#91def8');sky.addColorStop(1,'#edfff4');box(0,0,W,H,0,sky)
+ for(const [x,y,size] of [[.13,269,.88],[.85,145,.62],[.94,495,.78]]){
+   at(W*x,y,size*Math.min(1,W/800),()=>{
+     box(-105,0,210,35,18,'#ffffffcb')
+     path('M-87 1 Q-83 -33 -49 -27 C-38 -93 39 -86 44 -38 Q89 -40 87 1Z','#ffffffcb')
+   })
+ }
+ box(0,747,W,53,0,'#91da53')
+ box(0,747,W,8,0,'#b9eb63')
+}
+function bamboo(p){
+ for(let k of [-1,1]){
+ g.save();g.translate(p.x,p.mid+k*113);g.scale(1,k)
+ box(-34,10,68,800,8,'#359e45');box(-30,10,53,800,6,'#81ce35');box(-23,10,10,800,5,'#b6e955')
+ for(let a=132;a<750;a+=135)box(-37,a,74,10,5,'#459e38')
+ box(-42,0,84,36,10,'#388c40');box(-40,1,80,28,9,'#95dc39');box(-33,4,60,6,3,'#cafa69')
+ oval(50,49,23,9,'#42ae4d',-.67);oval(48,62,16,7,'#69bf35',.24)
+ g.restore()}
+}
+function actionButton(text,y){
+ at(W/2,y,Math.min(1,W/300),()=>{
+   box(-124,-33,248,74,35,'#0b3529')
+   box(-124,-35,248,70,35,ink)
+   label(text,0,1,28,white)
+ })
+}
+function draw(){
+ scene()
+ const cx=W/2
+ if(mode==='ready'){
+   at(cx,165,Math.min(1,W/410),()=>{
+     label("Chameleon's",0,-36,54)
+     label('Flight',0,45,96,white,9)
+   })
+   at(cx+10,422+Math.sin(t*3)*6,Math.min(1.27,W/300),hero)
+   actionButton('Start Game',591)
+   label('Tap or press Space to fly',cx,675,Math.min(20,W/16),'#346254')
+   if(best)label('Best  '+best,cx,46,19)
+   return
+ }
+ if(mode==='over'){
+   at(cx+6,196,.78,hero)
+   label('Game Over',cx,318,Math.min(61,W*.15))
+   at(cx,440,Math.min(1,W/365),()=>{
+     box(-165,-60,330,120,28,white)
+     box(-1,-32,2,64,1,'#d8e8db')
+     for(const [x,title,value] of [[-82,'Score',score],[82,'Best',best]]){
+       label(title,x,-23,19,'#43735f')
+       label(value,x,19,42)
+     }
+   })
+   actionButton('Try Again',602)
+   return
+ }
+ poles.forEach(bamboo)
+ at(X,y,.36,()=>{g.rotate(v*.00085);hero()})
+ if(mode==='paused'){
+   box(0,0,W,H,0,'#edfff4da')
+   label('Paused',cx,317,54)
+   actionButton('Resume',430)
+ }else if(mode==='playing'){
+   box(cx-61,23,122,52,26,white)
+   label('Score '+score,cx,50,score<1000?22:18)
+   oval(W-49,49,26,26,white)
+   for(let a of [-9,3])box(W-49+a,39,6,20,2,ink)
+ }
+}
+function beep(hz,end){
+ if(!audio)return
+ let o=audio.createOscillator(),a=audio.createGain(),n=audio.currentTime
+ o.frequency.value=hz;o.frequency.exponentialRampToValueAtTime(end,n+.13);a.gain.value=.07;a.gain.exponentialRampToValueAtTime(.001,n+.16);o.connect(a).connect(audio.destination);o.start();o.stop(n+.17)
+}
+const quiz=document.querySelector('dialog[aria-labelledby=question]'),choices=document.querySelector('#choices'),resume=document.querySelector('#resume'),result=document.querySelector('#result')
+let pool=[],lastQuestion,correct,answered=false
+quiz.oncancel=e=>e.preventDefault()
+function updateRound(){document.querySelector('#round').textContent='Quiz '+(cleared+1)+' · Score '+score}
+function ask(p){
+ p.asked=true;mode='quiz';answered=false
+ if(!pool.length)pool=facts.slice()
+ let i=Math.floor(Math.random()*pool.length)
+ if(pool[i]===lastQuestion)i=(i+1)%pool.length
+ lastQuestion=pool.splice(i,1)[0]
+ const [prompt,...answers]=lastQuestion
+ correct=answers[0]
+ document.querySelector('#question').textContent=prompt
+ updateRound()
+ result.textContent='Choose an answer';resume.hidden=true;choices.replaceChildren()
+ for(let n=1;n<=3;n++){
+   const b=document.createElement('button')
+   b.value=answers.splice(Math.floor(Math.random()*answers.length),1)[0]
+   const key=document.createElement('span')
+   key.textContent=n
+   b.append(key,b.value)
+   b.onclick=()=>{
+     if(answered)return
+     answered=true
+     for(const option of choices.children){
+       option.disabled=true
+       if(option.value===correct)option.className='correct'
+     }
+     if(b.value===correct){
+       recordCorrectAnswer()
+       result.textContent='Correct! +1 point'
+     }else{
+       score--
+       b.className='wrong'
+       result.textContent='−1 point. The answer is '+correct+'.'
+     }
+     updateRound()
+     resume.hidden=false;resume.focus()
+   }
+   choices.append(b)
+ }
+ quiz.showModal()
+}
+resume.onclick=()=>{quiz.close();mode='playing';act()}
+function pause(){if(mode==='playing')mode='paused';else if(mode==='paused')mode='playing'}
+function act(){
+ if(mode==='paused')return pause()
+ if(mode==='over'&&t-dead<.35)return
+ if(mode==='quiz')return
+ if(mode!=='playing'){
+   mode='playing';score=0;cleared=0;y=400
+   poles=[{x:X+quizDistance+speed*introSeconds,mid:400}]
+ }
+ v=-329;beep(340,700)
+}
+c.onpointerdown=e=>{
+ audio??=new AudioContext()
+ let x=e.clientX*W/innerWidth,a=e.clientY*H/innerHeight
+ if(mode==='playing'&&a<82&&x>W-82)pause()
+ else act()
+}
+onkeydown=e=>{
+ if(e.repeat){if(mode==='quiz')e.preventDefault();return}
+ if(mode==='quiz'){
+   if(!answered&&e.code==='Space')e.preventDefault()
+   if(/^[123]$/.test(e.key))choices.children[Number(e.key)-1].click()
+   return
+ }
+ if(['Space','ArrowUp','Enter'].includes(e.code)){audio??=new AudioContext();act()}
+ if(e.code==='KeyP')pause()
+ if(e.code==='KeyF')document.fullscreenElement?document.exitFullscreen():c.requestFullscreen()
+}
+onblur=()=>{if(mode==='playing')pause()}
+// Leave three seconds of flight before the leading collision edge.
+const introSeconds=3,poleSpacing=650,speed=170,quizDistance=66+3*speed
+function nextOpening(previous){
+ // Keep each change noticeable and reachable, even on narrow screens.
+ const high=Math.max(155,previous-250),low=Math.min(585,previous+250)
+ const above=Math.max(0,previous-60-high),below=Math.max(0,low-previous-60)
+ const pick=Math.random()*(above+below)
+ return pick<above?high+pick:previous+60+(pick-above)
+}
+function step(dt){
+ t+=dt;if(mode!=='playing')return
+ v+=1020*dt;y+=v*dt
+ let dx=dt*speed
+ let last=poles.at(-1)
+ if(last.x<Math.max(W+50,X+quizDistance))poles.push({x:last.x+poleSpacing,mid:nextOpening(last.mid)})
+ for(let p of poles){
+ p.x-=dx
+ if(y<20||y>726||Math.abs(p.x-X)<66&&Math.abs(y-p.mid)>94){
+ mode='over';dead=t;beep(290,70);return}
+ if(!p.passed&&p.x<=X-66){
+   p.passed=true;cleared++;beep(680,1150)
+ }
+ }
+ if(poles[0].x< -90)poles.shift()
+ const upcoming=poles.find(p=>!p.asked&&p.x<=X+quizDistance)
+ if(upcoming)ask(upcoming)
+}
+window.render_game_to_text=()=>JSON.stringify({mode,quiz:quiz.open?quiz.innerText:null,score,best,cleared,X,y,v,W,H,poles,origin:'top left, +y down, gap mid ±113'})
+window.advanceTime=ms=>{let n=Math.ceil(ms/8);for(let i=0;i<n;i++)step(ms/n/1000);draw()}
+let prev=performance.now()
+function frame(now){advanceTime(Math.min(50,now-prev));prev=now;requestAnimationFrame(frame)}
+requestAnimationFrame(frame)
+</script></html>

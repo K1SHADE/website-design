@@ -54,7 +54,7 @@ function displayPage(name,html=''){
  if(!learning&&name!=='study'){
   // Menu lighting follows actual completion, independent of map browsing.
   const next=pending()??course.at(-1)
-  document.body.dataset.scene=name==='game'?Number(location.hash.slice(6))-1:maps.findIndex(list=>list.includes(next))
+  document.body.dataset.scene=name==='game'?Number(location.hash[6])-1:maps.findIndex(list=>list.includes(next))
   positionStudyScene()
  }
  for(const button of document.querySelectorAll('nav button')){
@@ -129,23 +129,39 @@ function backToMap(){
  if(Number.isFinite(activity.mapStop))track.scrollLeft=activity.mapStop*track.firstElementChild.getBoundingClientRect().width
  else revealLesson(id??course.at(-1))
 }
+const chapterGames=[
+ {route:'game-1-fly',title:'Fly Game',file:'chapter-1.html',hint:'Catch the fly with the right answer.'},
+ {route:'game-1-flight',title:'Chameleon’s Flight',file:'chameleons-flight.html',hint:'Fly through gaps and answer questions.'}
+]
+function showChapterGames(selected){
+ const game=document.createElement('section')
+ game.id='flyGame'
+ document.title=(selected?.title||'Chapter 1 Games')+' | Cache AI'
+ game.innerHTML=selected
+  ? `<a href="#game-1">← Back to games</a><iframe title="${selected.title}" src="${selected.file}" allowfullscreen></iframe>`
+  : `<a href="#learn">← Back to map</a>
+    <div class="gamePicker"><small>Chapter 1</small><h1>Choose a game</h1>
+    ${chapterGames.map((item,i)=>`<a href="#${item.route}">
+     ${i?'<img src="cache.png" alt="">':`<svg viewBox="0 0 96 76" aria-hidden="true"><g fill="#70d8eb"><ellipse cx="25" cy="38" rx="24" ry="15"/><ellipse cx="71" cy="38" rx="24" ry="15"/></g><ellipse cx="48" cy="48" rx="19" ry="24" fill="#4931ab"/><circle cx="48" cy="32" r="25" fill="#7454df"/><g fill="white"><circle cx="38" cy="31" r="10"/><circle cx="58" cy="31" r="10"/></g><circle cx="40" cy="32" r="5"/><circle cx="56" cy="32" r="5"/></svg>`}
+     <span>${item.title}<small>${item.hint}</small></span><b aria-hidden="true">›</b></a>`).join('')}
+    </div>`
+ document.body.append(game)
+ game.querySelector(selected?'iframe':'.gamePicker a').focus({preventScroll:true})
+}
 function route(){
  const name=location.hash.slice(1)
  modal.close()
- if(/^game-[1-3]$/.test(name)){
-  if(gameUnlocked(Number(name.slice(5))-1)){
-   displayPage('game')
-   if(name==='game-1'){
-    const game=document.createElement('section')
-    game.id='flyGame'
-    game.innerHTML='<a href="#learn">← Back to map</a><iframe title="Chapter 1 Fly Game" src="chapter-1.html" allowfullscreen></iframe>'
-    document.body.append(game)
-    game.querySelector('iframe').focus()
-   }
-   return
+ const gameRoute=/^game-([1-3])$/.exec(name)
+ const selected=chapterGames.find(item=>item.route===name)
+ if(gameRoute||selected){
+  const chapter=selected?0:Number(gameRoute[1])-1
+  if(!gameUnlocked(chapter)){
+   history.replaceState(null,'','#learn')
+   return home()
   }
-  history.replaceState(null,'','#learn')
-  return home()
+  displayPage('game')
+  if(chapter===0)showChapterGames(selected)
+  return
  }
  if(name==='game')return home()
  if(name==='progress')history.replaceState(history.state,'','#course-progress')
