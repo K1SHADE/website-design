@@ -137,3 +137,29 @@ body[data-page=game][data-scene="2"]{background:#09102b}
 body[data-page=game]>:not(.panorama){display:none!important}
 body[data-page=game] .panorama{display:block;position:fixed;inset:0;overflow:hidden}
 body[data-page=game] .landscape{height:100%;min-width:190%;mask-image:none}
+
+/* Drag anywhere along the course. Sits in the gap above the progress strip. */
+[data-page=learn] article{position:relative}
+.pathSlider{
+ --handle:120px;appearance:none;-webkit-appearance:none;
+ position:absolute;z-index:2;left:0;bottom:0;width:100%;height:28px;
+ margin:0;padding:0;border:0;background:none;cursor:grab;touch-action:none
+}
+.pathSlider:active{cursor:grabbing}
+.pathSlider::-webkit-slider-runnable-track{
+ height:14px;border-radius:7px;background:#04262f8c;box-shadow:inset 0 0 0 1px #ffffff38
+}
+.pathSlider::-moz-range-track{
+ height:14px;border-radius:7px;background:#04262f8c;box-shadow:inset 0 0 0 1px #ffffff38
+}
+.pathSlider::-webkit-slider-thumb{
+ -webkit-appearance:none;width:var(--handle);height:14px;border:3px solid #fffef8;border-radius:7px;
+ background:var(--accent);box-shadow:0 2px 6px #041c2866
+}
+.pathSlider::-moz-range-thumb{
+ box-sizing:border-box;width:var(--handle);height:14px;border:3px solid #fffef8;border-radius:7px;
+ background:var(--accent);box-shadow:0 2px 6px #041c2866
+}
+.pathSlider:hover::-webkit-slider-thumb{border-color:#ffe292}
+.pathSlider:hover::-moz-range-thumb{border-color:#ffe292}
+.pathSlider:focus-visible{outline:3px solid #ffda66;outline-offset:1px;border-radius:12px}

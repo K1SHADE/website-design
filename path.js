@@ -111,6 +111,8 @@ function setupTrack(){
   sync()
  }
  const prev=$('.previous'), next=$('.following')
+ const slider=$('.pathSlider')
+ let sliding=false
  function sync(){
   if(track.clientWidth!==trackWidth||!trackWidth||!frames.length)return
   prev.disabled=track.scrollLeft<1
@@ -118,6 +120,10 @@ function setupTrack(){
   next.disabled=track.scrollLeft>=max-1
   const x=Math.max(0,Math.min(max,track.scrollLeft))
   lastLeft=x
+  // The handle is sized like a scrollbar: its width shows how much is in view.
+  slider.max=Math.round(max)
+  slider.style.setProperty('--handle',Math.max(56,slider.clientWidth*track.clientWidth/track.scrollWidth)+'px')
+  if(!sliding)slider.value=Math.round(x)
   anchor=next.disabled?Infinity:x/pitch
   const i=frames.findIndex(([left],index)=>index>0&&left>=x)
   const [from,a]=frames[i-1], [to,b]=frames[i]
@@ -132,7 +138,24 @@ function setupTrack(){
   landscape.style.transform='translate3d('+(-offset)+'px,0,0)'
   drawCourse()
   updateSection()
+  slider.setAttribute('aria-valuetext','Chapter '+(Number(track.dataset.active||0)+1)+', '+Math.round(x/max*100)+'%')
  }
+ // Pause touch snapping during a drag so the row follows the handle exactly.
+ function endSlide(){
+  if(!sliding)return
+  sliding=false
+  track.style.scrollSnapType=''
+  sync()
+ }
+ slider.addEventListener('pointerdown',()=>{sliding=true;track.style.scrollSnapType='none'})
+ for(const type of ['pointerup','pointercancel','change','blur'])slider.addEventListener(type,endSlide)
+ slider.addEventListener('input',()=>track.scrollTo({left:Number(slider.value),behavior:'instant'}))
+ slider.addEventListener('keydown',e=>{
+  const direction={ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1}[e.key]
+  if(!direction)return
+  e.preventDefault()
+  track.scrollTo({left:(Math.round(track.scrollLeft/pitch)+direction)*pitch,behavior:'instant'})
+ })
  for(const [button,direction] of [[prev,-1],[next,1]]){
   button.innerHTML=icon('down')
   button.onclick=()=>{
