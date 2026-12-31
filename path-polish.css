@@ -163,3 +163,8 @@ body[data-page=game] .landscape{height:100%;min-width:190%;mask-image:none}
 .pathSlider:hover::-webkit-slider-thumb{border-color:#ffe292}
 .pathSlider:hover::-moz-range-thumb{border-color:#ffe292}
 .pathSlider:focus-visible{outline:3px solid #ffda66;outline-offset:1px;border-radius:12px}
+body[data-page=game]>#flyGame{
+ display:flex!important;flex-direction:column;position:fixed;inset:0;z-index:10;background:#0e454c
+}
+#flyGame a{align-self:flex-start;color:white;font-weight:800;padding:10px 16px}
+#flyGame iframe{border:0;width:100%;flex:1;min-height:0}

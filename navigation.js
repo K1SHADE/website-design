@@ -38,6 +38,7 @@ function displayPage(name,html=''){
   if(name!=='study'&&name!=='game'&&location.hash.slice(1)!==name && (name!=='learn'||location.hash&&!routes.includes(location.hash.slice(1))))
    history.pushState(null,'','#'+name)
  }
+ document.getElementById('flyGame')?.remove()
  document.body.dataset.page=name
  const learning=name==='learn'
  const container=learning?$('#courseSummary'):$('main aside')
@@ -132,7 +133,17 @@ function route(){
  const name=location.hash.slice(1)
  modal.close()
  if(/^game-[1-3]$/.test(name)){
-  if(gameUnlocked(Number(name.slice(5))-1))return displayPage('game')
+  if(gameUnlocked(Number(name.slice(5))-1)){
+   displayPage('game')
+   if(name==='game-1'){
+    const game=document.createElement('section')
+    game.id='flyGame'
+    game.innerHTML='<a href="#learn">← Back to map</a><iframe title="Chapter 1 Fly Game" src="chapter-1.html" allowfullscreen></iframe>'
+    document.body.append(game)
+    game.querySelector('iframe').focus()
+   }
+   return
+  }
   history.replaceState(null,'','#learn')
   return home()
  }
