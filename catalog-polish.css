@@ -152,7 +152,7 @@
   #destination.store .product .sample{height:clamp(75px,27cqw,120px)}
 }
 @container(max-width:330px){
-  #destination.store .shopBar .tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding-top:12px}
+  #destination.store .shopBar .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding-top:12px}
   #destination.store .shopBar .tabs button{font-size:13px;padding:10px 0;border:0;border-radius:10px}
   #destination.store .shopBar .tabs button[aria-pressed=true]{background:var(--soft)}
 }

@@ -1,5 +1,5 @@
 const coin='<span class="coin" aria-hidden="true"></span>'
-const categories={theme:'Themes',trail:'Map Styles',skin:'Cache Colors',avatar:'Avatars'}
+const categories={theme:'Themes',trail:'Map Styles',avatar:'Avatars'}
 const items=[
  ...portraits.map(row=>['avatar',...row]),
  ['theme','forest','Forest',0,'#51c52e','#e5f9de',0],
@@ -10,11 +10,7 @@ const items=[
  ['trail','frost','Frost',null],
  ['trail','graph','Graph Paper',15],
  ['trail','stars','Starry Night',40],
- ['trail','honey','Honeycomb',35],
- ['skin','green','Lime',0,0],
- ['skin','blue','Lagoon',20,111],
- ['skin','berry','Berry',45,222],
- ['skin','gold','Mango',30,-50]
+ ['trail','honey','Honeycomb',35]
 ]
 function daily(){
  return [
@@ -36,8 +32,12 @@ function updateWallet(){
  state.starterCoinsGranted=starterCoins
  state.owned??=[]
  state.equipped??={theme:'forest',trail:'dots',skin:'green'}
- if(!portraits.some(([id])=>id===state.equipped.avatar))state.equipped.avatar='cache'
- for(const [type,fallback] of Object.entries({theme:'forest',trail:'dots',skin:'green'})){
+ // Older saves used a single Cache avatar plus a separate mascot color.
+ const outfit=state.equipped
+ if(!cacheHue.has(outfit.skin))outfit.skin='green'
+ if(!portraits.some(([id])=>id===outfit.avatar))outfit.avatar=outfit.skin
+ if(cacheHue.has(outfit.avatar))outfit.skin=outfit.avatar
+ for(const [type,fallback] of Object.entries({theme:'forest',trail:'dots'})){
   if(!items.some(([category,id])=>category===type&&id===state.equipped[type]))state.equipped[type]=fallback
  }
  state.claimed??=[]
@@ -72,7 +72,7 @@ function renderShopUI(){
  root.style.setProperty('--accent',palette[4])
  root.style.setProperty('--soft',palette[5])
  root.style.setProperty('--hue',palette[6]+'deg')
- root.style.setProperty('--skin',items.find(x=>x[1]===skin)[4]+'deg')
+ root.style.setProperty('--skin',cacheHue.get(skin)+'deg')
 }
 function rewardNotice(earned){
  return earned.map(([,title,,,,value])=>`<div class="reward">${coin}<div>+${value} coins<small>${title} completed</small></div></div>`).join('')
@@ -92,7 +92,6 @@ function sample([type,id,,price,color,soft]){
     <path d="M58 26q6 0 8 5 3-5 8-5m6-7q4 0 6 4 2-4 6-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
    </g>
   </svg></div>`
- if(type==='skin')return `<div class="sample mascot"><img src="cache.png" alt="" style="filter:hue-rotate(${color}deg)"></div>`
  return `<div class="sample" data-trail="${id}"><svg viewBox="0 0 120 68" aria-hidden="true"><path d="M21 20 C102 4 9 64 99 48" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-dasharray="3 8" fill="none"/><circle cx="21" cy="20" r="9" fill="currentColor"/><circle cx="99" cy="48" r="9" fill="currentColor"/></svg></div>`
 }
 function shop(type='theme',message='',persist=true){

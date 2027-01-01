@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="222">
+<defs><pattern id="hex" patternUnits="userSpaceOnUse" width="64" height="111"><path d="M0 0 32 18.5V55.5L0 74V111M32 18.5 64 0M32 55.5 64 74V111" stroke="#ffcf60" stroke-width="2" opacity=".55" fill="none"/></pattern></defs>
+<rect width="192" height="222" fill="url(#hex)"/>
+<path fill="#ffa815" opacity=".42" d="M32 56 64 74V111L32 129 0 111V74ZM128 111 160 129V166L128 185 96 166V129Z"/>
+</svg>

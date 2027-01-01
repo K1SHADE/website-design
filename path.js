@@ -1,7 +1,7 @@
 // All chapters share a single scroll position and one set of controls.
 const track=$('article .map')
 // Vary the length and height of the rolling sections without breaking the row.
-const curve=$('#lessonRoute')
+const curve=$('#lessonRoute'),routeBed=$('#routeBed')
 const waypoints=$('.courseCurve .waypoints')
 let pitch=0,amplitude=0,baseline=0,edge=0,arrowCenter=0
 // Positions are measured in stops. Off-center turning
@@ -53,7 +53,9 @@ function drawCourse(){
   const y=baseline+elevation(stop)*t*t*(3-2*t)
   d+='L'+x+' '+y.toFixed(2)
  }
- curve.setAttribute('d',d+'L'+width+' '+baseline)
+ d+='L'+width+' '+baseline
+ curve.setAttribute('d',d)
+ routeBed.setAttribute('d',d)
 }
 // Scatter once so resizing and scrolling never reshuffle the sky.
 function createNightField(){
@@ -135,6 +137,7 @@ function setupTrack(){
   horizon.style.setProperty('--sunset',sunset.toFixed(3))
   horizon.style.setProperty('--night',night.toFixed(3))
   document.body.classList.toggle('afterDark',night>.45)
+  horizon.style.setProperty('--ground-x',(-offset*.55).toFixed(2)+'px')
   landscape.style.transform='translate3d('+(-offset)+'px,0,0)'
   drawCourse()
   updateSection()

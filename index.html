@@ -7,14 +7,16 @@
 <link rel="icon" href="cache.png">
 <link rel="stylesheet" href="nunito.css">
 <link rel="stylesheet" href="lesson.css"><link rel="stylesheet" href="shop.css">
-<link rel="stylesheet" href="streak.css"><link rel="stylesheet" href="motion.css">
-<link rel="stylesheet" href="scenery.css"><link rel="stylesheet" href="ranks.css">
+<link rel="stylesheet" href="streak.css"><link rel="stylesheet" href="motion.css?v=2">
+<link rel="stylesheet" href="scenery.css"><link rel="stylesheet" href="ranks.css?v=2">
 <link rel="stylesheet" href="events.css"><link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="ui.css?v=2">
 <link rel="stylesheet" href="path-polish.css?v=22">
 <link rel="stylesheet" href="study-polish.css">
-<link rel="stylesheet" href="catalog-polish.css">
+<link rel="stylesheet" href="catalog-polish.css?v=2">
 <link rel="stylesheet" href="interface.css?v=21">
+<link rel="stylesheet" href="themes.css">
+<link rel="stylesheet" href="trails.css">
 </head>
 <body data-page="learn">
 <div hidden role="status" id="saveWarning"></div>
@@ -60,13 +62,13 @@
     <path fill="#073f4c" opacity=".32" d="M0-34l6 16-3-1 6 9-5-1 7 8L0-5Z"/>
   </g>
   <g id="scene-grove">
-    <use href="#scene-pine" transform="translate(-12 0) scale(.68)"/><use href="#scene-pine" transform="translate(12 2) scale(.48)"/><use href="#scene-pine"/>
+    <use href="#scene-pine" transform="translate(-12 0) scale(.68)"/><use fill="#165254" href="#scene-pine" transform="translate(12 2) scale(.48)"/><use href="#scene-pine"/>
   </g>
   <path id="scene-cloud" fill="#fffef1" d="M0 0q2-7 15-7a14 14 0 0 1 26-3q10-4 14 5 13 0 15 5Z"/>
 
   <path id="scene-spark" fill="#fffacb" d="M0-5Q.5 0 4 0Q0 .5 0 5Q-.5 0-4 0Q0-.5 0-5"/>
   <g id="scene-windows" fill="#ffdd73"><path d="M0 0h3v4H0zm6 0h3v4H6zM0 8h3v4H0zm6 8h3v4H6zM0 16h3v4H0z"/></g>
-  <path id="scene-arch" fill="#ffefd0" d="M0 0H26V22H23V14A10 10 0 0 0 3 14V22H0Z"/>
+  <path id="scene-arch" fill="#ffefd0" d="M0 0H26V32H23V14A10 10 0 0 0 3 14V32H0Z"/>
 </defs>
 <path fill="url(#scene-sky)" d="M0 0H1800V600H0Z"/>
 <path fill="url(#scene-haze)" d="M0 0H1800V302H0Z"/>
@@ -94,7 +96,7 @@
     <g class="birdWings" style="--beat:1.24s;--phase:-.5s"><path d="M0 0Q-4-5-10-5"/><path d="M0 0Q3-6 10-7"/></g>
   </g>
 </g>
-<g class="orbitalSky">
+<g class="orbitalSky" style="opacity:var(--night,0)">
 <circle cx="1585" cy="177" r="77" fill="url(#moon-halo)"/>
 <path fill="#fff8d7" d="M1594 156a24 24 0 1 1-27 38 23 23 0 0 0 27-38"/>
 <g class="constellation" fill="#fffcdf">
@@ -160,8 +162,14 @@
 </g>
 <g transform="translate(983 283)">
   <use href="#scene-arch"/><use href="#scene-arch" x="26"/><use href="#scene-arch" x="52"/><use href="#scene-arch" x="78"/>
-  <path fill="#ec815e" d="M-5-3h122v4H-5Z"/>
-  <clipPath id="scene-viaduct"><rect x="-4" y="-16" width="121" height="13"/></clipPath>
+  <!-- The railway runs from the covered city platform into the hillside. -->
+  <path fill="#295372" d="M-31-4H2V34H-23L-31 24Z"/>
+  <path fill="#214e62" d="M102 2V-8Q112-31 131-23T167-7L218 25H102Z"/>
+  <path fill="#378078" d="M104-13Q118-35 141-21L183 4Q151-5 135-10T104-13Z"/>
+  <path fill="#1b354d" d="M101 1V-8a10 10 0 0 1 20 0V3Z"/>
+  <path fill="#ec815e" d="M-9-3H120V1H-9Z"/>
+  <path stroke="#283465" stroke-width="1.2" d="M-9-3H120"/>
+  <clipPath id="scene-viaduct"><rect x="-6" y="-16" width="116" height="13"/></clipPath>
   <g clip-path="url(#scene-viaduct)">
     <g class="train">
       <path fill="#fff7e6" d="M32-3Q32-12 40-12H68Q74-12 78-3Z"/>
@@ -169,6 +177,18 @@
       <path stroke="#fc8040" stroke-width="1.5" d="M33-4H77"/>
     </g>
   </g>
+  <!-- Both edges of the train clip lie underneath solid foreground artwork. -->
+  <path fill="#ffe6b8" d="M-30-17H-4V15H-30Z"/>
+  <path fill="#293a62" d="M-12-16H-3V15H-12Z"/>
+  <path fill="#fc925a" d="M-35-16L-29-22H-6L2-16Z"/>
+  <path fill="#182847" d="M-35-16H2V-14H-35ZM-30-3H-4V0H-30Z"/>
+  <path fill="#2d617a" d="M-27-12h5v6h-5zm8 0h5v6h-5zm-8 15h5v11h-5zm8 0h5v11h-5z"/>
+  <path fill="#ffd184" d="M-10-12h4v6h-4Z"/>
+  <path fill="#183b54" d="M108-16Q132-19 156-6L205 21H108Z"/>
+  <path fill="#ffdda3" d="M99-6a11 11 0 0 1 22 0V-5H117V-7Q116-15 108-14Q102-14 99-6Z"/>
+  <path fill="#346c70" d="M108-4Q139-10 180 5L198 21H108Z"/>
+  <use fill="#165254" href="#scene-pine" transform="translate(133 -6) scale(.56)"/>
+  <use fill="#165254" href="#scene-pine" transform="translate(143 -4) scale(.38)"/>
 </g>
 <!-- Observatory -->
 <g transform="translate(1512 283)">
@@ -199,7 +219,7 @@
 <path fill="#094a50" opacity=".34" d="M0 434Q178 470 305 438T592 446T938 442T1269 454T1555 442T1800 451V600H0Z"/>
 <path fill="#093d45" opacity=".44" d="M0 539Q115 503 282 533T606 520T933 535T1250 522T1603 539T1800 521V600H0Z"/>
 </svg>
-</div><div class="finish"></div></div>
+</div><div class="finish"></div><div class="themeWash"></div><div class="trailGround"></div></div>
 <div class="sidebar">
  <div class="railHeader">
   <button class="brand" onclick="home()" aria-label="Cache AI home"><img src="cache.png" alt=""><strong>Cache<span>AI</span></strong></button>
@@ -245,7 +265,7 @@
 </div>
 <div class="lessonTrack">
  <svg class="courseCurve" aria-hidden="true">
-  <path id="lessonRoute"/><g clip-path="url(#routeWindow)"><g class="waypoints"></g></g><clipPath id="routeWindow"><rect y="-300" height="1000"/></clipPath>
+  <path id="routeBed"/><path id="lessonRoute"/><g clip-path="url(#routeWindow)"><g class="waypoints"></g></g><clipPath id="routeWindow"><rect y="-300" height="1000"/></clipPath>
   <defs>
    <g id="trailMark">
     <circle r="12" fill="var(--route-base)"/>
@@ -281,5 +301,5 @@
 </aside>
 </main>
 <dialog aria-labelledby="panelTitle"><button class="close" aria-label="Close" data-icon="close" onclick="modal.close()"></button><div id="panel"></div></dialog>
-<script src="icons.js"></script><script src="app.js"></script><script src="slides.js"></script><script src="questions.js"></script><script src="sets.js"></script><script src="lessonSets.js"></script><script src="portraits.js"></script><script src="shop.js"></script><script src="streak.js"></script><script src="effects.js"></script><script src="scenery.js"></script><script src="ranks.js"></script><script src="path.js?v=23"></script><script src="logic.js?v=22"></script><script src="events.js"></script>
-<script src="shell.js"></script><script src="navigation.js?v=24"></script><script src="developer.js?v=16"></script></body></html>
+<script src="icons.js"></script><script src="app.js"></script><script src="slides.js"></script><script src="questions.js"></script><script src="sets.js"></script><script src="lessonSets.js"></script><script src="portraits.js?v=2"></script><script src="shop.js?v=2"></script><script src="streak.js"></script><script src="effects.js"></script><script src="scenery.js"></script><script src="ranks.js"></script><script src="path.js?v=24"></script><script src="logic.js?v=23"></script><script src="events.js?v=2"></script>
+<script src="shell.js"></script><script src="navigation.js?v=24"></script><script src="developer.js?v=18"></script></body></html>

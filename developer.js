@@ -18,14 +18,51 @@
  #developer .choice{display:block;width:100%;text-align:left;margin:8px 0;opacity:1}
  #developer .right{background:#d7f5cb}
  #developer .wrong{background:#ffe3dc}
- </style><header><h2>Developer mode</h2><button aria-label="Exit developer mode">✕</button></header><section></section>`
+ </style><header><h2>Developer mode</h2><button aria-label="Close developer tools">✕</button></header><section></section>`
  document.body.append(box)
+ const badge=document.createElement('button')
+ badge.id='testBadge'
+ badge.hidden=true
+ badge.textContent='Developer mode · Exit'
+ badge.onclick=()=>toggleSandbox()
+ document.body.append(badge)
+ window.toggleSandbox=()=>{
+  box.close()
+  modal.close()
+  if(!sandbox){
+   sandbox={regular:state,attempt,railPreference,values:new Map()}
+   state=structuredClone(state)
+   state.done=[...course]
+   state.owned=items.map(item=>item[1])
+   state.coins=10000
+   state.streakInfo={count:6,last:dateNumber(day())-1,freezes:1,protected:[]}
+   state.days=Array.from({length:6},(_,i)=>dateString(dateNumber(day())-1-i))
+   state.answers=state.today=0
+   state.claimed=[]
+   state.lessonIds=[]
+   attempt=null
+  }else{
+   state=sandbox.regular
+   attempt=sandbox.attempt
+   railPreference=sandbox.railPreference
+   sandbox=null
+  }
+  badge.hidden=!sandbox
+  effects.sync()
+  syncNav()
+  render(false)
+  updateEventTab()
+  const page=document.body.dataset.page
+  if(page==='shop')shop(modal.dataset.category,'',false)
+  else if(page==='study'||page==='game')home()
+  else route()
+ }
  const body=box.querySelector('section')
  box.querySelector('button').onclick=()=>box.close()
  let previewAnswer=null
  let last=-Infinity,c=0,id=0,kind='Slides',set=0,pos=0
  const options=(arr,value)=>arr.map(([v,name])=>`<option value="${v}" ${v===value?'selected':''}>${name}</option>`).join('')
- function items(){
+ function previewItems(){
   if(kind==='Slides')return pages[id]
   if(kind==='Quiz')return set?lessonExtras[id][set-1]:lessonBank[id]
   if(kind==='Test')return set?newSets[3*c+set-1].test:exams[c]
@@ -34,22 +71,43 @@
  function menu(){
   previewAnswer=null
   const isSlide=kind==='Slides',lesson=isSlide||kind==='Quiz'
-  body.innerHTML=`<p>Preview any level without changing your progress or XP. Press L to select the correct answer. On regular quizzes, L counts toward your progress.</p>
+  body.innerHTML=`<button class="go" role="switch" aria-checked="${!!sandbox}" onclick="toggleSandbox()">Unlock everything · ${sandbox?'On':'Off'}</button>
+  <p>Test all levels and shop items with 10,000 coins. Turn off or reload to return to your regular save.</p>
+  ${sandbox?'<button id="testShop">Test purchases</button> <button id="testEvent">Replay Winter Rescue</button>':''}
+  <h3>Quick preview</h3><p>Press L for the correct answer. Outside preview, answers count toward the active profile.</p>
   <label>Chapter<select>${options(chapters.map((v,i)=>[i,v]),c)}</select></label>
   <label>Activity<select>${options(['Slides','Quiz','Test','Practice'].map(v=>[v,v]),kind)}</select></label>
   <label ${lesson?'':'hidden'}>Lesson<select>${options(maps[c].slice(0,-1).map(i=>[i,(i+1)+'. '+lessons[i]]),id)}</select></label>
   <label ${isSlide?'hidden':''}>Question set<select>${options([0,1,2,3].map(i=>[i,!i&&kind==='Practice'?'Full practice pool':'Set '+(i+1)]),set)}</select></label>
-  <p>${isSlide?'Slide':'Question'}</p><div class="numbers">${items().map((_,i)=>`<button aria-pressed="${i===pos}">${i+1}</button>`).join('')}</div>
+  <p>${isSlide?'Slide':'Question'}</p><div class="numbers">${previewItems().map((_,i)=>`<button aria-pressed="${i===pos}">${i+1}</button>`).join('')}</div>
   <button class="go">Open preview</button>`
   const changes=[v=>{c=+v;id=maps[c][0]},v=>kind=v,v=>id=+v,v=>set=+v]
   body.querySelectorAll('select').forEach((el,i)=>el.onchange=()=>{changes[i](el.value);pos=0;menu();body.querySelectorAll('select')[i].focus()})
   body.querySelectorAll('.numbers button').forEach((b,i)=>b.onclick=()=>{pos=i;preview()})
-  body.querySelector('.go').onclick=preview
+
+  body.querySelector('.numbers + .go').onclick=preview
+  if(sandbox){
+   body.querySelector('#testShop').onclick=()=>{
+    box.close()
+    state.owned=state.owned.filter(id=>id==='frost')
+    state.equipped={theme:'forest',trail:'dots',skin:'green',avatar:'green'}
+    state.coins=10000
+    shop()
+   }
+   body.querySelector('#testEvent').onclick=()=>{
+    box.close()
+    state.owned=state.owned.filter(id=>id!=='frost')
+    if(state.equipped.trail==='frost')state.equipped.trail='dots'
+    state.winterPieces=0
+    render()
+    winter()
+   }
+  }
   box.scrollTop=0
  }
  function preview(){
   previewAnswer=null
-  const list=items(),slide=kind==='Slides',item=list[pos]
+  const list=previewItems(),slide=kind==='Slides',item=list[pos]
   body.innerHTML='<p></p><div></div><footer><button>Previous</button><button>Jump to</button><button>Next</button></footer>'
   body.querySelector('p').textContent=(slide||kind==='Quiz'?lessons[id]:chapters[c])+' · '+kind
   const content=body.querySelector('div')

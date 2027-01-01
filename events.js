@@ -1,12 +1,13 @@
 // Event window uses Eastern time, independent of the viewer's time zone.
 const winterStart=Date.parse('2026-12-25T00:00:00-05:00')
 const winterEnd=Date.parse('2027-01-01T00:00:00-05:00')
-const winterPhase=()=>Date.now()<winterStart?'upcoming':Date.now()<winterEnd?'live':'ended'
+const winterPhase=()=>sandbox?'live':Date.now()<winterStart?'upcoming':Date.now()<winterEnd?'live':'ended'
 const winterStep=()=>state.owned.includes('frost')?4:(state.winterPieces??Math.min(2,state.winter2026||0))
 function winterClock(){
+ if(sandbox)return 'Test event'
  const seconds=Math.max(0,Math.ceil((winterEnd-Date.now())/1000))
  const pad=n=>String(Math.floor(n)).padStart(2,'0')
- return Math.floor(seconds/86400)+'d '+pad(seconds/3600%24)+':'+pad(seconds/60%60)+':'+pad(seconds%60)
+ return 'Ends in '+Math.floor(seconds/86400)+'d '+pad(seconds/3600%24)+':'+pad(seconds/60%60)+':'+pad(seconds%60)
 }
 function puzzle(step){
  // Rotate one interlocking corner around the center of the picture.
@@ -29,7 +30,7 @@ function winterDrop(){
 }
 function winter(){
  const phase=winterPhase(),step=winterStep(),won=step===4
- const status=won?'Completed':phase==='ended'?'Ended':phase==='upcoming'?'Starts Dec 25':'Ends in '+winterClock()
+ const status=won?'Completed':phase==='ended'?'Ended':phase==='upcoming'?'Starts Dec 25':winterClock()
  const header=`<div class="winterTitle"><span id="countdown" data-phase="${won?'won':phase}">${status}</span>
   <h2>Winter Rescue</h2><span class="eventDates">${icon('calendar')} Dec 25–31, 2026 · Eastern time</span></div>`
  if(won){
@@ -76,7 +77,7 @@ function updateEventTab(){
  button.classList.toggle('live',active)
  if(!modal.open&&document.body.dataset.page==='events'&&phase!==button.dataset.phase)winter()
  button.dataset.phase=phase
- if(active&&$('#countdown'))$('#countdown').textContent='Ends in '+winterClock()
+ if(active&&$('#countdown'))$('#countdown').textContent=winterClock()
 }
 updateEventTab()
 setInterval(updateEventTab,1000)

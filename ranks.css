@@ -16,7 +16,7 @@ dialog:has(.rankBoard){width:min(520px,95vw);max-height:95dvh;padding:22px;overs
 .place .botFace{width:40px;height:40px;margin-bottom:3px}
 .place1 .botFace{border:3px solid #ffd666;width:51px;height:51px}
 .learner{background:var(--soft);overflow:hidden}
-.learner img{width:100%;filter:hue-rotate(var(--skin));transform:translateY(10%)}
+.learner img{filter:hue-rotate(var(--skin))}
 .rankGoal{border:2px solid var(--line);padding:12px;border-radius:16px;margin-top:12px}
 .rankGoal>div:not(.bar),.rankHead{display:flex;justify-content:space-between;align-items:center;gap:4px;flex-wrap:wrap}
 .rankGoal .bar{margin:8px 0;height:8px}
@@ -39,7 +39,6 @@ dialog:has(.rankBoard){width:min(520px,95vw);max-height:95dvh;padding:22px;overs
 }
 .tools button[aria-label="Profile"]{padding:0;border-color:var(--soft)}
 .tools button .botFace{width:100%;height:100%}
-.tools button:last-child .learner img{width:100%;transform:translateY(10%)}
 .sample.portrait{background:var(--soft)}
 .sample.portrait .botFace{width:66px;height:66px;box-shadow:0 0 0 3px white,0 3px 6px #142a482b}
 @media(max-width:520px){
@@ -49,4 +48,4 @@ dialog:has(.rankBoard){width:min(520px,95vw);max-height:95dvh;padding:22px;overs
 
 .profilePicture .botFace{width:88px;height:88px;margin:12px auto}
 .botFace.learner,.tools button:last-child .botFace.learner{display:grid;place-items:center}
-.botFace.learner img,.tools button:last-child .botFace.learner img{display:block;width:95%;transform:none}
+.botFace.learner img,.tools button:last-child .botFace.learner img{display:block;width:92%;height:100%;object-fit:contain;object-position:center;margin:auto}

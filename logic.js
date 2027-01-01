@@ -1,6 +1,7 @@
 const key='cache-ai-3',day=()=>new Date().toLocaleDateString('sv-SE')
 // A blocked or full storage area must not prevent a learner from playing.
 const memory=new Map()
+let sandbox=null
 let sessionOnly=false
 function reportStorage(message){
  sessionOnly=true
@@ -9,11 +10,13 @@ function reportStorage(message){
  note.textContent=message
 }
 function readValue(k){
+ if(sandbox?.values.has(k))return sandbox.values.get(k)
  if(memory.has(k))return memory.get(k)
  try{return localStorage.getItem(k)}
  catch{reportStorage('Storage unavailable. Progress will last only until you reload.');return null}
 }
 function writeValue(k,v){
+ if(sandbox){sandbox.values.set(k,v);return}
  if(!sessionOnly){
   try{localStorage.setItem(k,v);return}
   catch{reportStorage('Unable to save. New progress will last only until you reload.')}
@@ -529,7 +532,10 @@ function settingSwitch(label,enabled,action){
 }
 function settings(){
  positionUtility(true)
- show('Settings',settingSwitch('Animations',!state.still,'toggleMotion()')+soundSettings()+'<p>'+(sessionOnly?'Progress is temporary until this page reloads.':'Progress is saved in this browser.')+' Daily quests reset at midnight.</p>')
+ show('Settings',settingSwitch('Animations',!state.still,'toggleMotion()')+soundSettings()+
+  settingSwitch('Developer mode · Unlock everything',sandbox,'toggleSandbox()')+
+  '<p>'+(sandbox?'Testing only. Turn off or reload to restore regular progress.':sessionOnly?'Progress is temporary until this page reloads.':'Progress is saved in this browser.')+'</p>'+
+  btn('Developer tools','openDeveloperMode()'))
 }
 function showProgress(){
  const rows=chapters.map((title,c)=>{
@@ -636,6 +642,7 @@ window.addEventListener('storage',e=>{
   let incoming
   try{incoming=JSON.parse(e.newValue)}catch{return}
   if(!Array.isArray(incoming?.done))return
+  if(sandbox){sandbox.regular=incoming;return}
   state=incoming
   effects.sync()
   state.c=c
