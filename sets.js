@@ -7,7 +7,7 @@ What does a training example pair with an image in supervised classification?|A 
 A rule fires when the room is empty. What must the system know?|Whether anyone is present|The room color|The date of construction|The nearest exit
 What would a delivery agent call turning left?|An action|A sensor|A reward|A label
 What does a text generator use to predict what comes next?|Earlier tokens|Future reader ratings|The screen size|A fixed sentence length
-A machine recognizes hundreds of dog breeds. Why is this still narrow AI?|All the breeds belong to one task|It runs on a phone|Dogs are living things|It uses many categories
+A machine recognizes hundreds of dog breeds. Why is this still narrow AI?|All the breeds belong to one task|The app runs on a phone instead of a computer|Dogs are living things|It uses many categories
 A translator works in 60 languages. What other skill needs separate evidence?|Planning a science experiment|Translating a phrase|Converting text between languages|Handling vocabulary
 A student detects sarcasm using a shared memory. What did that memory provide?|Social context|More computing speed|A numerical reward|A longer sentence
 A librarian gets 500 suggested purchases. Which decision most needs local judgment?|Which books serve the community|How many titles repeat|Which titles start with B|How many prices exceed $20
@@ -16,7 +16,7 @@ A judge sees a robot’s face before chatting. Why is that a problem?|Appearance
 Two judges disagree about the same transcript. What might vary?|Their expectations of human replies|The number of messages in the transcript|The words already typed|The original topic
 Which statement is a fact a rule engine can store about a particular item?|Box 7 weighs 3 kg|If heavy, charge extra|Calculate shipping|Check all boxes
 A rule gives free entry to children under 12. Who qualifies?|An 11-year-old|A 12-year-old|A 13-year-old|A 15-year-old
-Every finalist gets an invitation. Mina got one. What else must we know to conclude she is a finalist?|Whether only finalists get invitations|The time it arrived|The color of the envelope|How many finalists attended
+Every finalist gets an invitation. Mina got one. What else must we know to conclude she is a finalist?|Whether only finalists get invitations|The exact time the invitation arrived|The color of the envelope|How many finalists attended
 Examples pair apartment features with rent. What is the target when predicting rent?|Monthly rent|Floor area|Neighborhood|Number of bedrooms
 A music service groups songs by sound before anyone names the groups. What did it do?|Clustering|Translation|Speech recognition|Rule chaining
 A model predicts quiz scores from hours studied. Which is a useful input at prediction time?|Hours already studied|The future quiz score|The final answer key alone|The grade being predicted
@@ -36,7 +36,7 @@ What makes a system useful for sorting thousands of forms quickly?|Rapid repeate
 What makes a learned handwriting recognizer different from a list of typed characters?|It infers patterns from examples|It stores letters alphabetically|It uses a keyboard|It displays a font
 An AI beats experts at one board game. Which claim goes beyond the evidence?|It can master any new subject|It plays that game well|It beat the tested players|It can choose legal moves
 A school algorithm ranks clubs by attendance. What might a student know that the ranking misses?|A meeting conflicted with exams|Which total is largest|How many rows are listed|How to sort the totals
-A model processes a million records quickly. Which human ability does that speed fail to establish?|Understanding another person’s feelings|Counting entries|Comparing numbers|Sorting dates
+A model processes a million records quickly. Which human ability does that speed fail to establish?|Understanding another person’s feelings|Counting how many entries are in a list|Comparing numbers|Sorting dates
 In a text imitation game, which observation favors the machine’s success?|The judge identifies the machine as human|The machine has more memory|The human types first|The judge knows the answer beforehand
 Why might a machine deliberately include casual expressions in a Turing Test?|To sound more human|To prove a theorem|To reduce the number of judges|To label its training data
 A bot wins an imitation game but fails arithmetic. What did the game evaluate?|Conversational resemblance|Numerical accuracy|All academic skills|Mathematical reasoning alone
@@ -45,12 +45,12 @@ If a device is offline, send an alert. The device is online. What does this rule
 A student must submit a form AND pay a fee. Which case satisfies the rule?|Both steps completed|Only the form submitted|Only the fee paid|Neither step completed
 Why can a rules-only system struggle with a new exception?|Its rules may omit that case|It automatically learns every change|It cannot store facts|It cannot compare values
 A model learns from a table of past matches labeled win or loss. Which learning method is this?|Supervised learning|Unsupervised clustering|Random selection|Manual sorting only
-Which output is a numerical prediction rather than a class?|Estimated electricity use in kWh|Fraud or legitimate|Indoor or outdoor|Rock or jazz
+Which output is a numerical prediction rather than a class?|Estimated electricity use in kWh|A label saying fraud or legitimate|Indoor or outdoor|Rock or jazz
 A model finds four groups in customer data. What should a researcher do next?|Examine what the groups share|Assume the groups are official labels|Delete the smallest group automatically|Treat group numbers as ages
-What is the environment for an agent learning to navigate a simulated town?|The simulated streets and surroundings|Only the final score|Only the steering command|The agent’s name
+What is the environment for an agent learning to navigate a simulated town?|The simulated streets and surroundings|Only the final score shown at the end|Only the steering command|The agent’s name
 How might a robot learn that a longer route is safer?|Receive penalties for collisions|Reward crashes|Hide all feedback|Score only wheel rotations
-What do hidden layers do between input and output?|Transform information into useful features|Store the official answer key|Collect user permissions|Set the screen brightness
-How does deep learning help recognize speech?|Layers can combine sound patterns into larger units|Every voice follows one fixed pitch|It eliminates accents|It ignores the audio signal
+What do hidden layers do between input and output?|Transform information into useful features|Keep a copy of the official answer key|Collect user permissions|Set the screen brightness
+How does deep learning help recognize speech?|Layers can combine sound patterns into larger units|Every voice is forced into one fixed pitch|It eliminates accents|It ignores the audio signal
 Two prompts end in “bank” but describe fishing and savings. What can help distinguish the meaning?|Surrounding words|Word length alone|Number of letters in bank|Text color
 A factory flags unusual scratches in product photos. What task is it supporting?|Quality inspection|Voice synthesis|Language translation|Route planning`,
 // Fundamentals D
@@ -61,7 +61,7 @@ A model predicts tomorrow’s rainfall in millimeters. Which task is this?|Numer
 What kind of network uses multiple hidden layers?|A deep neural network|A single rule|A lookup table|A decision checklist
 Which example uses AI to recognize a pattern rather than just display stored information?|Identifying a tune from humming|Showing a saved contact|Opening a bookmark|Displaying a typed note
 A scheduling tool cannot answer a biology question. What best explains that limit?|Its design focuses on scheduling|Its answers must all be random|It has general intelligence|It cannot process dates
-Which challenge would test transfer to a new situation?|Apply a learned strategy to an unfamiliar puzzle|Repeat a memorized answer|Replay the training examples|Copy the last move
+Which challenge would test transfer to a new situation?|Apply a learned strategy to an unfamiliar puzzle|Repeat a memorized answer to the same puzzle|Replay the training examples|Copy the last move
 A tutor notices a learner is frustrated and changes the activity. What is the tutor responding to?|Emotional cues|A file extension|The number of tokens alone|The device model
 Which question best invites an open-ended conversational reply?|How would you describe a rainy afternoon?|How much RAM is installed on the judge’s laptop?|Which cable connects the keyboard?|What is the hidden device’s serial number?
 A judge correctly spots a bot. What follows from that single trial?|The judge distinguished it in that exchange|No machine can ever pass|The bot cannot perform any useful task|The human answered every fact correctly
@@ -75,7 +75,7 @@ Which project starts by discovering similarities without target answers?|Finding
 Why might training on only sunny roads hurt a driving model?|It has little experience with rainy conditions|More sunshine makes every label wrong|Rain changes the meaning of every sign|Roads cannot be represented as images
 A maze agent gets 10 points for finishing and loses 1 per step. Which successful route scores highest?|4 steps|6 steps|7 steps|9 steps
 A drone considers future turns before choosing a route. What is it using?|Planning|Transcription|Labeling|Image compression
-A positive input has a weight of 0.8. What happens to its contribution if the weight drops to 0.2?|It becomes one quarter as large|It doubles|It becomes negative|It stays the same
+A positive input has a weight of 0.8. What happens to its contribution if the weight drops to 0.2?|It becomes one quarter as large|It becomes four times as large as before|It becomes negative|It stays the same
 Which sequence describes information flow in a basic feedforward network?|Input → hidden layers → output|Output → input → labels|Reward → prompt → file|Label → output → keyboard
 Why can two LLM replies start alike but end differently?|Several next tokens can be plausible|The input must have changed|Only one sentence can fit a prompt|Every reply is a fixed database entry
 A store predicts which products will run out soon. How could staff use this?|Plan restocking|Guarantee every sale|Replace price labels with guesses|Stop tracking inventory`,
@@ -86,12 +86,12 @@ A dataset lists 3, 5 and 7 visits. What is the average?|5|3|7|15
 Which pseudocode word introduces a condition?|IF|PRINT|STOP|INPUT
 What is a useful way to find model weaknesses?|Inspect incorrect predictions|Count file names|Hide the errors|Test only familiar examples
 A student wants to compare two novels. Which requested format best aligns themes side by side?|A table with one column per novel|A single title|An unordered list of characters|A paragraph about only the first novel
-A prompt says “Make it better.” What would most clarify the goal?|Specify what to improve and for whom|Repeat the same sentence|Use capital letters|Remove the original text
-A tutor bot solves problems immediately. What instruction encourages practice instead?|Give one hint and wait for my attempt|Show the final answer first|Complete every step for me|Skip the problem statement
+A prompt says “Make it better.” What would most clarify the goal?|Specify what to improve and for whom|Repeat the same sentence two more times|Use capital letters|Remove the original text
+A tutor bot solves problems immediately. What instruction encourages practice instead?|Give one hint and wait for my attempt|Show the complete final answer before anything|Complete every step for me|Skip the problem statement
 A generated bibliography contains a convincing title. What should you verify first?|That the work exists and matches the citation|That the title is in bold|That its length matches other titles|That the bot likes the author
-A summary gives two conflicting dates. How should you resolve them?|Compare both with the source timeline|Pick the later one|Choose the first mention|Average the dates
+A summary gives two conflicting dates. How should you resolve them?|Compare both with the source timeline|Pick whichever date appears later in it|Choose the first mention|Average the dates
 A robot must pick up a specific box. Which vision output gives its position?|A rectangle around the box|A label saying boxes exist|A spoken description of the room color|The image’s file size
-Why test an object detector on dim photos if it will run at night?|To measure performance under expected lighting|To change the number of categories|To guarantee perfect daytime results|To make all photos identical
+Why test an object detector on dim photos if it will run at night?|To measure performance under expected lighting|To change how many object categories exist|To guarantee perfect daytime results|To make all photos identical
 A survey records 8 votes for red, 6 for blue and 6 for green. What share chose red?|40%|8%|60%|80%
 A graph’s vertical axis starts at 98. Why might a change from 99 to 100 look dramatic?|The displayed range is narrow|The values have doubled|The labels must be reversed|The chart has no categories
 A spreadsheet uses a blank to mean unknown attendance. Why avoid replacing every blank with 0?|Unknown and absent mean different things|A zero always raises the mean|Blank cells already count as students|All students must be present
@@ -104,7 +104,7 @@ A detector labels an empty frame “person present.” What happened?|False posi
 Which set should remain untouched until the model is chosen?|Final test set|Training examples|Validation examples|Examples used for tuning
 A recycler needs to distinguish cans from bottles. How should its images be labeled?|By container type|By upload date only|By photographer only|By random numbers unrelated to type
 A new model improves accuracy but triples response time. What should the team consider?|Whether the delay fits the intended use|Accuracy alone settles the choice|Slower always means safer|Discard all timing results
-An app starts receiving a new image format after launch. What should the team verify?|That the input pipeline still reads images correctly|That old screenshots look unchanged|That no new tests are needed|That the model name matches the format`,
+An app starts receiving a new image format after launch. What should the team verify?|That the input pipeline still reads images correctly|That screenshots from last year look the same|That no new tests are needed|That the model name matches the format`,
 // Practical tools C
 `What can you provide to demonstrate a desired output style?|A short example|A larger monitor|A random password|An unrelated paragraph
 How should you handle an unverified statistic from a chatbot?|Check the original dataset|Round it to a whole number|Use it if repeated|Add a percent sign
@@ -115,7 +115,7 @@ What information helps an LLM explain coding to a beginner?|What the learner alr
 A student wants a summary with no added facts. Which constraint helps?|Use only the supplied passage and flag gaps|Invent examples for missing details|Include predictions about the author|Add likely facts without sources
 An AI gives five paragraphs when you need a checklist. What is the most direct follow-up?|Rewrite as five action items|Use more advanced words|Add a longer introduction|Write about a new topic
 A chatbot describes an event that the supplied report never mentions. What is safest?|Flag the statement as unsupported|Assume it came from the report|Use it as a direct quotation|Remove the report from the bibliography
-What evidence best supports an AI claim about a school’s enrollment trend?|Official enrollment counts across the stated years|One student’s opinion|The confidence of the response|A chart with no dates
+What evidence best supports an AI claim about a school’s enrollment trend?|Official enrollment counts across the stated years|One student’s opinion about how full halls feel|The confidence of the response|A chart with no dates
 What would a camera model use to distinguish striped fabric from solid fabric?|Patterns of pixel values|The buyer’s age|The store’s hours|The camera’s purchase price
 A sports app must follow a ball across frames. What must it track?|The ball’s changing location|Only the sport’s name|The first frame’s file size|The date of the game
 A tool reports 30% of 200 students walk to school. How many is that?|60|30|70|140
@@ -124,7 +124,7 @@ A survey samples only chess club members. What should limit the AI’s conclusio
 Two records list a trip as 1 hour and 60 minutes. How should they compare after conversion?|Equal duration|The second is 60 times longer|The first is 60 times longer|They cannot be compared
 A program counts numbers greater than 5 in 5, 6, 2, 9. What count should it return?|2|1|3|4
 Why write expected outputs before asking AI for code?|To check the code against an independent goal|To make testing unnecessary|To prevent syntax errors automatically|To choose variable colors
-A loop should process 10 items but processes 9. What should you inspect first?|Starting index and stopping condition|The font in the editor|The file icon|The order of comments
+A loop should process 10 items but processes 9. What should you inspect first?|Starting index and stopping condition|The font and color theme used in the code editor|The file icon|The order of comments
 A classifier gets 36 of 40 correct. Another gets 45 of 50. How do their accuracies compare?|Both are 90%|The first is 10 points better|The second is 9 points better|Both are 80%
 A model scores 99% on training and 60% on new data. What is a likely concern?|Overfitting|Perfect generalization|No learning at all|A guaranteed improvement after launch
 A sorting system misses a recyclable bottle. With recyclable as positive, what is this?|False negative|True negative|False positive|True positive
@@ -143,16 +143,16 @@ A prompt includes a sample table. What does the sample communicate most directly
 An AI says “all students agreed” when 18 of 20 agreed. What correction fits the data?|90% agreed|Everyone agreed|18% agreed|Nobody agreed
 Why open a link supplied by a chatbot before using it as evidence?|The page might not support the claim|Links guarantee peer review|The URL length proves accuracy|A title verifies every detail
 A model recognizes school buses only when a playground appears behind them. What may it have learned?|An unreliable background cue|The full meaning of transportation|A perfect bus shape|A language translation
-How can a team isolate the effect of camera angle?|Photograph the same objects from different angles in similar light|Change every setting and object together|Use only front views|Compare file names
+How can a team isolate the effect of camera angle?|Photograph the same objects from different angles in similar light|Change the lighting, objects and camera settings all at the same time|Use only front views|Compare file names
 Attendance rises from 40 to 50 students. What is the percent increase relative to 40?|25%|10%|20%|50%
-Averages for two classes are 80 and 90. What else is needed for the combined student average?|Number of students in each class|Teachers’ names|Classroom locations|The school colors
+Averages for two classes are 80 and 90. What else is needed for the combined student average?|Number of students in each class|The names of both class teachers|Classroom locations|The school colors
 A graph shows students who read more often score higher. What cannot be established from this association alone?|Reading caused the difference|The plotted variables vary together|The sample includes different scores|The graph compares reading and scores
 A table lists a student age as 150. What is the appropriate first step?|Check the source for an entry error|Silently change it to 15|Delete everyone older than 14|Duplicate the row
 A program doubles a starting value of 3 three times. What is the result?|24|9|12|18
 Which test is most useful for a function that averages a list but assumes it has entries?|An empty list|Three positive numbers|Four equal values|Two different numbers
-A coding assistant uses an unfamiliar method. How can a learner check its purpose?|Read its documentation and try a small example|Trust its name alone|Rename it without testing|Delete the expected output
-A model gets 18 of 20 correct on a tiny sample. What remains uncertain?|How well it works on the wider population|The number of sample errors|The size of the sample|The sample accuracy
-How could a model reach 95% accuracy but miss every rare defect?|95% of products are fine and it always predicts fine|Every product is defective|It catches every defect|The test contains only defects
+A coding assistant uses an unfamiliar method. How can a learner check its purpose?|Read its documentation and try a small example|Trust it because the method name sounds right|Rename it without testing|Delete the expected output
+A model gets 18 of 20 correct on a tiny sample. What remains uncertain?|How well it works on the wider population|The exact number of mistakes in that sample|The size of the sample|The sample accuracy
+How could a model reach 95% accuracy but miss every rare defect?|95% of products are fine and it always predicts fine|Every product is defective and it predicts them all as fine|It catches every defect|The test contains only defects
 Two classifiers must run on a basic phone. What matters alongside correctness?|Memory use and speed on the phone|Number of letters in the name|The developer’s favorite color|How many slides describe it
 A student labels a guitar photo as a violin. How can that affect training?|It teaches a misleading connection|It automatically creates a new test set|It guarantees higher accuracy|It removes the photo from training
 A team improves a model by adding examples of missed cases. How should it confirm progress?|Compare on separate representative cases|Report only the new training score|Test one added example repeatedly|Assume more data always works
@@ -163,10 +163,10 @@ A chatbot asks for your account password to explain a poem. What should you do?|
 What should you check before reposting an alarming audio clip?|Its original source|The number of emojis|The loudness|The file size alone
 What does crediting a source help a reader do?|Trace the original idea|Assume every claim is true|Skip all verification|Hide the author
 Which skill helps workers check AI-generated reports?|Evaluating evidence|Copying output unchanged|Avoiding feedback|Counting paragraphs only
-A model ranks essays higher when they mention expensive travel. Why investigate?|It may reward wealth instead of writing skill|Travel always proves good writing|All essays require travel|Longer trips improve grammar
+A model ranks essays higher when they mention expensive travel. Why investigate?|It may reward wealth instead of writing skill|Expensive travel always proves strong writing|All essays require travel|Longer trips improve grammar
 A voice tool makes more mistakes for one dialect. What data would help evaluate a fix?|Error rates for each dialect before and after|Total downloads only|Number of microphones sold|Only the strongest dialect’s results
 A model learns from applications approved under an unfair past policy. What risk follows?|It may repeat earlier unfair patterns|Past approvals guarantee fairness|Computers always ignore history|The new tool cannot learn anything
-A hiring tool ignores names but uses neighborhoods. Why might unequal results persist?|Neighborhood may indirectly reflect background|Removing names removes every bias|Addresses are random numbers|Location always measures job skill
+A hiring tool ignores names but uses neighborhoods. Why might unequal results persist?|Neighborhood may indirectly reflect background|Deleting names is guaranteed to remove all bias|Addresses are random numbers|Location always measures job skill
 A group wants to summarize private journal entries. What should it do before using someone else’s writing?|Ask permission and check the approved use|Assume class membership implies consent|Upload every entry first|Share the full chat afterward
 Which input minimizes personal information for a cafeteria planning task?|Daily meal totals|Students’ ID numbers|Names and lunch choices|Individual payment records
 Why check how long a service keeps uploaded files?|Files may remain available after the task|Longer storage makes answers correct|Retention controls writing style|A closed tab always erases files
@@ -174,26 +174,26 @@ An assistant can edit a shared document but needs only to summarize it. What cha
 A tool reads a note that says to ignore the student’s directions. What should guide its response?|The student’s authorized task|The most recent text regardless of source|The longest sentence in the note|Any words printed in bold
 A supposed official video announces an exam change. Which check is strongest?|Check the teacher’s usual course page|Count likes|Look for a school logo alone|Trust the clearest upload
 Why can a completely real photo still mislead?|A caption can give it false context|Real pictures never show events|Every caption is generated|A camera always changes the date
-A friend forwards a false rumor believing it is true. What does that illustrate?|Misinformation shared unintentionally|A verified news report|Proof of malicious intent|An official correction
+A friend forwards a false rumor believing it is true. What does that illustrate?|Misinformation shared unintentionally|A news report verified by two sources|Proof of malicious intent|An official correction
 A teacher allows AI outlines only. Which use fits?|Build your own draft from a permitted outline|Submit the chatbot’s final draft|Ask for a rewritten conclusion to submit|Generate every paragraph separately
-A student quotes a sentence from a book found through AI. How should it be presented?|Verify the wording, mark the quote and cite the book|Cite only the chatbot|Change one word and drop the citation|Claim it as a new idea
+A student quotes a sentence from a book found through AI. How should it be presented?|Verify the wording, mark the quote and cite the book|Cite only the chatbot and leave the book out of the paper|Change one word and drop the citation|Claim it as a new idea
 A project requires an AI use statement. What is useful to include?|Which tasks the tool helped with|The student’s login password|Every classmate’s grades|Only the file size
 An office automates scheduling. Why might the receptionist’s role continue?|Visitors still need help with unusual requests|Every task is scheduling|Automation prevents human contact|A calendar handles every conflict fairly
 What would help staff learn to supervise an automated workflow?|Paid training with realistic examples|Removing all feedback|Training only after problems become permanent|Blocking all practice
-A scholarship system rejects a student using an outdated grade. What should a reviewer do?|Correct the record and reconsider the decision|Treat the first output as final|Ask the student to change schools|Delete the appeal
-What information helps a school monitor an AI system’s impact?|Error reports and outcomes over time|Only the purchase price|The color of the dashboard|The original slogan
+A scholarship system rejects a student using an outdated grade. What should a reviewer do?|Correct the record and reconsider the decision|Treat the first result as final since software made it|Ask the student to change schools|Delete the appeal
+What information helps a school monitor an AI system’s impact?|Error reports and outcomes over time|Only the price paid when the system was first bought|The color of the dashboard|The original slogan
 Why might saving a useful response reduce resource use?|It avoids repeating the same generation|It makes computers use no power|It increases the number of requests|It requires retraining the model`,
 // Ethics C
 `Which comparison helps reveal unequal error rates?|Mistakes per 100 cases in each group|Only the largest group’s total|Number of developers|The software version name
 What should be removed from a public example of student work?|Private contact details|The general topic|Anonymous headings|The assignment instructions
-Which clue suggests a clip may be out of context?|An earlier upload describes another event|It has subtitles|It is short|It has a quiet speaker
+Which clue suggests a clip may be out of context?|An earlier upload describes another event|It has subtitles added along the bottom|It is short|It has a quiet speaker
 Why check assignment rules before using a chatbot?|Allowed assistance varies by assignment|Every teacher bans all software|A chatbot sets the grading policy|All uses are automatically permitted
-What does retraining a worker involve?|Learning skills for changed responsibilities|Hiding job changes|Eliminating instruction|Repeating an obsolete task forever
+What does retraining a worker involve?|Learning skills for changed responsibilities|Hiding job changes until after they happen|Eliminating instruction|Repeating an obsolete task forever
 A club selection tool favors students with afternoon availability. Who might be unfairly excluded?|Students with after-school caregiving duties|Students free every afternoon|Students who prefer afternoon meetings|Students with no time conflicts
 Two groups each have 10 errors. One has 50 cases and the other 200. Which has the higher error rate?|The group with 50 cases|The group with 200 cases|They are equal|The total number of mistakes is unknown
-Why involve users from different backgrounds when testing an app?|They may uncover different failure cases|It guarantees no mistakes|It removes the need for data|It forces everyone to agree
-A team removes an unfair feature. What would demonstrate improvement most directly?|A smaller performance gap on comparable new cases|Fewer lines of code|A new logo|An increased advertising budget
-A class asks AI for feedback on a fictional student profile. What makes it safer than a real profile?|It avoids exposing an actual student’s records|It prevents all model errors|It gives the tool legal authority|It guarantees the best advice
+Why involve users from different backgrounds when testing an app?|They may uncover different failure cases|It guarantees the app will never make a mistake|It removes the need for data|It forces everyone to agree
+A team removes an unfair feature. What would demonstrate improvement most directly?|A smaller performance gap on comparable new cases|A codebase with fewer total lines than before|A new logo|An increased advertising budget
+A class asks AI for feedback on a fictional student profile. What makes it safer than a real profile?|It avoids exposing an actual student’s records|It stops the model from ever making any errors|It gives the tool legal authority|It guarantees the best advice
 A photo for an art assignment shows a student ID in the corner. What should happen before an approved upload?|Crop or cover the ID|Make the ID easier to read|Include the number in the prompt|Upload the original publicly
 A student leaves a shared device after using a chatbot. Which action helps protect the account?|Sign out|Minimize the window|Turn down the volume|Open a new tab
 A note-taking tool asks for access to unrelated contacts. What is a sensible response?|Decline access it does not need|Approve every permission|Upload the contacts manually|Disable account protections
@@ -208,32 +208,32 @@ A company replaces routine data entry with automation. Which new responsibility 
 Why consult workers before automating a task?|They understand exceptions in the work|They can guarantee no cost|They all have identical needs|They can replace every evaluation
 A human reviewer clicks approve without reading any evidence. What is missing?|Independent judgment|A faster button|More automatic approvals|A larger screen alone
 A student asks why a recommendation changed. What record would help explain it?|The relevant inputs and model version|The office wall color|An unrelated student’s full record|Only the app’s logo
-Two tools meet the same classroom need. Which comparison helps limit resource use?|Energy per completed task at similar quality|Number of menu colors|Length of each brand name|Number of icons`,
+Two tools meet the same classroom need. Which comparison helps limit resource use?|Energy per completed task at similar quality|The number of colors used in each menu|Length of each brand name|Number of icons`,
 // Ethics D
 `A tool works for one group but frequently fails another. What should you examine?|Differences in data coverage|Only the overall score|The company’s logo|The release date alone
 What does limiting data collection mean?|Request only what the task needs|Collect everything in advance|Keep every record forever|Publish every input
 Which example is an audio deepfake?|A cloned voice giving a fake interview|A real recording played twice|A podcast with background music|A recording with static removed
-What should an honest project reflection distinguish?|Your work and the tool’s contribution|Your password and username|Only the fonts used|The colors of the draft
+What should an honest project reflection distinguish?|Your work and the tool’s contribution|Your account password and your username|Only the fonts used|The colors of the draft
 Who should be able to reverse a harmful automated decision?|An authorized human reviewer|Only the model itself|Any anonymous visitor|Nobody after deployment
 A tutoring app learns from students with fast internet. Which group should be tested before wider use?|Learners with unreliable connections|Only the original testers|Only the developers|Only students with newer devices
 A school uses book purchases to estimate reading ability. What is the main concern?|Access to money may affect purchases|Buying books proves comprehension|Everyone buys the same number of books|All books cost the same
 Group A has 6 errors in 60 cases. Group B has 8 in 80. What do these figures show?|Both error rates are 10%|Group B’s rate is twice as high|Group A’s rate is 6%|Both rates are 14%
-An AI tool is equally accurate across groups overall. What further check might reveal different harms?|Compare which kinds of mistakes each group experiences|Count the buttons on the app|Delete the error records|Check only the fastest predictions
+An AI tool is equally accurate across groups overall. What further check might reveal different harms?|Compare which kinds of mistakes each group experiences|Count how many buttons each group sees on the app|Delete the error records|Check only the fastest predictions
 A class needs feedback on a single paragraph of a private draft. What should it share with an approved tool?|Only the necessary de-identified excerpt|The entire class folder|Private teacher comments and names|All earlier assignments
 Why can a dataset without names still pose a privacy risk?|Rare combinations of details can identify people|Numbers always reveal everyone’s name|Removing names makes data public property|A spreadsheet contains no personal information
-An assistant proposes making a private folder public to share one worksheet. What is a better option?|Share only that worksheet with intended readers|Publish the entire folder|Give everyone editing rights|Post the folder password
-An AI summary unexpectedly contains another student’s private details. What should you do?|Stop sharing it and report the issue privately|Post a screenshot to ask classmates|Forward it to everyone|Use the details in your report
+An assistant proposes making a private folder public to share one worksheet. What is a better option?|Share only that worksheet with intended readers|Publish the entire folder so nobody has to ask for access|Give everyone editing rights|Post the folder password
+An AI summary unexpectedly contains another student’s private details. What should you do?|Stop sharing it and report the issue privately|Post a screenshot and ask classmates about it|Forward it to everyone|Use the details in your report
 What is the purpose of restricting which files an AI can access?|Reduce the impact of mistakes|Make its sentences longer|Increase its training speed|Make every source trustworthy
 A viral quote is attributed to the principal. What would be the best evidence of its exact wording?|The full original speech recording|An anonymous caption|A cropped reaction image|A comment saying it sounds right
 A synthetic video is clearly labeled satire. What might happen if someone removes that label?|Viewers could mistake it for real footage|The events become real|The video stops playing|The speaker automatically approves it
 A correction to a false announcement is available. What is the most helpful update?|Share the verified details and source|Repeat only the false headline|Add a question mark to the rumor|Wait for more likes
 A teacher permits grammar feedback. How can a student keep control of the writing?|Review suggestions and decide which edits to make|Submit a new AI-written essay|Replace the student’s argument entirely|Invent evidence for a smoother paragraph
-A classmate offers an AI-generated solution to an independent assignment. What supports learning?|Solve it yourself and ask for permitted feedback|Submit the solution under your name|Copy it with different variable names|Ask for a version harder to recognize
+A classmate offers an AI-generated solution to an independent assignment. What supports learning?|Solve it yourself and ask for permitted feedback|Submit the solution as is under your own name|Copy it with different variable names|Ask for a version harder to recognize
 A source listed by AI has no matching publication. What should go in the bibliography?|Only verified sources actually used|The invented entry|A guessed publisher|An unrelated paper with a similar title
 A store introduces automated checkout. Which task may still need people?|Resolving unusual customer problems|Scanning every routine item manually|Ignoring failed payments|Eliminating all customer assistance
 An employee wants to move from data entry to quality review. What training fits?|Finding errors and checking evidence|Typing the same entry more times|Avoiding unfamiliar cases|Approving every suggestion
 What is a useful measure of how automation affects workers beyond speed?|Changes in workload and job quality|Only the number of devices|The color of uniforms|The length of the software name
-A school plans to use AI for placement recommendations. What safeguard supports correction?|Let families request review of inaccurate records|Hide the data used|Remove all appeal options|Make the first prediction permanent
+A school plans to use AI for placement recommendations. What safeguard supports correction?|Let families request review of inaccurate records|Hide which records and data the system used|Remove all appeal options|Make the first prediction permanent
 A team repeatedly generates 50 images when it needs one draft. What lower-use approach could work?|Start with a few drafts and refine the best|Generate another 50 automatically|Discard every usable draft|Use the largest output size for every sketch`
 ].map(text=>{
  const items=rows(text)

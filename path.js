@@ -192,15 +192,15 @@ function gameUnlocked(c){
  return course.slice(0,course.indexOf(maps[c].at(-1))).every(done)
 }
 function gameStop(c){
- const locked=!gameUnlocked(c)
+ const locked=!gameUnlocked(c),won=!locked&&state.gameWins?.[c]
  return `<div class="stop" data-chapter="${c}">
-  <button class="node gameNode${locked?' locked':''}" aria-label="${locked?'Locked · ':''}Chapter ${c+1} Game" onclick="openGame(${c})">
+  <button class="node gameNode${locked?' locked':''}" aria-label="${locked?'Locked · ':won?'Completed · ':''}Chapter ${c+1} Game" onclick="openGame(${c})">
    <span class="disc">${locked?draw('lock'):`<svg aria-hidden="true" viewBox="0 0 48 48">
     <path fill="currentColor" d="M15 10h18q7 0 9 10l3 13c1 7-5 10-10 5l-6-6H19l-6 6c-5 5-11 2-10-5l3-13q2-10 9-10Z"/>
     <path d="M11 22h10m-5-5v10" stroke="white" stroke-width="3.5" stroke-linecap="round"/>
     <circle cx="30" cy="24" r="2.4" fill="white"/><circle cx="36" cy="19" r="2.4" fill="white"/>
    </svg>`}</span>
-   <span class="caption"><small>Chapter ${c+1}</small>Game</span>
+   <span class="caption"><small>Chapter ${c+1}</small>${won?'Game ✓':'Game'}</span>
   </button>
  </div>`
 }

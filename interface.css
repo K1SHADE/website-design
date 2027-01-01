@@ -498,3 +498,12 @@ body[data-page=study]:has(.courseReport) .studyNav .speaker{background:var(--gla
  body[data-page=study]:has(.courseReport) #studyHeader .studyNav{flex-wrap:wrap}
  body[data-page=study]:has(.courseReport) #studyHeader .studyNav h1{order:3;width:100%}
 }
+
+#siteLinks{display:flex;flex-direction:column;gap:6px;padding:8px 16px}
+#siteLinks a{color:inherit;font-weight:800;font-size:13px}
+body.compactRail #mainNav #siteLinks{display:none}
+body[data-page=study]:has(.courseReport) #studyHeader .studyNav h1{background:#fffdf5ee;color:#183b4a;border-radius:16px;padding:4px 18px;width:fit-content;margin-inline:auto}
+#flyGame .gameReward,#flyGame .turnHint{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);margin:0;padding:10px 18px;border-radius:20px;background:#35234d;color:#fff;font-weight:800;font-size:14px;text-align:center;width:max-content;max-width:90%;pointer-events:none;z-index:2}
+#flyGame .turnHint{display:none}
+@media(orientation:portrait) and (max-width:700px){#flyGame .turnHint{display:block}}
+#flyGame .gameReward{bottom:72px}

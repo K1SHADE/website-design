@@ -20,7 +20,7 @@ const destinations = {
  leaderboard: ['Leaderboard','ranks',()=>ranks.open()],
  events: ['Events','calendar',()=>winter()],
  shop: ['Shop','shop',()=>shop()],
- progress: ['Course Progress','clockfire',showProgress],
+ progress: ['Progress','clockfire',showProgress],
  streak: ['Streak Rewards','clockfire',()=>showStreak()]
 }
 function displayPage(name,html=''){
@@ -142,10 +142,24 @@ function backToMap(){
 }
 // One game per chapter, opened directly from the map.
 const chapterGames=[
- {title:'Cache Climb',file:'cache-climb.html?v=5'},
- {title:'Chameleon’s Flight',file:'chameleons-flight.html?v=2'},
- {title:'Fly Game',file:'chapter-1.html?chapter=3&v=2'}
+ {title:'Cache Climb',file:'cache-climb.html?v=6'},
+ {title:'Chameleon’s Flight',file:'chameleons-flight.html?v=3'},
+ {title:'Fly Game',file:'chapter-1.html?chapter=3&v=3'}
 ]
+// Finishing a chapter game pays once and checks it off on the map.
+const gameReward=25
+window.addEventListener('message',event=>{
+ const game=document.getElementById('flyGame')
+ if(!event.data?.cacheGameWon||!game||event.source!==game.querySelector('iframe').contentWindow)return
+ const c=Number(game.dataset.chapter)
+ if(state.gameWins?.[c])return
+ state.gameWins={...state.gameWins,[c]:true}
+ state.coins+=gameReward
+ save()
+ renderShopUI()
+ render(false)
+ game.insertAdjacentHTML('beforeend','<p class="gameReward" role="status">Game complete · +'+gameReward+' coins</p>')
+})
 function showChapterGame(c){
  const {title,file}=chapterGames[c]
  const game=document.createElement('section')
@@ -164,6 +178,8 @@ function showChapterGame(c){
   history.replaceState(null,'','#'+routes[c])
   route()
  }
+ if(c===2)game.insertAdjacentHTML('beforeend','<p class="turnHint">Turn your phone sideways for a bigger view</p>')
+ game.dataset.chapter=c
  document.body.append(game)
  frame.focus({preventScroll:true})
 }

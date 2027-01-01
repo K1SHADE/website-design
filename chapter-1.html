@@ -583,6 +583,7 @@ function installChapter(vm){
  }
  function finish(){
   vm.stopAll();
+  if(window.parent!==window)window.parent.postMessage({cacheGameWon:true},'*');
   const end=document.createElement('div');end.id='results';
   let record='';
   try{

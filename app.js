@@ -21,9 +21,9 @@ Which filter learns from examples?|One trained on previously flagged messages|On
 What can a person bring to an AI recommendation?|Context the system may have missed|A guarantee of perfect accuracy|The ability to process every record instantly|An automatic update to the model’s training data
 How could a teacher and AI divide up feedback?|AI finds common errors and the teacher decides what to reteach|AI decides every grade without review|The teacher assumes every suggestion is true|Have AI choose the learning goals before the teacher reads the work
 What is the judge trying to do in the Turing Test?|Tell a human from a machine through messages|Measure a robot’s walking speed|Find the machine with the most memory|Measure how quickly the computer calculates
-A chatbot fools a judge. What does this show?|It can imitate human conversation in that exchange|It has feelings|Its facts are always accurate|The chatbot understands every subject
-Which step represents knowledge in a rule system?|Storing the fact that a library book is overdue|Printing a receipt|Restarting the computer|Running the same query twice
-An overdue book triggers a fine. A fine triggers a notice. What connects these two rules?|The first result becomes a fact for the second rule|Both rules must use random numbers|The second rule replaces the first|The two rules must run independently
+A chatbot fools a judge. What does this show?|It can imitate human conversation in that exchange|It has developed real feelings about the person judging it|Its facts are always accurate|The chatbot understands every subject
+Which step represents knowledge in a rule system?|Storing the fact that a library book is overdue|Printing a paper receipt for the customer at the front desk|Restarting the computer|Running the same query twice
+An overdue book triggers a fine. A fine triggers a notice. What connects these two rules?|The first result becomes a fact for the second rule|Both rules have to pick random numbers before they can run|The second rule replaces the first|The two rules must run independently
 Which project uses supervised learning?|Learning from photos labeled by species|Grouping unlabeled photos by similarity|Applying a fixed price rule|Teaching a robot to turn by rewarding successful moves
 Which prediction is a classification?|Whether an email is spam|The price of a house|The number of minutes until a bus arrives|Tomorrow’s high temperature in degrees
 How does a reinforcement learning agent learn?|It uses rewards from actions to adjust its behavior|It copies every action forever|It receives the correct action label at every step|By copying a fixed list of answers without feedback
@@ -32,7 +32,7 @@ What does a weight control in a neural network?|How strongly one input influence
 Why can a language model generate a convincing error?|A likely next token can still produce a false claim|It checks every sentence against a textbook|It can only repeat verified quotes|Every sentence comes from a verified source
 Which task uses speech recognition?|Producing live captions|Predicting bus arrivals|Recommending movies|Matching faces in a photograph
 What information would help predict a bus arrival time?|Past trip times and current traffic|The paint color of the bus|The driver’s favorite song|The color of the bus seats
-Which prompt sets a clear task and format?|Use my notes to list three causes in bullet points|Help me|Tell me everything|Write about something related to science
+Which prompt sets a clear task and format?|Use my notes to list three causes in bullet points|Help me out with this thing I have, whatever you think is best|Tell me everything|Write about something related to science
 What should you do if an AI summary is too technical?|Specify the audience and ask it to explain jargon|Repeat the same vague prompt|Assume longer words make it more accurate|Ask for more specialized terminology
 Which example is an AI hallucination?|Inventing a book title and claiming it is real|Correctly summarizing a paragraph|Asking for clarification|A spelling mistake in the user’s question
 How should you verify an AI-generated quote?|Compare it with the original source|Ask for a more confident answer|Check whether it sounds formal|Count how often the chatbot repeats it
@@ -54,13 +54,13 @@ How can high overall accuracy hide bias?|One group can still experience many err
 What helps identify a gap in speech recognition?|Comparing error rates across accents|Counting only total users|Testing one speaker repeatedly|Compare only the lengths of recordings
 How can you minimize the information in a survey prompt?|Use anonymous totals when that is enough|Include every student ID|Attach the full class roster|Paste the full survey and ask the AI to remove names afterward
 What should you check before sharing an AI chat?|Who can open it and what details it contains|Only the length of the title|Whether the font is readable|How many messages the chat contains
-What is prompt injection?|Untrusted content trying to redirect an AI assistant|A spelling correction|A scheduled software update|A model memorizing its training examples
-Why limit an assistant’s permissions?|To reduce what it can access or change by mistake|To guarantee perfect answers|To make its writing more formal|To increase its vocabulary
-What is a deepfake?|AI-generated or altered media that imitates someone|An unedited recording|A link to a news article|A video that loads slowly
+What is prompt injection?|Untrusted content trying to redirect an AI assistant|A spelling correction made by a keyboard while someone types|A scheduled software update|A model memorizing its training examples
+Why limit an assistant’s permissions?|To reduce what it can access or change by mistake|To guarantee that every answer it gives is completely perfect|To make its writing more formal|To increase its vocabulary
+What is a deepfake?|AI-generated or altered media that imitates someone|An original recording that nobody has edited in any way at all|A link to a news article|A video that loads slowly
 A clip claims school is canceled. What should you do first?|Verify it through official school channels|Share it to see if others agree|Trust it because the voice sounds real|Trust the clip if it includes the school logo
 What determines whether AI brainstorming is permitted?|The assignment rules and teacher guidance|Whether the tool is free|How quickly it responds|Whether classmates use the same tool
 What should you do when paraphrasing a source?|Explain it in your own words and credit the source|Change a few words and omit credit|Assume AI rewriting removes the need for credit|List the source but copy its sentences without quotation marks
-Why might automating routine tasks affect new workers?|They may lose chances to practice basic skills|Every job immediately disappears|Training becomes unnecessary|It guarantees more entry-level tasks
+Why might automating routine tasks affect new workers?|They may lose chances to practice basic skills|Every job disappears on the same day it is automated|Training becomes unnecessary|It guarantees more entry-level tasks
 Which example shows upskilling?|Learning to review AI drafts in your current role|Ignoring new tools|Letting a chatbot make all decisions|Repeating the same task without new training
 What does meaningful human oversight require?|A reviewer who can check and change an AI decision|Automatic acceptance of every recommendation|Keeping the reason for a decision secret|A reviewer who cannot override the output
 When does AI use electricity?|During training and when generating answers|Only when a user creates an account|Only when a model is first trained|Only while a response is displayed`.split('\n').map(line=>line.split('|'))

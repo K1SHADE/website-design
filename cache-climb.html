@@ -860,6 +860,7 @@ function finish(){
   $('winStats').innerHTML = (first && next ? `<span class="chip purple">${icon('unlock')}${next.name} unlocked</span>` : '') + `<span class="chip yellow">${icon('time')}${record?'Best time':'Best '+fmt(best[id])}</span><span class="chip green">${icon('check')}${stats.correct} of ${stats.asked} right</span><span class="chip peach">${icon('fall')}${stats.falls} fall${stats.falls===1?'':'s'}</span>`;
   $('nextBtn').textContent = 'Climb ' + LEVELS[(li+1)%LEVELS.length].name;
   burst(S.x,S.y,'#fae088',60,6);
+  if(window.parent!==window)window.parent.postMessage({cacheGameWon:true},'*')
   show('win');
 }
 

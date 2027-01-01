@@ -1002,6 +1002,7 @@ try{best=+localStorage.chromaQuizBest||0}catch{}
 let cleared=0
 function recordCorrectAnswer(){
  score++
+ if(score===10&&window.parent!==window)window.parent.postMessage({cacheGameWon:true},'*')
  if(score>best){
    best=score
    try{if(!params.has('temporary'))localStorage.chromaQuizBest=best}catch{}

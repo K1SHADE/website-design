@@ -7,7 +7,7 @@ const lessonExtras = [
       ["What role does a recorded question play in a voice assistant?", "Input", "Output", "Learned pattern", "Power supply"],
       ["A program blocks any message containing a listed phrase. What guides it?", "A written rule", "Learning from examples", "A fixed recording", "A random choice"],
       ["An app identifies the instrument in a recording. Which task is this?", "Recognition", "Prediction", "Generation", "Storage"],
-      ["What evidence would best support a claim of broad adaptability?", "Performance on new kinds of tasks", "Accuracy on one task", "Processing speed", "File size"],
+      ["What evidence would best support a claim of broad adaptability?", "Performance on new kinds of tasks", "High accuracy on one familiar task", "Processing speed", "File size"],
     ],
     [
       ["A filter improves by studying messages people mark as junk. What guides it?", "Learning from examples", "A written rule", "A fixed recording", "A random choice"],
@@ -66,7 +66,7 @@ const lessonExtras = [
     ],
     [
       ["A connection fails before any answers arrive. How should this round be treated?", "An inconclusive trial", "Evidence of successful imitation", "Successful identification by the judge", "Proof of consciousness"],
-      ["Which participant tries to pass as a person in the standard AI version?", "The machine participant", "Alan Turing", "The judge", "The audience"],
+      ["Which participant tries to pass as a person in the standard AI version?", "The machine participant", "The human who judges the chat", "The judge", "The audience"],
       ["Who provides a real conversation for comparison with the bot?", "A human comparison partner", "Typed replies", "Hidden identities", "A physical obstacle course"],
       ["A label reveals which chat is automated before the test starts. What has the judge received?", "An unfair advance clue", "A visual clue", "A conversational clue", "An accuracy score"],
       ["What does timing how many seconds a reply takes measure?", "Speed", "Human-like dialogue", "Factual accuracy", "Physical coordination"],

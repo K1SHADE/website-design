@@ -27,7 +27,7 @@ function writeValue(k,v){
 function cleanSave(data){
  const isObject=v=>v&&typeof v==='object'&&!Array.isArray(v)
  for(const k of ['days','owned','claimed','lessonIds'])if(k in data&&!Array.isArray(data[k]))delete data[k]
- for(const k of ['scores','equipped','nextSets','streakInfo'])if(k in data&&!isObject(data[k]))delete data[k]
+ for(const k of ['scores','equipped','nextSets','streakInfo','gameWins'])if(k in data&&!isObject(data[k]))delete data[k]
  for(const k of ['total','answers','today','coins']){
   if(!(k in data))continue
   const n=data[k]===null?NaN:Number(data[k])
@@ -612,7 +612,7 @@ function showProgress(){
  }).join('')
  const completed=course.filter(done).length
  const percent=Math.round(100*completed/course.length)
- studyOverview('course-progress','Course Progress',`
+ studyOverview('course-progress','Progress',`
   <div class="courseReport">
    <div class="reportSummary">
     <span class="ring" style="--complete:${percent}%">${percent}%</span>
