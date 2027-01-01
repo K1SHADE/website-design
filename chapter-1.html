@@ -584,7 +584,7 @@ function installChapter(vm){
    if(points>best)localStorage.setItem(recordKey,String(points));
    record=points>best?'New personal best!':'Personal best · '+best;
   }catch{}
-  end.innerHTML=`<section><h1>Chapter 1 complete!</h1><strong>${points} pts</strong><small>${record}</small><p>${hits} / ${total} correct<br>Best streak · ${bestCombo}<br>Golden flies · ${gold} / 3</p><button>Play again</button></section>`;
+  end.innerHTML=`<section><h1>Chapter ${new URLSearchParams(location.search).get('chapter')==='3'?3:1} complete!</h1><strong>${points} pts</strong><small>${record}</small><p>${hits} / ${total} correct<br>Best streak · ${bestCombo}<br>Golden flies · ${gold} / 3</p><button>Play again</button></section>`;
   document.body.append(end);
   end.querySelector('button').onclick=()=>location.reload();
   end.querySelector('button').focus()
