@@ -169,3 +169,6 @@ body[data-page=game]>#flyGame{
 #flyGame a{align-self:flex-start;color:white;font-weight:800;padding:10px 16px}
 #flyGame iframe{border:0;width:100%;flex:1;min-height:0}
 #flyGame>a{background:#103d52;border-radius:20px;text-decoration:none}
+
+/* Chapters and Search belong to the map, so only Learn shows them. */
+body:not([data-page=learn]) .pathActions{display:none}
