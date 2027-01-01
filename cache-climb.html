@@ -51,7 +51,7 @@
   #flags svg{width:26px;height:28px}
   #flags path{fill:none;stroke:#90a6b4;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
   #flags .cloth{fill:#e8eef3}
-  #flags .got path{stroke:var(--deep)}#flags .got .cloth{fill:var(--purple)}
+  #flags .got path{stroke:#2f7a35}#flags .got .cloth{fill:#4fb04a}
   #menuBtn{height:52px;border-radius:18px;font-size:17px}
   #askBtn{position:absolute;left:50%;bottom:22px;translate:-50% 0;white-space:nowrap;font-size:18px;font-weight:900}
   #askBtn.low{animation:nudge .5s infinite alternate ease-in-out}
@@ -904,10 +904,10 @@ function thin(x,y,w,kind){                             // a rounded tile with a 
     if (level.theme==='jungle') for (let i=0; 20+i*52 <= w-16; i++){ ctx.fillStyle='#6fa58c'; ctx.beginPath(); ctx.ellipse(x+20+i*52,y,11,4.5,-.25,0,7); ctx.fill(); ctx.fillStyle='#8fc4a4'; ctx.beginPath(); ctx.ellipse(x+17+i*52,y-1,7,2.6,-.25,0,7); ctx.fill(); } }
 }
 function star(x,y,r,fill){ ctx.beginPath(); for (let i=0;i<10;i++){ const a = -Math.PI/2+i*Math.PI/5, q = i%2 ? r*.52 : r; ctx.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q); } ctx.closePath(); ctx.fillStyle = ctx.strokeStyle = fill; ctx.lineJoin='round'; ctx.lineWidth = r*.25; ctx.stroke(); ctx.fill(); }
-function checkpoint(x,y,done){                         // pale flag, turns purple with a tick once reached
+function checkpoint(x,y,done){                         // pale flag, turns green with a tick once reached
   const w = Math.sin(clock/14+x)*3, top = y-76;
   rr(ctx,x-2.5,top-4,5,80,2.5,done?'#fffef9':'#c5d1da'); circle(x,top-4,4.5,done?'#c0e3fc':'#90a6b4');
-  for (const [dy,c] of [[4,done?'#46357f':'#90a6b4'],[0,done?'#6f52bd':'#f8fbfd']]){ ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(x+2.5,top+dy); ctx.quadraticCurveTo(x+22,top-4+w+dy,x+42,top+2+w+dy); ctx.lineTo(x+34,top+16+w+dy); ctx.lineTo(x+42,top+30+w+dy); ctx.quadraticCurveTo(x+22,top+26+w+dy,x+2.5,top+32+dy); ctx.fill(); }
+  for (const [dy,c] of [[4,done?'#2f7a35':'#90a6b4'],[0,done?'#4fb04a':'#f8fbfd']]){ ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(x+2.5,top+dy); ctx.quadraticCurveTo(x+22,top-4+w+dy,x+42,top+2+w+dy); ctx.lineTo(x+34,top+16+w+dy); ctx.lineTo(x+42,top+30+w+dy); ctx.quadraticCurveTo(x+22,top+26+w+dy,x+2.5,top+32+dy); ctx.fill(); }
   if (done){ const cx = x+18, cy = top+14+w*.6; ctx.strokeStyle='#fff'; ctx.lineWidth=4.5; ctx.lineCap=ctx.lineJoin='round'; ctx.beginPath(); ctx.moveTo(cx-7,cy+1); ctx.lineTo(cx-2,cy+6); ctx.lineTo(cx+8,cy-5); ctx.stroke(); ctx.lineCap='butt'; }
 }
 function goalFlag(x,y){
@@ -915,7 +915,7 @@ function goalFlag(x,y){
   ctx.fillStyle = 'rgba(248,225,155,.22)'; ctx.beginPath(); ctx.arc(x+22,y-74,46+Math.sin(clock/18)*3,0,7); ctx.fill();
   rr(ctx,x-3,y-108,6,108,3,'#fffef9'); circle(x,y-109,6,'#fae088');
   for (const [dy,c] of [[4,'#ac7936'],[0,'#fae088']]){ ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(x+3,y-100+dy); ctx.quadraticCurveTo(x+28,y-106+w+dy,x+56,y-98+w+dy); ctx.lineTo(x+46,y-78+w+dy); ctx.lineTo(x+56,y-58+w+dy); ctx.quadraticCurveTo(x+28,y-64+w+dy,x+3,y-56+dy); ctx.fill(); }
-  star(x+24,y-79+w*.6,9,'#6f52bd');
+  star(x+24,y-79+w*.6,9,'#ffffff');
 }
 
 function draw(alpha, time){
