@@ -172,3 +172,33 @@ body[data-page=game]>#flyGame{
 
 /* Chapters and Search belong to the map, so only Learn shows them. */
 body:not([data-page=learn]) .pathActions{display:none}
+
+/* Streak, XP and coin badges: lift on hover, and each icon moves its own way. */
+@media(hover:hover){
+ .tools #flame:hover{background:#ffddc9;box-shadow:0 5px 12px #ff783e52}
+ .tools #xp:hover{background:#c5eaff;box-shadow:0 5px 12px #22a9ee52}
+ .tools #wallet:hover{background:#ffe79c;box-shadow:0 5px 12px #f5b52c5c}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ body[data-motion=on] .tools :is(#flame,#xp,#wallet){
+  transition:translate .2s cubic-bezier(.3,1.6,.5,1),scale .15s,background .16s,box-shadow .2s
+ }
+ body[data-motion=on] .tools :is(#flame,#xp,#wallet):hover{translate:0 -3px}
+ body[data-motion=on] .tools :is(#flame,#xp,#wallet):active{translate:0 0;scale:.96}
+ body[data-motion=on] .tools #flame:hover .glyph{transform-origin:50% 90%;animation:badgeFlicker .7s ease-in-out infinite}
+ body[data-motion=on] .tools #xp:hover .glyph{animation:badgeZap .5s ease-out}
+ body[data-motion=on] .tools #wallet:hover .coin{animation:badgeFlip .7s ease-in-out}
+}
+@keyframes badgeFlicker{
+ 0%,100%{transform:none}
+ 25%{transform:scale(.94,1.14) rotate(-4deg)}
+ 55%{transform:scale(1.06,.95) rotate(3deg)}
+ 80%{transform:scale(.97,1.09) rotate(-2deg)}
+}
+@keyframes badgeZap{
+ 0%,100%{transform:none}
+ 20%{transform:scale(1.28) rotate(-14deg)}
+ 45%{transform:scale(1.18) rotate(11deg)}
+ 70%{transform:scale(1.08) rotate(-5deg)}
+}
+@keyframes badgeFlip{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
