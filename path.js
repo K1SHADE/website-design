@@ -208,7 +208,7 @@ function chapterNodes(list,c,next){
  const nodes=list.map(id=>{
    const mode=done(id)?'done':next===id?'current':'locked'
    const symbol=done(id)?icon('check'):mode==='current'?draw('star'):draw('lock')
-   const meta=id>=24?'Chapter '+(c+1):'Lesson '+(id+1)
+   const meta=id>=24?'Chapter '+(c+1):'Level '+levelOf(id)
    const title=id>=24?'Chapter Test':lessons[id]
    const tag=mode==='current'?'<b class="startTag">'+(best(id)>0?'Retry':'Start')+'</b>':''
    const button=`<button class="node ${mode}" ${mode==='current'?'aria-current="step"':''} aria-label="${mode==='locked'?'Locked':mode==='done'?'Review':'Start'} · ${meta} · ${title}" id="activity-${id}" onclick="launch(${id})">${tag}<span class="disc">${symbol}</span><span class="caption"><small>${id>=24?art('cup'):''}${meta}</small>${title}</span></button>`

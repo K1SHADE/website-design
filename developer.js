@@ -27,6 +27,8 @@
  badge.onclick=()=>toggleSandbox()
  document.body.append(badge)
  window.toggleSandbox=()=>{
+  // Using developer mode once reveals its switch in Settings for good.
+  if(!sandbox&&!state.devSeen){state.devSeen=true;save()}
   box.close()
   modal.close()
   if(!sandbox){
@@ -47,7 +49,8 @@
    railPreference=sandbox.railPreference
    sandbox=null
   }
-  badge.hidden=!sandbox
+  badge.hidden=skip.hidden=!sandbox
+  announce(sandbox?'Developer mode ON':'Developer mode OFF')
   effects.sync()
   syncNav()
   render(false)
@@ -56,6 +59,45 @@
   if(page==='shop')shop(modal.dataset.category,'',false)
   else if(page==='study'||page==='game')home()
   else route()
+ }
+ // A short notice, and a way to pass quizzes without answering.
+ const notice=document.createElement('div')
+ notice.setAttribute('role','status')
+ notice.style.cssText='position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:1000;background:#35234d;color:#fff;font:800 14px Nunito,sans-serif;padding:10px 18px;border-radius:20px;white-space:nowrap;pointer-events:none'
+ notice.hidden=true
+ document.body.append(notice)
+ let noticeTimer
+ const announce=text=>{
+  notice.textContent=text
+  notice.hidden=false
+  clearTimeout(noticeTimer)
+  noticeTimer=setTimeout(()=>notice.hidden=true,2000)
+ }
+ const skip=document.createElement('button')
+ skip.id='testSkip'
+ skip.hidden=true
+ skip.textContent='Skip quiz ⏭'
+ skip.onclick=()=>skipRound()
+ document.body.append(skip)
+ const skipStyle=document.createElement('style')
+ skipStyle.textContent='#testSkip{position:fixed;right:162px;top:2px;z-index:20;background:#fff;color:#35234d;border:1px solid #35234d;border-radius:20px;padding:3px 10px;font:800 12px Nunito,sans-serif;cursor:pointer}body:not([data-page=study]) #testSkip{display:none!important}'
+ document.head.append(skipStyle)
+ function skipRound(){
+  if(!sandbox||!activity||activity.overview)return
+  modal.close()
+  const id=activity.id
+  if(attempt?.id!==id||attempt.answered>=attempt.questions.length)attempt=startRound(id,activity.c)
+  if(!attempt)return
+  setActivity(id,attempt.c)
+  attempt.marks??=[]
+  while(attempt.answered<attempt.questions.length-1){
+   attempt.marks.push(true)
+   attempt.answered++
+   attempt.xp+=xpPerAnswer
+   state.answers++
+   state.total=(state.total||0)+xpPerAnswer
+  }
+  answer(null,id,attempt.answered,true)
  }
  const body=box.querySelector('section')
  box.querySelector('button').onclick=()=>box.close()
@@ -74,10 +116,10 @@
   body.innerHTML=`<button class="go" role="switch" aria-checked="${!!sandbox}" onclick="toggleSandbox()">Unlock everything · ${sandbox?'On':'Off'}</button>
   <p>Test all levels and shop items with 10,000 coins. Turn off or reload to return to your regular save.</p>
   ${sandbox?'<button id="testShop">Test purchases</button> <button id="testEvent">Replay Winter Rescue</button>':''}
-  <h3>Quick preview</h3><p>Press L for the correct answer. Outside preview, answers count toward the active profile.</p>
+  <h3>Quick preview</h3><p>In preview, press L for the correct answer. Anywhere else, L turns developer mode on or off.</p>
   <label>Chapter<select>${options(chapters.map((v,i)=>[i,v]),c)}</select></label>
   <label>Activity<select>${options(['Slides','Quiz','Test','Practice'].map(v=>[v,v]),kind)}</select></label>
-  <label ${lesson?'':'hidden'}>Lesson<select>${options(maps[c].slice(0,-1).map(i=>[i,(i+1)+'. '+lessons[i]]),id)}</select></label>
+  <label ${lesson?'':'hidden'}>Lesson<select>${options(maps[c].slice(0,-1).map(i=>[i,levelOf(i)+'. '+lessons[i]]),id)}</select></label>
   <label ${isSlide?'hidden':''}>Question set<select>${options([0,1,2,3].map(i=>[i,!i&&kind==='Practice'?'Full practice pool':'Set '+(i+1)]),set)}</select></label>
   <p>${isSlide?'Slide':'Question'}</p><div class="numbers">${previewItems().map((_,i)=>`<button aria-pressed="${i===pos}">${i+1}</button>`).join('')}</div>
   <button class="go">Open preview</button>`
@@ -166,13 +208,8 @@
   if(pressed('L')){
    last=-Infinity
    if(box.open){previewAnswer?.click();return}
-   if(modal.open||document.body.dataset.page!=='study'||!attempt)return
-   if(!attempt.options&&attempt.answered<attempt.questions.length){
-    document.querySelector('#destination .resultActions .primary')?.click()
-   }
-   const index=attempt.options?.findIndex(option=>option.correct)
-   const choice=document.querySelectorAll('#destination .answerGrid button')[index]
-   if(choice){e.preventDefault();choice.click()}
+   e.preventDefault()
+   toggleSandbox()
    return
   }
   if(!pressed('P')){last=-Infinity;return}

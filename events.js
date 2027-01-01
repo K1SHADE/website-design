@@ -1,6 +1,6 @@
 // Event window uses Eastern time, independent of the viewer's time zone.
 const winterStart=Date.parse('2026-12-25T00:00:00-05:00')
-const winterEnd=Date.parse('2027-01-01T00:00:00-05:00')
+const winterEnd=Date.parse('2027-03-22T00:00:00-04:00')
 const winterPhase=()=>sandbox?'live':Date.now()<winterStart?'upcoming':Date.now()<winterEnd?'live':'ended'
 const winterStep=()=>state.owned.includes('frost')?4:(state.winterPieces??Math.min(2,state.winter2026||0))
 function winterClock(){
@@ -32,7 +32,7 @@ function winter(){
  const phase=winterPhase(),step=winterStep(),won=step===4
  const status=won?'Completed':phase==='ended'?'Ended':phase==='upcoming'?'Starts Dec 25':winterClock()
  const header=`<div class="winterTitle"><span id="countdown" data-phase="${won?'won':phase}">${status}</span>
-  <h2>Winter Rescue</h2><span class="eventDates">${icon('calendar')} Dec 25–31, 2026 · Eastern time</span></div>`
+  <h2>Winter Rescue</h2><span class="eventDates">${icon('calendar')} Dec 25, 2026 – Mar 21, 2027 · Eastern time</span></div>`
  if(won){
   const equipped=state.equipped.trail==='frost'
   return displayPage('events',header+`<section class="rescuePanel rescued">
@@ -46,7 +46,7 @@ function winter(){
   </section>`)
  }
  const intro=phase==='ended'?'Event closed':phase==='upcoming'?'How to play':step===3?'One piece left':'Find the missing pieces'
- const detail=phase==='ended'?'Winter Rescue ended on December 31. Your collection is saved.':'Score at least <strong>80%</strong> on a lesson quiz or practice round for a <strong>50% chance</strong> to find a piece.'
+ const detail=phase==='ended'?'Winter Rescue ended on March 21. Your collection is saved.':'Score at least <strong>80%</strong> on a lesson quiz or practice round for a <strong>50% chance</strong> to find a piece.'
  const progress=`<section class="rescuePanel" data-phase="${phase}">
   <div class="puzzleBoard"><div class="puzzlePicture">${puzzle(step)}</div><strong>${step} of 4 pieces</strong>
    <div class="pieceTrack" aria-hidden="true">${[0,1,2,3].map(i=>'<i class="'+(i<step?'found':'')+'"></i>').join('')}</div>
@@ -73,7 +73,7 @@ function useFrost(){
 function updateEventTab(){
  const phase=winterPhase()
  const active=phase==='live'&&winterStep()<4
- const button=$('#events')
+ const button=$('#eventsButton')
  button.classList.toggle('live',active)
  if(!modal.open&&document.body.dataset.page==='events'&&phase!==button.dataset.phase)winter()
  button.dataset.phase=phase

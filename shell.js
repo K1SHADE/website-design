@@ -3,7 +3,7 @@ const phoneNav=matchMedia('(max-width:700px)')
 const compactNav=matchMedia('(max-width:1060px)')
 const moreMenu=$('#moreMenu'), moreButton=$('#moreButton')
 const progressButton=$('#mainNav [data-icon=clockfire]'),rankingButton=$('#mainNav [data-icon=ranks]')
-const extraPages=[$('#events'),$('#mainNav [data-icon=shop]'),$('#resourcesLabel'),$('#mainNav [data-icon=paperwork]')]
+const extraPages=[$('#eventsButton'),$('#mainNav [data-icon=shop]'),$('#resourcesLabel'),$('#mainNav [data-icon=paperwork]')]
 const railSwitch=$('.railSwitch'),railHint=$('#railHint')
 const railKey='cache-ai-navigation'
 let railPreference=readValue(railKey)

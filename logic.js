@@ -23,6 +23,21 @@ function writeValue(k,v){
  }
  memory.set(k,v)
 }
+// A damaged field falls back to its default instead of stopping the page.
+function cleanSave(data){
+ const isObject=v=>v&&typeof v==='object'&&!Array.isArray(v)
+ for(const k of ['days','owned','claimed','lessonIds'])if(k in data&&!Array.isArray(data[k]))delete data[k]
+ for(const k of ['scores','equipped','nextSets','streakInfo'])if(k in data&&!isObject(data[k]))delete data[k]
+ for(const k of ['total','answers','today','coins']){
+  if(!(k in data))continue
+  const n=data[k]===null?NaN:Number(data[k])
+  if(Number.isFinite(n))data[k]=n
+  else delete data[k]
+ }
+ const s=data.streakInfo
+ if(s&&!(Number.isFinite(s.count)&&Number.isFinite(s.freezes)&&Array.isArray(s.protected)))delete data.streakInfo
+ return data
+}
 function readProgress(){
  for(const k of [key,'cache-ai-2','cache-ai-1']){
   const raw=readValue(k)
@@ -38,7 +53,7 @@ function readProgress(){
     const ids=[0,1,2,3,4,6,7,8,10,11,13,15,17,18,20,21,22]
     data.done=data.done.map(i=>ids[i]).filter(Number.isInteger)
    }
-   return data
+   return cleanSave(data)
   }catch{
    reportStorage('Saved progress could not be read. Playing in temporary mode to preserve the original save.')
    return {}
@@ -67,7 +82,18 @@ function unlockHint(i){
  const next=nextAfter(i)
  return target(i)/xpPerAnswer+' of '+questionSet(i).length+' correct to '+(next===undefined?'finish':'unlock Level '+levelOf(next))
 }
-let attempt=null
+// A half-finished quiz is kept so a reload can continue it.
+const roundKey=key+'-round'
+function saveRound(){writeValue(roundKey,JSON.stringify(attempt))}
+function loadRound(){
+ try{
+  const round=JSON.parse(readValue(roundKey))
+  const ok=Array.isArray(round.questions)&&Array.isArray(round.marks)&&round.answered<round.questions.length&&
+   round.questions.every(Array.isArray)
+  return ok?round:null
+ }catch{return null}
+}
+let attempt=loadRound()
 let pendingStats=false
 function render(persist=true){
  pendingStats=false
@@ -240,12 +266,18 @@ function slide(i,p,resume=-1){
  $('.advance').focus({preventScroll:true})
 }
 document.addEventListener('keydown',e=>{
- if(modal.open||!reading||e.repeat)return
+ if(modal.open||!reading||e.repeat||e.target.closest?.('input,textarea,select'))return
  const [i,p,resume]=reading
  if(e.altKey||e.ctrlKey||e.metaKey)return
  if(e.key==='ArrowLeft'||e.key==='ArrowRight')e.preventDefault()
  if(e.key==='ArrowLeft')slide(i,p-1,resume)
  if(e.key==='ArrowRight')slide(i,p+1,resume)
+})
+// Number keys 1-4 pick a quiz answer.
+document.addEventListener('keydown',e=>{
+ if(modal.open||e.repeat||e.altKey||e.ctrlKey||e.metaKey||document.body.dataset.page!=='study')return
+ if(e.target.closest?.('input,textarea,select'))return
+ document.querySelectorAll('#destination .answerGrid button')['1234'.indexOf(e.key)]?.click()
 })
 const completedChapters=()=>maps.filter(list=>done(list.at(-1)))
 const setKey=(i,c)=>i<0?'practice'+c:i<24?'lesson'+i:'test'+c
@@ -330,6 +362,7 @@ function quiz(i,q=0,c,resuming=false){
  }
  if(resuming&&attempt.options)options=attempt.options
  attempt.options=options
+ saveRound()
  const buttons=options.map(({label,correct},index)=>btn('<span class="letter">'+ 'ABCD'[index]+'</span><span>'+label+'</span>','answer(this,'+i+','+q+','+correct+')')).join('')
  const review=i>=0&&i<24?btn(icon('book')+'Review Slides','slide('+i+',0,'+q+')'):''
  const label=(i<0?'Practice':i<24?'Quiz':'Test')+' · '+(q+1)+' of '+bank.length
@@ -353,6 +386,7 @@ function answer(b,i,q,correct){
  }
  const priorCoins=state.coins,priorPieces=winterStep()
  const score=attempt.xp
+ saveRound()
  let title='',summary='',actions='',drop='',landmark=''
  const passed=!more&&score>=target(i)
  if(passed)drop=recordStreakDay()+(i<24?winterDrop():'')
@@ -469,7 +503,7 @@ function practiceReview(){
   .sort((a,b)=>ratio(a)-ratio(b)).slice(0,3)
  if(!ids.length)return ''
  const cards=ids.map(id=>`<button onclick="launch(${id})">
-  <small>Lesson ${id+1}</small>
+  <small>Level ${levelOf(id)}</small>
   <strong>${lessons[id]}</strong>
   <span>${score(id)==null?'Review lesson':'Best score · '+score(id)+' XP'} ${icon('down')}</span>
  </button>`).join('')
@@ -533,9 +567,9 @@ function settingSwitch(label,enabled,action){
 function settings(){
  positionUtility(true)
  show('Settings',settingSwitch('Animations',!state.still,'toggleMotion()')+soundSettings()+
-  settingSwitch('Developer mode · Unlock everything',sandbox,'toggleSandbox()')+
+  (state.devSeen||sandbox?settingSwitch('Developer mode · Unlock everything',sandbox,'toggleSandbox()'):'')+
   '<p>'+(sandbox?'Testing only. Turn off or reload to restore regular progress.':sessionOnly?'Progress is temporary until this page reloads.':'Progress is saved in this browser.')+'</p>'+
-  btn('Developer tools','openDeveloperMode()'))
+  (state.devSeen||sandbox?btn('Developer tools','openDeveloperMode()'):''))
 }
 function showProgress(){
  const rows=chapters.map((title,c)=>{
@@ -643,7 +677,7 @@ window.addEventListener('storage',e=>{
   try{incoming=JSON.parse(e.newValue)}catch{return}
   if(!Array.isArray(incoming?.done))return
   if(sandbox){sandbox.regular=incoming;return}
-  state=incoming
+  state={days:[],answers:0,today:0,...cleanSave(incoming)}
   effects.sync()
   state.c=c
   if(modal.open&&panel.querySelector?.('.volume, [onclick="toggleSound(true)"]')&&(previous.sound!==state.sound||previous.volume!==state.volume||previous.still!==state.still)){

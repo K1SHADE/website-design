@@ -23,102 +23,966 @@ button.wrong{background:#ffe5db;border-color:#ed957c;color:#853926}
 <dialog aria-labelledby="question"><div id="round"></div><h2 id="question"></h2><div id="choices"></div><p id="result" role="status"></p><button id="resume" hidden>Keep flying</button></dialog>
 <script type="application/json" id="bank">
 [
-  [
-    "Which animal has three hearts?",
-    "Octopus",
-    "Dolphin",
-    "Sea turtle"
-  ],
-  [
-    "Which mammal lays eggs?",
-    "Platypus",
-    "Otter",
-    "Beaver"
-  ],
-  [
-    "What does a tadpole grow into?",
-    "Frog",
-    "Lizard",
-    "Fish"
-  ],
-  [
-    "Which animal can move its eyes independently?",
-    "Chameleon",
-    "Rabbit",
-    "Wolf"
-  ],
-  [
-    "Which bird can fly backward?",
-    "Hummingbird",
-    "Ostrich",
-    "Penguin"
-  ],
-  [
-    "What do giant pandas mostly eat?",
-    "Bamboo",
-    "Fish",
-    "Acorns"
-  ],
-  [
-    "Which animal is the fastest on land?",
-    "Cheetah",
-    "Lion",
-    "Gazelle"
-  ],
-  [
-    "Which of these animals is a mammal?",
-    "Whale",
-    "Shark",
-    "Stingray"
-  ],
-  [
-    "How many legs does a spider have?",
-    "Eight",
-    "Six",
-    "Ten"
-  ],
-  [
-    "Which animal builds dams?",
-    "Beaver",
-    "Badger",
-    "Squirrel"
-  ],
-  [
-    "Which animal is the largest alive today?",
-    "Blue whale",
-    "African elephant",
-    "Whale shark"
-  ],
-  [
-    "Which animal uses echolocation to hunt at night?",
-    "Bat",
-    "Owl",
-    "Fox"
-  ],
-  [
-    "What is a baby kangaroo called?",
-    "Joey",
-    "Cub",
-    "Calf"
-  ],
-  [
-    "Which animal has black skin under its white fur?",
-    "Polar bear",
-    "Arctic hare",
-    "Snow leopard"
-  ],
-  [
-    "Which reptile carries a shell?",
-    "Tortoise",
-    "Iguana",
-    "Gecko"
-  ],
-  [
-    "Which animal has a horn made of keratin?",
-    "Rhinoceros",
-    "Elephant",
-    "Walrus"
-  ]
+ [
+  "An AI converts 15 out of 60 to a percentage. What directly checks its math?",
+  "Recalculate the result",
+  "Check the publication date",
+  "Read the surrounding passage"
+ ],
+ [
+  "What is the mean of 4, 6 and 8?",
+  "6",
+  "18",
+  "4"
+ ],
+ [
+  "Who can independently examine a disputed label?",
+  "A second reviewer",
+  "A clear labeling guide",
+  "A corrected label"
+ ],
+ [
+  "Which device could collect nighttime pictures for identifying forest animals?",
+  "A wildlife camera",
+  "A traffic camera",
+  "A product inspection camera"
+ ],
+ [
+  "What should you do if an AI summary is too technical?",
+  "Specify the audience and ask it to explain jargon",
+  "Repeat the same vague prompt",
+  "Assume longer words make it more accurate"
+ ],
+ [
+  "Which device can provide images for counting cars at a junction?",
+  "A traffic camera",
+  "A product inspection camera",
+  "A wildlife camera"
+ ],
+ [
+  "What should one row in a student survey usually represent?",
+  "One response",
+  "Every question in a separate file",
+  "The entire school twice"
+ ],
+ [
+  "Training is complete. What helps measure performance beyond the examples used to learn?",
+  "Evaluate on unseen cases",
+  "Define the target",
+  "Gather examples"
+ ],
+ [
+  "Which prompt asks for a measurable output?",
+  "List three causes in 50 words",
+  "Tell me more",
+  "Make it nice"
+ ],
+ [
+  "A program counts numbers greater than 5 in 5, 6, 2, 9. What count should it return?",
+  "2",
+  "1",
+  "3"
+ ],
+ [
+  "A shoe classifier fails when shoes face left or right. What would help?",
+  "Add side views",
+  "Add low-light images",
+  "Add different backgrounds"
+ ],
+ [
+  "What can you provide to demonstrate a desired output style?",
+  "A short example",
+  "A larger monitor",
+  "A random password"
+ ],
+ [
+  "What do validation results help a developer do?",
+  "Choose between candidate models",
+  "Assign every training label",
+  "Replace the project goal"
+ ],
+ [
+  "How many items does a loop visit when it processes indices 2 through 6 inclusive?",
+  "5",
+  "3",
+  "4"
+ ],
+ [
+  "A student wants a summary with no added facts. Which constraint helps?",
+  "Use only the supplied passage and flag gaps",
+  "Invent examples for missing details",
+  "Include predictions about the author"
+ ],
+ [
+  "What does deployment mean?",
+  "Putting a tested tool into use",
+  "Collecting the first idea",
+  "Deleting the model"
+ ],
+ [
+  "A bot supplies a nonexistent journal article. What is the error?",
+  "An invented citation",
+  "A calculation error",
+  "An unsupported generalization"
+ ],
+ [
+  "How could a model reach 95% accuracy but miss every rare defect?",
+  "95% of products are fine and it always predicts fine",
+  "Every product is defective",
+  "It catches every defect"
+ ],
+ [
+  "Which examples show whether a trained model handles unfamiliar cases?",
+  "Held-out examples",
+  "Copies of training rows",
+  "Only examples it memorized"
+ ],
+ [
+  "A chart compares distances. What information makes its scale interpretable?",
+  "Units of distance",
+  "Author’s initials",
+  "The file extension"
+ ],
+ [
+  "Why can a confident-sounding answer be wrong?",
+  "Fluent text can come from patterns without fact checking",
+  "A longer sentence is always false",
+  "Accurate statements must sound uncertain"
+ ],
+ [
+  "A tool marks the location of each helmet with a box. Which task produces those boxes?",
+  "Object detection",
+  "Image classification",
+  "Object counting"
+ ],
+ [
+  "What is the average of 8, 12 and 16?",
+  "12",
+  "15",
+  "18"
+ ],
+ [
+  "Which stage lets a model learn patterns from prepared examples?",
+  "Training",
+  "Design",
+  "Data preparation"
+ ],
+ [
+  "A chatbot quotes one line that seems to reverse an author’s view. What should you examine?",
+  "Read the surrounding passage",
+  "Check the publication date",
+  "Recalculate the result"
+ ],
+ [
+  "A model gets 45 of 50 predictions right. What is its accuracy?",
+  "90%",
+  "45%",
+  "5%"
+ ],
+ [
+  "What question should guide an AI project before choosing a model?",
+  "What problem does the user need solved?",
+  "Which logo is most colorful?",
+  "How can we skip evaluation?"
+ ],
+ [
+  "Which step displays the final result?",
+  "OUTPUT",
+  "INPUT",
+  "IF"
+ ],
+ [
+  "Which device would help detect cracks on items moving down a factory belt?",
+  "A product inspection camera",
+  "A traffic camera",
+  "A wildlife camera"
+ ],
+ [
+  "What makes it easier to tell which adjustment caused an improvement?",
+  "Change one factor at a time",
+  "Keep a record of changes",
+  "Check data permissions"
+ ],
+ [
+  "A club needs a formal email and a casual announcement about the same meeting. What prompt detail should vary?",
+  "Tone and audience",
+  "The meeting date",
+  "The actual location"
+ ],
+ [
+  "An invented book appears in your bibliography. What should you do with that entry?",
+  "Remove the fabricated reference",
+  "Mark it as unverified",
+  "Correct it using the source"
+ ],
+ [
+  "Which reserved examples provide a final independent performance estimate?",
+  "Final test set",
+  "Training set",
+  "Validation set"
+ ],
+ [
+  "An app starts receiving a new image format after launch. What should the team verify?",
+  "That the input pipeline still reads images correctly",
+  "That old screenshots look unchanged",
+  "That no new tests are needed"
+ ],
+ [
+  "Why test an object detector on dim photos if it will run at night?",
+  "To measure performance under expected lighting",
+  "To change the number of categories",
+  "To guarantee perfect daytime results"
+ ],
+ [
+  "A survey table has one record per person. What contains all answers from one person?",
+  "A row",
+  "A column",
+  "A column heading"
+ ],
+ [
+  "A survey reports 100% agreement. What tells you how many people that represents?",
+  "Check the sample size",
+  "Clarify the units",
+  "Check the time period"
+ ],
+ [
+  "A generated bibliography contains a convincing title. What should you verify first?",
+  "That the work exists and matches the citation",
+  "That the title is in bold",
+  "That its length matches other titles"
+ ],
+ [
+  "Where should you verify the exact words spoken at a meeting?",
+  "An original transcript",
+  "Published data tables",
+  "The current official schedule"
+ ],
+ [
+  "An AI cites a page that does not exist. What should you do?",
+  "Leave out the claim until you can verify it",
+  "Invent a working link",
+  "Cite the missing page anyway"
+ ],
+ [
+  "A model answers 16 of 20 correctly. What is its accuracy?",
+  "80%",
+  "85%",
+  "95%"
+ ],
+ [
+  "You want to keep solving a puzzle yourself. What is a helpful tutoring prompt?",
+  "Ask for one hint at a time",
+  "Ask for a side-by-side comparison",
+  "Request a step-by-step explanation"
+ ],
+ [
+  "Which dataset helps choose between model versions?",
+  "Validation set",
+  "Final test set",
+  "Training set alone"
+ ],
+ [
+  "Which pseudocode step collects a value from a user?",
+  "INPUT",
+  "OUTPUT",
+  "IF"
+ ],
+ [
+  "Which measure gives the combined number of books read by the whole class?",
+  "Total",
+  "Mean",
+  "Percentage"
+ ],
+ [
+  "A camera model fails at dusk. What should its training set include?",
+  "Add low-light images",
+  "Add side views",
+  "Add different backgrounds"
+ ],
+ [
+  "A verified photo of a pear was tagged peach. What specific change does it need?",
+  "A corrected label",
+  "A clear labeling guide",
+  "A second reviewer"
+ ],
+ [
+  "What document helps everyone use the same meaning for “damaged”?",
+  "A clear labeling guide",
+  "A second reviewer",
+  "A corrected label"
+ ],
+ [
+  "Which detail most needs an original source check?",
+  "A statistic attributed to a specific study",
+  "The number of headings you requested",
+  "Your preferred font"
+ ],
+ [
+  "A program admits students aged 16 and above. Which tests best check the boundary?",
+  "15, 16 and 17",
+  "20, 21 and 22",
+  "1, 2 and 3"
+ ],
+ [
+  "Which measure expresses the fraction of students who finished as a value out of 100?",
+  "Percentage",
+  "Mean",
+  "Total"
+ ],
+ [
+  "Why write pseudocode before requesting Java code?",
+  "To describe the logic in clear steps",
+  "To skip testing",
+  "To compile English directly"
+ ],
+ [
+  "A summary gives two conflicting dates. How should you resolve them?",
+  "Compare both with the source timeline",
+  "Pick the later one",
+  "Choose the first mention"
+ ],
+ [
+  "Before running code, what do you call the answer you calculate by hand?",
+  "Expected output",
+  "Actual output",
+  "Boundary test"
+ ],
+ [
+  "How can you check an AI-generated average?",
+  "Recalculate it from the original values",
+  "Ask for a brighter chart",
+  "Trust the number of decimal places"
+ ],
+ [
+  "Where should you check a bot’s claim about the start of tomorrow’s assembly?",
+  "The current official schedule",
+  "An original transcript",
+  "Published data tables"
+ ],
+ [
+  "When does an ELSE branch run?",
+  "When the IF condition is false",
+  "Before the condition is checked",
+  "Only when both branches are true"
+ ],
+ [
+  "“Find the right book in 9 of 10 searches.” What is this project target?",
+  "A success measure",
+  "A user need",
+  "A constraint"
+ ],
+ [
+  "A model fails on dark images. What should you try?",
+  "Add varied low-light training examples and reevaluate",
+  "Delete all difficult tests",
+  "Train on the final test set"
+ ],
+ [
+  "Testing ages 17, 18 and 19 for an 18-or-older rule is an example of what?",
+  "Boundary test",
+  "Expected output",
+  "Actual output"
+ ],
+ [
+  "A survey samples only chess club members. What should limit the AI’s conclusion?",
+  "It may not represent the whole school",
+  "All school surveys are equally representative",
+  "The largest answer must be wrong"
+ ],
+ [
+  "SET total to 4, then add 3 twice. What is total?",
+  "10",
+  "7",
+  "14"
+ ],
+ [
+  "Accuracy increased from 75% to 80%. What was the change?",
+  "Improved by 5 percentage points",
+  "Stayed the same",
+  "Dropped by 5 percentage points"
+ ],
+ [
+  "Scores of 90 or higher are approved, 70–89 waitlisted, and lower scores rejected. What happens at 90?",
+  "Approved",
+  "Waitlisted",
+  "Rejected"
+ ],
+ [
+  "A detector sounds when smoke really is present. Which result is this?",
+  "True positive",
+  "False positive",
+  "False negative"
+ ],
+ [
+  "Before using someone else’s photo collection for training, what should you check?",
+  "Check data permissions",
+  "Keep a record of changes",
+  "Change one factor at a time"
+ ],
+ [
+  "The sorter guesses “plastic” for a glass bottle. What is “plastic” in that result?",
+  "A predicted category",
+  "A category label",
+  "An input photo"
+ ],
+ [
+  "A model scores 94% in training and 93% on representative unseen examples. What does this suggest?",
+  "Good generalization",
+  "Overfitting",
+  "Underfitting"
+ ],
+ [
+  "Which example is an AI hallucination?",
+  "Inventing a book title and claiming it is real",
+  "Correctly summarizing a paragraph",
+  "Asking for clarification"
+ ],
+ [
+  "The team checks error rates every week after launch. What activity is this?",
+  "Ongoing monitoring",
+  "A pilot",
+  "A full rollout"
+ ],
+ [
+  "A spam filter blocks a legitimate message. What is this error called if spam is positive?",
+  "False positive",
+  "False negative",
+  "True positive"
+ ],
+ [
+  "How can a team isolate the effect of camera angle?",
+  "Photograph the same objects from different angles in similar light",
+  "Change every setting and object together",
+  "Use only front views"
+ ],
+ [
+  "The bot keeps using a formal voice instead of your club’s usual tone. What could you add?",
+  "Add an example of the desired style",
+  "Ask for supporting lines",
+  "Specify what to do if evidence is missing"
+ ],
+ [
+  "An AI says “all students agreed” when 18 of 20 agreed. What correction fits the data?",
+  "90% agreed",
+  "Everyone agreed",
+  "18% agreed"
+ ],
+ [
+  "A student wants to compare two novels. Which requested format best aligns themes side by side?",
+  "A table with one column per novel",
+  "A single title",
+  "An unordered list of characters"
+ ],
+ [
+  "How should a team choose a model?",
+  "Match the output to the user’s task",
+  "Use the largest model in every case",
+  "Pick a model before defining the problem"
+ ],
+ [
+  "What helps someone recreate the steps that produced a model version?",
+  "Keep a record of changes",
+  "Change one factor at a time",
+  "Check data permissions"
+ ],
+ [
+  "A new tool works in a lab. What would help before a school-wide release?",
+  "Pilot it with a small group and review errors",
+  "Launch without feedback",
+  "Delete all test results"
+ ],
+ [
+  "A graph’s vertical axis starts at 98. Why might a change from 99 to 100 look dramatic?",
+  "The displayed range is narrow",
+  "The values have doubled",
+  "The labels must be reversed"
+ ],
+ [
+  "What do you call the value printed when the program runs?",
+  "Actual output",
+  "Expected output",
+  "Boundary test"
+ ],
+ [
+  "Why open a link supplied by a chatbot before using it as evidence?",
+  "The page might not support the claim",
+  "Links guarantee peer review",
+  "The URL length proves accuracy"
+ ],
+ [
+  "A form records the same submission twice. What should you check before removing one?",
+  "Submission ID and time",
+  "Font size alone",
+  "Which row is longer on screen"
+ ],
+ [
+  "“The app must run on existing school tablets.” What kind of requirement is this?",
+  "A constraint",
+  "A user need",
+  "A success measure"
+ ],
+ [
+  "How many values in 2, 4, 6 exceed 4?",
+  "1",
+  "0",
+  "2"
+ ],
+ [
+  "Which factor changes if a camera moves from directly above a shoe to its side?",
+  "Camera angle",
+  "Lighting",
+  "Background"
+ ],
+ [
+  "Which chart uses separate rectangular bars to compare team scores?",
+  "Bar chart",
+  "Line chart",
+  "Pie chart"
+ ],
+ [
+  "Which chart would best emphasize how rainfall changes month by month?",
+  "Line chart",
+  "Bar chart",
+  "Pie chart"
+ ],
+ [
+  "In “List your findings in a table,” what does “in a table” specify?",
+  "Output format",
+  "Task",
+  "Audience"
+ ],
+ [
+  "A developer fixes a bug before releasing a new version. What should happen next?",
+  "Retest the update",
+  "Revisit the goal",
+  "Refresh the data"
+ ],
+ [
+  "A program approves 90 and above, waitlists 70–89, and rejects lower scores. What happens at 70?",
+  "Waitlisted",
+  "Approved",
+  "Rejected"
+ ],
+ [
+  "In “Explain gravity to a third grader,” what does “a third grader” specify?",
+  "Audience",
+  "Task",
+  "Output format"
+ ],
+ [
+  "What evidence best supports an AI claim about a school’s enrollment trend?",
+  "Official enrollment counts across the stated years",
+  "One student’s opinion",
+  "The confidence of the response"
+ ],
+ [
+  "Why might performance change after release?",
+  "Real-world inputs may change over time",
+  "Released models cannot make errors",
+  "Test data automatically updates itself"
+ ],
+ [
+  "Why check labels before training?",
+  "Wrong labels teach incorrect associations",
+  "Labels control screen resolution",
+  "Every label must be identical"
+ ],
+ [
+  "What do we call the request a user sends a language model?",
+  "The prompt",
+  "A token",
+  "The response"
+ ],
+ [
+  "What should a team prepare in case a new release performs worse?",
+  "A way to restore the previous working version",
+  "A rule to ignore all failures",
+  "A larger launch poster"
+ ],
+ [
+  "Why write expected outputs before asking AI for code?",
+  "To check the code against an independent goal",
+  "To make testing unnecessary",
+  "To prevent syntax errors automatically"
+ ],
+ [
+  "A survey records 8 votes for red, 6 for blue and 6 for green. What share chose red?",
+  "40%",
+  "8%",
+  "60%"
+ ],
+ [
+  "Averages for two classes are 80 and 90. What else is needed for the combined student average?",
+  "Number of students in each class",
+  "Teachers’ names",
+  "Classroom locations"
+ ],
+ [
+  "Which source shows how many predictions matched the answers on a reserved dataset?",
+  "Test results",
+  "User feedback",
+  "A version history"
+ ],
+ [
+  "Images of pears sometimes have the tag “apple.” What should the team inspect?",
+  "Check the category labels",
+  "Train on diverse examples",
+  "Use separate test photos"
+ ],
+ [
+  "What should name a field such as “Travel time in minutes”?",
+  "A column heading",
+  "A row",
+  "A column"
+ ],
+ [
+  "A summary says 7 plus 8 is 16. What is the error?",
+  "A calculation error",
+  "An invented citation",
+  "An unsupported generalization"
+ ],
+ [
+  "Which prompt detail controls the length of a response?",
+  "A 100-word limit",
+  "A topic name",
+  "The author’s initials"
+ ],
+ [
+  "A temperature reading was never entered. What issue is this?",
+  "Missing value",
+  "Duplicate record",
+  "Inconsistent units"
+ ],
+ [
+  "A reply ignores the supplied article. What is the best revision?",
+  "Answer using only this article and quote the supporting sentence",
+  "Add more details from anywhere",
+  "Remove the source"
+ ],
+ [
+  "What is a useful way to find model weaknesses?",
+  "Inspect incorrect predictions",
+  "Count file names",
+  "Hide the errors"
+ ],
+ [
+  "A bot sums 4, 5 and 6. What should the total be?",
+  "15",
+  "12",
+  "18"
+ ],
+ [
+  "A tool reports how many bikes are parked, with no locations. What is its final task?",
+  "Object counting",
+  "Image classification",
+  "Object detection"
+ ],
+ [
+  "What does a precise page number in a real source help a reader establish about a quote?",
+  "Traceability",
+  "Language fluency",
+  "Independent support"
+ ],
+ [
+  "How can you keep an AI summary focused on your notes?",
+  "Provide the notes and ask it to use only those details",
+  "Ask for a longer answer without context",
+  "Request a random example"
+ ],
+ [
+  "Which stage includes cleaning and labeling records?",
+  "Data preparation",
+  "Design",
+  "Training"
+ ],
+ [
+  "A student labels a guitar photo as a violin. How can that affect training?",
+  "It teaches a misleading connection",
+  "It automatically creates a new test set",
+  "It guarantees higher accuracy"
+ ],
+ [
+  "An AI concludes all teenagers agree after asking three students. What is the weakness?",
+  "An unsupported generalization",
+  "An invented citation",
+  "A calculation error"
+ ],
+ [
+  "How can you compare two versions of a classifier fairly during development?",
+  "Use the same validation examples and metric",
+  "Give the newer model easier examples",
+  "Compare only the fastest predictions"
+ ],
+ [
+  "A model performs poorly on both training and test samples. Which problem might explain this?",
+  "Underfitting",
+  "Memorizing every training answer perfectly",
+  "A guarantee of strong performance"
+ ],
+ [
+  "The team has chosen its categories but has no photos. What comes next?",
+  "Gather examples",
+  "Define the target",
+  "Evaluate on unseen cases"
+ ],
+ [
+  "What is a training label?",
+  "The target answer for an example",
+  "The file extension",
+  "The number of rows"
+ ],
+ [
+  "A club gained 6 members after starting with 12. What is its new size?",
+  "18",
+  "12",
+  "15"
+ ],
+ [
+  "A team tunes its model on its final test set repeatedly. What risk does this create?",
+  "The final score may be too optimistic",
+  "The model stops learning entirely",
+  "The labels become encrypted"
+ ],
+ [
+  "A student photographs the same mug 100 times from nearly identical angles. What would add useful variety?",
+  "Different mugs in different settings",
+  "More copies of the first image",
+  "Sequential file names"
+ ],
+ [
+  "What helps an AI choose suitable vocabulary?",
+  "Naming the intended audience",
+  "Removing the topic",
+  "Choosing a file name"
+ ],
+ [
+  "At what stage does a team decide who needs the tool and why?",
+  "Design",
+  "Data preparation",
+  "Training"
+ ],
+ [
+  "What does a separate reliable study confirming the same finding provide?",
+  "Independent support",
+  "Language fluency",
+  "Traceability"
+ ],
+ [
+  "A passing score is 70 or above. Which score exposes a mistake in score > 70?",
+  "70",
+  "71",
+  "69"
+ ],
+ [
+  "A new model improves accuracy but triples response time. What should the team consider?",
+  "Whether the delay fits the intended use",
+  "Accuracy alone settles the choice",
+  "Slower always means safer"
+ ],
+ [
+  "Two sales reports disagree because one covers a week and one a month. What should you align?",
+  "Check the time period",
+  "Clarify the units",
+  "Check the sample size"
+ ],
+ [
+  "A schoolwide survey includes only one classroom. How should you improve its coverage?",
+  "Collect more representative samples",
+  "Check the original record",
+  "Standardize the category names"
+ ],
+ [
+  "Which prompt sets a clear task and format?",
+  "Use my notes to list three causes in bullet points",
+  "Help me",
+  "Tell me everything"
+ ],
+ [
+  "Which factor changes if a photo is taken under a brighter lamp?",
+  "Lighting",
+  "Camera angle",
+  "Background"
+ ],
+ [
+  "What does a vision model receive from a digital picture?",
+  "Numbers representing pixels",
+  "A complete written explanation",
+  "Only the filename"
+ ],
+ [
+  "An original record proves a date in your draft is wrong. What should you do?",
+  "Correct it using the source",
+  "Mark it as unverified",
+  "Remove the fabricated reference"
+ ],
+ [
+  "Which measure gives the average number of books read per student?",
+  "Mean",
+  "Total",
+  "Percentage"
+ ],
+ [
+  "Which source could supply actual library loans from previous years?",
+  "Historical records",
+  "Sensor readings",
+  "Survey responses"
+ ],
+ [
+  "In “Compare these two poems for ninth graders,” what does “compare” specify?",
+  "Task",
+  "Audience",
+  "Output format"
+ ],
+ [
+  "You need to trace a summary back to a reading. What should you request?",
+  "Ask for supporting lines",
+  "Add an example of the desired style",
+  "Specify what to do if evidence is missing"
+ ],
+ [
+  "What makes a useful photo training set?",
+  "Varied examples of each category",
+  "Repeated copies of one photo",
+  "Only perfect studio lighting"
+ ],
+ [
+  "Which instruction directly limits the size of a summary?",
+  "Limit the reply to 60 words",
+  "Use only my notes",
+  "Define technical terms"
+ ],
+ [
+  "You cannot yet confirm a claim in your research notes. How should you label it?",
+  "Mark it as unverified",
+  "Correct it using the source",
+  "Remove the fabricated reference"
+ ],
+ [
+  "How should you verify an AI-generated quote?",
+  "Compare it with the original source",
+  "Ask for a more confident answer",
+  "Check whether it sounds formal"
+ ],
+ [
+  "Two records list a trip as 1 hour and 60 minutes. How should they compare after conversion?",
+  "Equal duration",
+  "The second is 60 times longer",
+  "The first is 60 times longer"
+ ],
+ [
+  "A tutor bot solves problems immediately. What instruction encourages practice instead?",
+  "Give one hint and wait for my attempt",
+  "Show the final answer first",
+  "Complete every step for me"
+ ],
+ [
+  "A tool reports 30% of 200 students walk to school. How many is that?",
+  "60",
+  "30",
+  "70"
+ ],
+ [
+  "How can you identify a useful improvement?",
+  "Look for repeated patterns in mistakes",
+  "Hide every incorrect prediction",
+  "Change several unrelated things blindly"
+ ],
+ [
+  "IF score is at least 90, print High. ELSE print Standard. What prints for 89?",
+  "Standard",
+  "High",
+  "Both messages"
+ ],
+ [
+  "An AI response includes technical terms a class has not learned. Which revision helps?",
+  "Define unfamiliar words using simple examples",
+  "Replace every word with an abbreviation",
+  "Remove all examples"
+ ],
+ [
+  "What is a chunk of text processed as a unit by an LLM?",
+  "A token",
+  "The prompt",
+  "The response"
+ ],
+ [
+  "Students report a repeated error after release. Which action closes the feedback loop?",
+  "Reproduce it, make a fix and retest",
+  "Archive the reports without reading them",
+  "Disable all reporting"
+ ],
+ [
+  "What should the team define before collecting data?",
+  "Who needs the tool and what success means",
+  "The final accuracy before testing",
+  "The launch party date"
+ ],
+ [
+  "Every intended user now receives access. What stage of release is this?",
+  "A full rollout",
+  "A pilot",
+  "Ongoing monitoring"
+ ],
+ [
+  "Which chart best compares totals for four clubs?",
+  "Bar chart",
+  "A line showing change by month",
+  "An unlabeled map"
+ ],
+ [
+  "Two classifiers must run on a basic phone. What matters alongside correctness?",
+  "Memory use and speed on the phone",
+  "Number of letters in the name",
+  "The developer’s favorite color"
+ ],
+ [
+  "A sports app must follow a ball across frames. What must it track?",
+  "The ball’s changing location",
+  "Only the sport’s name",
+  "The first frame’s file size"
+ ],
+ [
+  "Which examples help compare settings during development?",
+  "Validation set",
+  "Training set",
+  "Final test set"
+ ],
+ [
+  "What should happen after deployment?",
+  "Monitor mistakes and gather feedback",
+  "Stop checking predictions",
+  "Assume the environment never changes"
+ ],
+ [
+  "Which factor changes if the same object is photographed on wood instead of carpet?",
+  "Background",
+  "Lighting",
+  "Camera angle"
+ ],
+ [
+  "A system correctly classifies 72 of 80 pictures. How many are errors?",
+  "8",
+  "10",
+  "12"
+ ],
+ [
+  "A table lists weights without saying pounds or kilograms. What should you clarify?",
+  "Clarify the units",
+  "Check the sample size",
+  "Check the time period"
+ ],
+ [
+  "Two science terms are easy to confuse. What format best highlights their differences?",
+  "Ask for a side-by-side comparison",
+  "Ask for one hint at a time",
+  "Request a step-by-step explanation"
+ ],
+ [
+  "What is the verified word “glass” attached to a training example?",
+  "A category label",
+  "An input photo",
+  "A predicted category"
+ ]
 ]
 </script>
 <script>
@@ -278,9 +1142,10 @@ function ask(p){
        recordCorrectAnswer()
        result.textContent='Correct! +1 point'
      }else{
-       score--
+       const lost=score>0
+       if(lost)score--
        b.className='wrong'
-       result.textContent='−1 point. The answer is '+correct+'.'
+       result.textContent=(lost?'−1 point. ':'')+'The answer is '+correct+'.'
      }
      updateRound()
      resume.hidden=false;resume.focus()
@@ -308,6 +1173,8 @@ c.onpointerdown=e=>{
  else act()
 }
 onkeydown=e=>{
+ // Leave browser shortcuts such as Ctrl+F alone.
+ if(e.ctrlKey||e.metaKey||e.altKey)return
  if(e.repeat){if(mode==='quiz')e.preventDefault();return}
  if(mode==='quiz'){
    if(!answered&&e.code==='Space')e.preventDefault()

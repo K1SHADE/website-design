@@ -158,7 +158,6 @@ function route(){
   showChapterGame(chapter)
   return
  }
- if(name==='game')return home()
  if(name==='progress')history.replaceState(history.state,'','#course-progress')
  if(name==='course-progress'||name==='progress')return showProgress()
  if(name==='daily-quests')return showQuests()
@@ -166,15 +165,20 @@ function route(){
  if(match){
   const n=Number(match[2])
   if(match[1]==='level'&&course[n-1]!==undefined)return launch(course[n-1])
-  if(match[1]==='practice'&&maps[n-1])return beginPractice(n-1)
+  if(match[1]==='practice'&&maps[n-1]){
+   // Replace locked practice links so Back does not return to them.
+   if(!done(24+n-1))history.replaceState(null,'','#practice')
+   return beginPractice(n-1)
+  }
  }
- if(name==='study')return home()
- if(Object.hasOwn(destinations,name) && name!=='learn'){
+ if(Object.hasOwn(destinations,name) && !['learn','study','game'].includes(name)){
   const open=destinations[name][2]
   if(open)open()
   else displayPage(name)
   return
  }
+ // Replace unknown addresses so Back does not return to them.
+ if(name&&name!=='learn'&&!routes.includes(name))history.replaceState(null,'','#learn')
  displayPage('learn')
  if(Number.isFinite(history.state?.mapStop)){track.scrollLeft=history.state.mapStop*track.firstElementChild.getBoundingClientRect().width;return}
  const index=routes.indexOf(name)

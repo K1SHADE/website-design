@@ -1,6 +1,6 @@
-#events{position:relative}
-#events.live:after{content:"";position:absolute;right:6px;top:7px;border:2px solid white;background:#f38629;width:9px;height:9px;border-radius:50%}
-body:has(dialog.winter[open]) #events{background:var(--soft);color:#193c31}
+#eventsButton{position:relative}
+#eventsButton.live:after{content:"";position:absolute;right:6px;top:7px;border:2px solid white;background:#f38629;width:9px;height:9px;border-radius:50%}
+body:has(dialog.winter[open]) #eventsButton{background:var(--soft);color:#193c31}
 dialog.winter{width:min(560px,95vw);padding:24px;max-height:94dvh}
 .winter h3{font-size:22px;margin:12px 0 4px}
 .winter p{margin:6px 0 14px;line-height:1.42}
@@ -24,8 +24,8 @@ dialog.winter{width:min(560px,95vw);padding:24px;max-height:94dvh}
 [data-trail=frost] .trail path{stroke:#3277ad}
 [data-trail=frost] .sprig svg{visibility:hidden}
 [data-trail=frost] .sprig:before{content:"❄";color:white;text-shadow:0 2px 4px #3983c2;font-size:42px;position:absolute}
-@media(max-width:1080px){nav{gap:0;margin-left:2%}nav button{padding:10px 9px;gap:5px;font-size:15px}.tools{gap:6px}#events.live:after{right:0;top:2px}}
+@media(max-width:1080px){nav{gap:0;margin-left:2%}nav button{padding:10px 9px;gap:5px;font-size:15px}.tools{gap:6px}#eventsButton.live:after{right:0;top:2px}}
 @media(min-width:801px) and (max-width:940px){nav .icon{display:none}.brand{font-size:25px}.brand img{width:40px}}
 @media(max-width:800px){nav{margin:10px 0 0}}
-@media(max-width:530px){nav button{flex-direction:column;flex:1;font-size:14px;padding:6px 2px;gap:3px}#events.live:after{right:18%}dialog.winter{padding:17px}.snowBanner{padding:14px}.snowBanner:before{width:41%}.snowBanner p{font-size:12px}#countdown{font-size:13px}}
+@media(max-width:530px){nav button{flex-direction:column;flex:1;font-size:14px;padding:6px 2px;gap:3px}#eventsButton.live:after{right:18%}dialog.winter{padding:17px}.snowBanner{padding:14px}.snowBanner:before{width:41%}.snowBanner p{font-size:12px}#countdown{font-size:13px}}
 .puzzle image{filter:hue-rotate(var(--skin))}
