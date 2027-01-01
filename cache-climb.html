@@ -191,7 +191,7 @@
     <h1>Cache Climb</h1>
     <p>Get Cache to the gold flag. Moving costs energy, and answering AI questions gives it back.</p>
     <div id="maps"></div>
-    <div class="keys"><span><kbd>A</kbd> <kbd>D</kbd> move</span><span><kbd>W</kbd> jump, twice to double jump</span><span><kbd>S</kbd> drop or fall faster</span><span><kbd>Q</kbd> questions</span></div>
+    <div class="keys"><span><kbd>A</kbd> <kbd>D</kbd> or <kbd>←</kbd> <kbd>→</kbd> move</span><span><kbd>W</kbd> <kbd>↑</kbd> <kbd>Space</kbd> jump, twice to double jump</span><span><kbd>S</kbd> <kbd>↓</kbd> drop or fall faster</span><span><kbd>Q</kbd> questions</span></div>
     <button id="resumeBtn" class="main" hidden>Resume</button>
   </div>
 </div>
@@ -1095,7 +1095,7 @@ function frame(now){
   }
   if (screen==='menu') drawMenuScene(now/1000);
   else if (S){
-    if (screen==='play'||screen==='quiz') stats.time += dt;
+    if (screen==='play') stats.time += dt;
     const alpha = screen==='play' ? acc*60 : 1;          // blend between physics steps for fluid motion
     pos.x = prev.x + (S.x-prev.x)*alpha; pos.y = prev.y + (S.y-prev.y)*alpha;
     animate(dt); moveCamera(dt);

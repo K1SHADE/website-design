@@ -142,3 +142,6 @@
 }
 @keyframes answerGain{from{opacity:0;transform:translateY(7px)}65%{transform:translateY(-2px)}}
 @keyframes studyStep{from{transform:scaleX(0)}}
+
+.missedReview ol{margin:8px 0 0;padding-left:22px;text-align:left}
+.missedReview li{margin:10px 0;line-height:1.4}

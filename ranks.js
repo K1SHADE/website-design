@@ -43,7 +43,7 @@ const ranks=(()=>{
   const progress=b?bar(score-low,b.xp-low,'var(--accent)'):''
   const count=b?(b.xp-score)/10:0
   const hint=b?count+' correct '+(count===1?'answer':'answers'):'New XP adds to your lead.'
-  const action=next===undefined?btn('Play a Practice Round','practice()',true):btn('Level '+levelOf(next)+' · '+activityName(next),'launch('+next+')',true)
+  const action=next===undefined?btn('Play a Practice Round','practice()',true):btn((next>=24?'Start chapter test':'Start lesson')+' · '+activityName(next),'launch('+next+')',true)
   const oldScroll=refresh?$('.standings').scrollTop:null
   displayPage('leaderboard',`<div class="rankBoard">
    <div class="rankPersonal">

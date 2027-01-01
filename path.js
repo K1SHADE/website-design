@@ -211,7 +211,7 @@ function chapterNodes(list,c,next){
    const meta=id>=24?'Chapter '+(c+1):'Level '+levelOf(id)
    const title=id>=24?'Chapter Test':lessons[id]
    const tag=mode==='current'?'<b class="startTag">'+(best(id)>0?'Retry':'Start')+'</b>':''
-   const button=`<button class="node ${mode}" ${mode==='current'?'aria-current="step"':''} aria-label="${mode==='locked'?'Locked':mode==='done'?'Review':'Start'} · ${meta} · ${title}" id="activity-${id}" onclick="launch(${id})">${tag}<span class="disc">${symbol}</span><span class="caption"><small>${id>=24?art('cup'):''}${meta}</small>${title}</span></button>`
+   const button=`<button class="node ${mode}" ${mode==='current'?'aria-current="step"':''} ${mode==='locked'?'tabindex="-1"':''} aria-label="${mode==='locked'?'Locked':mode==='done'?'Review':'Start'} · ${meta} · ${title}" id="activity-${id}" onclick="launch(${id})">${tag}<span class="disc">${symbol}</span><span class="caption"><small>${id>=24?art('cup'):''}${meta}</small>${title}</span></button>`
   const accent=done(id)
    ? '<div class="landmark" id="landmark-'+levelOf(id)+'">'+scenery.draw(levelOf(id))+'</div>' : ''
   return (id===list.at(-1)?gameStop(c):'')+'<div class="stop" data-chapter="'+c+'">'+accent+button+'</div>'

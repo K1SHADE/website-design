@@ -56,7 +56,7 @@ function tickRewards(){
   const seconds=Math.max(0,Math.ceil((start-now)/1000))
   const d=Math.floor(seconds/86400)
   const pad=n=>String(Math.floor(n)).padStart(2,'0')
-  el.textContent='In '+(d?d+'d ':'')+pad(seconds/3600%24)+':'+pad(seconds/60%60)+':'+pad(seconds%60)
+  el.textContent='Earliest in '+(d?d+'d ':'')+pad(seconds/3600%24)+':'+pad(seconds/60%60)+':'+pad(seconds%60)
  })
 }
 function showStreak(persist=true){
@@ -78,7 +78,7 @@ function showStreak(persist=true){
  <details class="ice" ${protectedYesterday?'open':''}><summary>Streak Freezes · ${s.freezes} available</summary>
  ${protectedYesterday?'<div>A freeze covered yesterday.</div>':''}
  <div>Every 7 streak days you earn a freeze. It automatically covers one missed day without advancing your streak. Missing a day without a freeze resets your streak.</div></details>`+
- btn((next===undefined?'Replay Lesson':activity>=24?'Start Chapter Test':'Start Lesson')+' · '+activityName(activity),'launch('+activity+')',true)+
+ btn((next===undefined?'Replay lesson':activity>=24?'Start chapter test':'Start lesson')+' · '+activityName(activity),'launch('+activity+')',true)+
  (completedChapters().length?btn('Practice','practice()'):'')+'</section>')
 
  tickRewards()

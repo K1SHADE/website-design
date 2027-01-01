@@ -128,6 +128,14 @@ function equip(id){
  const buying=cost&&!state.owned.includes(id)
  if(buying){
   if(state.coins<cost)return shop(type,'You need more coins.')
+  const button=$('[data-item="'+id+'"] button')
+  if(button&&!button.dataset.confirm){
+   button.dataset.confirm='1'
+   button.innerHTML='Confirm '+coin+cost
+   button.setAttribute('aria-label','Confirm buying '+name+' for '+cost+' coins')
+   button.focus({preventScroll:true})
+   return
+  }
   state.coins-=cost
   state.owned.push(id)
  }

@@ -126,7 +126,7 @@ body[data-page] .sidebar{
 @media(max-width:360px){
  .sidebar #mainNav{grid-template-columns:.9fr 1.08fr 1fr 1.13fr .84fr}
  .sidebar #mainNav>[data-icon=ranks] span{font-size:0}
- .sidebar #mainNav>[data-icon=ranks] span::after{content:"Ranks";font-size:10px}
+ .sidebar #mainNav>[data-icon=ranks] span::after{content:"Leaderboard";font-size:9px}
 }
 
 /* Keep headings and balances at the edges while the page content stays centered. */
@@ -293,8 +293,8 @@ body #studyHeader h1:focus{outline:none}
  padding:clamp(34px,5.4svh,58px) 0 5px;
 }
 body[data-page=study]:has(.courseReport){--scene-height:clamp(147px,22svh,272px)}
-body[data-page=study]:has(.courseReport) .studyNav button{
- background:var(--glass);box-shadow:0 3px 8px #11294a13;color:#17374b;width:44px;height:44px;
+body[data-page=study]:has(.courseReport) .studyNav button:not(.speaker){
+ background:var(--glass);box-shadow:0 3px 8px #11294a13;color:#17374b;width:auto;height:44px;white-space:nowrap;
 }
 .courseReport{gap:18px;--inset:clamp(17px,2.2vw,28px)}
 .courseReport .reportSummary{margin-bottom:3px;gap:16px}
@@ -493,3 +493,8 @@ dialog:has(.lockMark) .primary{
  font-size:16px;font-weight:850;border-radius:14px;box-shadow:0 3px #dfa747
 }
 dialog:has(.lockMark) .primary:hover{background:#ffe3a4}
+body[data-page=study]:has(.courseReport) .studyNav .speaker{background:var(--glass);width:44px;height:44px;padding:0;flex:none}
+@media(max-width:700px){
+ body[data-page=study]:has(.courseReport) #studyHeader .studyNav{flex-wrap:wrap}
+ body[data-page=study]:has(.courseReport) #studyHeader .studyNav h1{order:3;width:100%}
+}

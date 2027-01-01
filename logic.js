@@ -402,6 +402,7 @@ function answer(b,i,q,correct){
  if(!attempt||attempt.id!==i||attempt.answered!==q)return
  attempt.marks??=[]
  attempt.marks.push(correct)
+ if(!correct){attempt.missed??=[];attempt.missed.push([attempt.questions[q][0],attempt.questions[q][1]])}
  attempt.combo=correct?(attempt.combo||0)+1:0
  attempt.answered++
  attempt.options=null
@@ -469,6 +470,7 @@ function answer(b,i,q,correct){
    <div class="roundSummary">${score/xpPerAnswer} of ${bank.length} correct. ${message}</div>
    ${correction}
    <div class="resultActions">${actions}</div>
+   ${attempt.missed?.length?'<details class="missedReview"><summary>Review missed questions ('+attempt.missed.length+')</summary><ol>'+attempt.missed.map(([prompt,right])=>'<li>'+escapeText(prompt)+'<br><strong>'+escapeText(right)+'</strong></li>').join('')+'</ol></details>':''}
    <details><summary>Results &amp; rewards</summary>${details}</details>
   </div>`)
   countEarnedXP(score)
@@ -665,17 +667,16 @@ function rename(text){
 function profile(){
  positionUtility()
  const next=pending(),count=course.filter(done).length
- const chapterName=next===undefined?'Course complete':chapters[maps.findIndex(list=>list.includes(next))]
  const stat=(symbol,value,label)=>`<div><dt>${symbol}${label}</dt><dd>${value.toLocaleString('en-US')}</dd></div>`
  show('My Profile',`<section class="profileSummary">
   <button class="profileSettings" aria-label="Settings" onclick="settings()">${icon('gear')}</button>
   <div class="profileHero">
    <button class="profilePicture" onclick="shop('avatar')" aria-label="Change profile picture" title="Change profile picture">${portrait()}</button>
-   <div><strong>${chapterName}</strong><span>${draw('ranks')} Rank #${ranks.position()}</span></div>
+   <div><strong>${displayName()}</strong><span>${draw('ranks')} Rank #${ranks.position()}</span></div>
   </div>
   <label class="profileName"><span>Your name</span>
    <input type="text" maxlength="${nameLimit}" placeholder="Add your name" autocomplete="nickname" spellcheck="false" enterkeyhint="done"
-    value="${escapeText(tidyName(state.name))}" oninput="rename(this.value)" onkeydown="if(event.key==='Enter'&&!event.isComposing)modal.close()">
+    value="${escapeText(tidyName(state.name))}" oninput="rename(this.value);document.querySelector('.profileHero strong').innerHTML=displayName()" onkeydown="if(event.key==='Enter'&&!event.isComposing)modal.close()">
    <small>Shown on the leaderboard</small>
   </label>
   <dl class="profileStats">

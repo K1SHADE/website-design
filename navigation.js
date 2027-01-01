@@ -1,6 +1,7 @@
 function paperwork(){
  displayPage('paperwork',`<div class="emptyResources">
   ${draw('paperwork')}<h2>No documents available yet</h2>
+  ${btn('Sources &amp; Credits',"location.href='sources.html'")}
   ${btn('Back to Learning Path','home()',true)}
  </div>`)
 }
@@ -85,13 +86,13 @@ function setActivity(id,practiceChapter){
  const c=id<0?practiceChapter:maps.findIndex(list=>list.includes(id))
  const level=levelOf(id)
  const slug=id<0?'practice-'+(c+1):'level-'+level
- const label=id<0?'Practice':'Level '+level
+ const label=id<0?'Practice':id>=24?'Chapter Test':'Level '+level
  activity={id,c,slug,label}
 }
 function studyOverview(slug,title,html){
  const id=pending()??course.at(-1)
  const c=maps.findIndex(list=>list.includes(id))
- activity={id,c,slug,label:'Learning Path',overview:true}
+ activity={id,c,slug,label:'Progress',overview:true}
  studyPage(title,html)
 }
 function studyPage(title,html){
@@ -113,7 +114,7 @@ function studyPage(title,html){
  body.dataset.scene=c
  const header=$('#studyHeader')
  header.innerHTML=slug==='course-progress'
-  ? `<div class="studyNav"><h1 tabindex="-1"></h1><span id="level">${speaker()}</span></div>`
+  ? `<div class="studyNav"><button onclick="backToMap()">${icon('down')} Back to Map</button><h1 tabindex="-1"></h1><span id="level">${speaker()}</span></div>`
   : `<div class="studyNav"><button onclick="backToMap()">${icon('down')} Back to Map</button><span id="level">${speaker()}</span></div>
  <div class="studyIntro"><small>${overview?label:'Chapter '+(c+1)+' · '+label}</small><h1 tabindex="-1"></h1></div>`
  header.querySelector('h1').textContent=title
@@ -141,7 +142,7 @@ function backToMap(){
 }
 // One game per chapter, opened directly from the map.
 const chapterGames=[
- {title:'Cache Climb',file:'cache-climb.html?v=4'},
+ {title:'Cache Climb',file:'cache-climb.html?v=5'},
  {title:'Chameleon’s Flight',file:'chameleons-flight.html?v=2'},
  {title:'Fly Game',file:'chapter-1.html?chapter=3&v=2'}
 ]
@@ -150,7 +151,7 @@ function showChapterGame(c){
  const game=document.createElement('section')
  game.id='flyGame'
  document.title=title+' | Cache AI'
- game.innerHTML=`<a href="#${routes[c]}">← Back to map</a><iframe title="${title}" allowfullscreen></iframe>`
+ game.innerHTML=`<a href="#${routes[c]}">← Back to Map</a><iframe title="${title}" allowfullscreen></iframe>`
  const frame=game.querySelector('iframe')
  const src=new URL(file,location.href)
  if(c===1)src.searchParams.set('volume',state.sound?effects.volume():0)
