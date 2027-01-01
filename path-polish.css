@@ -175,6 +175,7 @@ body:not([data-page=learn]) .pathActions{display:none}
 
 /* Streak, XP and coin badges: lift on hover, and each icon moves its own way. */
 @media(hover:hover){
+ body .tools :is(#flame,#xp,#wallet):hover{filter:none}
  .tools #flame:hover{background:#ffddc9;box-shadow:0 5px 12px #ff783e52}
  .tools #xp:hover{background:#c5eaff;box-shadow:0 5px 12px #22a9ee52}
  .tools #wallet:hover{background:#ffe79c;box-shadow:0 5px 12px #f5b52c5c}
