@@ -203,3 +203,16 @@ body:not([data-page=learn]) .pathActions{display:none}
  70%{transform:scale(1.08) rotate(-5deg)}
 }
 @keyframes badgeFlip{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
+
+/* Name field in the profile panel, and room for longer names on the leaderboard. */
+.profileName{display:block;margin:14px 0 0;font-size:.78rem;font-weight:750;color:#465f70}
+.profileName input{
+ display:block;box-sizing:border-box;width:100%;margin:5px 0 4px;padding:9px 11px;border:2px solid var(--line);border-radius:11px;
+ background:white;color:var(--ink);font:inherit;font-size:16px;font-weight:800
+}
+.profileName input:hover{border-color:#b4c9d5}
+.profileName input:focus{outline:none;border-color:var(--action)}
+.profileName small{font-weight:650}
+.rankBoard :is(.place,.standings li) strong{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rankBoard .place strong{max-width:100%}
+.rankBoard .standings li small{flex:none;white-space:nowrap}

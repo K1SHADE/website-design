@@ -34,6 +34,7 @@ function cleanSave(data){
   if(Number.isFinite(n))data[k]=n
   else delete data[k]
  }
+ if('name' in data&&typeof data.name!=='string')delete data.name
  const s=data.streakInfo
  if(s&&!(Number.isFinite(s.count)&&Number.isFinite(s.freezes)&&Array.isArray(s.protected)))delete data.streakInfo
  return data
@@ -626,6 +627,15 @@ modal.addEventListener('click',event=>{
  const {left,right,top,bottom}=modal.getBoundingClientRect()
  if(event.clientX<left || event.clientX>right || event.clientY<top || event.clientY>bottom)modal.close()
 })
+// Typed by the learner, so it is always escaped before it reaches the page.
+const nameLimit=16
+const tidyName=text=>Array.from(String(text??'').replace(/\s+/g,' ').trim()).slice(0,nameLimit).join('')
+const escapeText=text=>text.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
+const displayName=()=>escapeText(tidyName(state.name)||'You')
+function rename(text){
+ state.name=tidyName(text)
+ save()
+}
 function profile(){
  positionUtility()
  const next=pending(),count=course.filter(done).length
@@ -637,6 +647,11 @@ function profile(){
    <button class="profilePicture" onclick="shop('avatar')" aria-label="Change profile picture" title="Change profile picture">${portrait()}</button>
    <div><strong>${chapterName}</strong><span>${draw('ranks')} Rank #${ranks.position()}</span></div>
   </div>
+  <label class="profileName"><span>Your name</span>
+   <input type="text" maxlength="${nameLimit}" placeholder="Add your name" autocomplete="nickname" spellcheck="false" enterkeyhint="done"
+    value="${escapeText(tidyName(state.name))}" oninput="rename(this.value)" onkeydown="if(event.key==='Enter'&&!event.isComposing)modal.close()">
+   <small>Shown on the leaderboard</small>
+  </label>
   <dl class="profileStats">
    ${stat(draw('zap'),state.total||0,'XP')}
    ${stat(draw('clockfire'),state.streakInfo.count,'Day streak')}

@@ -27,7 +27,7 @@ const ranks=(()=>{
  function open(refresh=false){
   const rank=position(),next=pending(),score=xp(),b=targetBot()
   const entries=bots.slice()
-  entries.splice(rank-1,0,{name:'You',xp:score,you:true})
+  entries.splice(rank-1,0,{name:displayName(),xp:score,you:true})
   const crown=`<svg class="winnerCrown" viewBox="0 0 44 28" aria-hidden="true">
     <path fill="#ffc43c" d="M6 23 2 6 14 13 22 2 30 13 42 6 38 23Z"/>
     <path fill="#fff0a1" d="M6 23 14 13 22 2 17 23ZM22 2 30 13 38 23 27 23Z"/>
