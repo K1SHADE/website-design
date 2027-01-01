@@ -8,8 +8,8 @@
 [data-page=study] #destination :is(.primary,.advance){font-weight:850;min-height:48px;border-radius:14px}
 #destination .resumePanel,#destination .lockedLesson{width:min(100%,540px);margin:auto}
 .resumePanel h2{font-size:clamp(24px,3vw,32px);margin-bottom:24px;color:var(--light)}
-.resumeOptions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
-[data-page=study] #destination .resumeOptions button{width:auto;justify-content:center}
+.resumeOptions{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px;margin-top:14px}
+[data-page=study] #destination .resumeOptions button{width:100%;min-height:50px;margin:0;padding:8px 12px;justify-content:center}
 #destination .resumePanel .roundTrack{margin:12px 0}
 .lockedLesson .gateTarget{color:var(--glint);font-size:22px;line-height:1.2}
 .lockedLesson .gateStep{background:var(--light);color:#12364a;padding:22px;gap:12px}

@@ -27,8 +27,3 @@ body[data-theme]:not([data-theme=forest]) #courseSummary {background:var(--tint)
 body[data-theme]:not([data-theme=forest]) #destination.store .tabs [aria-pressed=true] {
  background:transparent;color:var(--action);border-color:var(--accent);
 }
-#testBadge:not([hidden]) {
- display:block!important;position:fixed;right:10px;top:4px;z-index:20;
- background:#35234d;color:#fff;font:800 12px Nunito,sans-serif;
- border:1px solid #ffffff80;border-radius:20px;padding:3px 10px;cursor:pointer;
-}

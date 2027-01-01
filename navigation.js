@@ -141,7 +141,7 @@ function backToMap(){
 }
 // One game per chapter, opened directly from the map.
 const chapterGames=[
- {title:'Cache Climb',file:'cache-climb.html?v=3'},
+ {title:'Cache Climb',file:'cache-climb.html?v=4'},
  {title:'Chameleon’s Flight',file:'chameleons-flight.html?v=2'},
  {title:'Fly Game',file:'chapter-1.html?chapter=3&v=2'}
 ]

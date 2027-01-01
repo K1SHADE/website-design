@@ -23,9 +23,14 @@
  const badge=document.createElement('button')
  badge.id='testBadge'
  badge.hidden=true
- badge.textContent='Developer mode · Exit'
+ badge.textContent='Exit'
  badge.onclick=()=>toggleSandbox()
- document.body.append(badge)
+ // The tools sit in their own strip, so they never cover the page's buttons.
+ const strip=document.createElement('div')
+ strip.id='testBar'
+ strip.hidden=true
+ strip.append('Developer mode',badge)
+ document.body.append(strip)
  window.toggleSandbox=()=>{
   // Using developer mode once reveals its switch in Settings for good.
   if(!sandbox&&!state.devSeen){state.devSeen=true;save()}
@@ -49,7 +54,8 @@
    railPreference=sandbox.railPreference
    sandbox=null
   }
-  badge.hidden=skip.hidden=!sandbox
+  strip.hidden=badge.hidden=skip.hidden=!sandbox
+  document.body.classList.toggle('testing',!!sandbox)
   announce(sandbox?'Developer mode ON':'Developer mode OFF')
   effects.sync()
   syncNav()
@@ -78,10 +84,7 @@
  skip.hidden=true
  skip.textContent='Skip quiz ⏭'
  skip.onclick=()=>skipRound()
- document.body.append(skip)
- const skipStyle=document.createElement('style')
- skipStyle.textContent='#testSkip{position:fixed;right:162px;top:2px;z-index:20;background:#fff;color:#35234d;border:1px solid #35234d;border-radius:20px;padding:3px 10px;font:800 12px Nunito,sans-serif;cursor:pointer}body:not([data-page=study]) #testSkip{display:none!important}'
- document.head.append(skipStyle)
+ badge.before(skip)
  function skipRound(){
   if(!sandbox||!activity||activity.overview)return
   modal.close()
@@ -116,7 +119,7 @@
   body.innerHTML=`<button class="go" role="switch" aria-checked="${!!sandbox}" onclick="toggleSandbox()">Unlock everything · ${sandbox?'On':'Off'}</button>
   <p>Test all levels and shop items with 10,000 coins. Turn off or reload to return to your regular save.</p>
   ${sandbox?'<button id="testShop">Test purchases</button> <button id="testEvent">Replay Winter Rescue</button>':''}
-  <h3>Quick preview</h3><p>In preview, press L for the correct answer. Anywhere else, L turns developer mode on or off.</p>
+  <h3>Quick preview</h3><p>In preview, press L for the correct answer. Press P twice to open or close these tools.</p>
   <label>Chapter<select>${options(chapters.map((v,i)=>[i,v]),c)}</select></label>
   <label>Activity<select>${options(['Slides','Quiz','Test','Practice'].map(v=>[v,v]),kind)}</select></label>
   <label ${lesson?'':'hidden'}>Lesson<select>${options(maps[c].slice(0,-1).map(i=>[i,levelOf(i)+'. '+lessons[i]]),id)}</select></label>
@@ -207,9 +210,7 @@
   const pressed=key=>e.code==='Key'+key||e.key?.toUpperCase()===key
   if(pressed('L')){
    last=-Infinity
-   if(box.open){previewAnswer?.click();return}
-   e.preventDefault()
-   toggleSandbox()
+   if(box.open)previewAnswer?.click()
    return
   }
   if(!pressed('P')){last=-Infinity;return}

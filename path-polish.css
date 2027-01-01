@@ -216,3 +216,39 @@ body:not([data-page=learn]) .pathActions{display:none}
 .rankBoard :is(.place,.standings li) strong{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rankBoard .place strong{max-width:100%}
 .rankBoard .standings li small{flex:none;white-space:nowrap}
+
+/* Developer strip: reserves its own space above the page. */
+#testBar{
+ position:fixed;inset:0 0 auto;z-index:20;height:36px;box-sizing:border-box;padding:0 12px;
+ display:flex;align-items:center;gap:8px;background:#35234d;color:white;font:800 13px Nunito,sans-serif
+}
+#testBar button{padding:3px 12px;border:0;border-radius:20px;background:white;color:#35234d;font:inherit;cursor:pointer}
+#testBar #testSkip{margin-left:auto}
+#testBar #testBadge{margin-left:0}
+body:not([data-page=study]) #testBar #testSkip{display:none}
+body:not([data-page=study]) #testBar #testBadge{margin-left:auto}
+body.testing main{border-top:36px solid transparent}
+body.testing[data-page=learn] main{min-height:calc(var(--base) - 36px)}
+@media(min-width:701px){body.testing .sidebar{top:36px}}
+
+/* Short windows: tighten the map so the progress strip stays on screen. */
+@media(min-width:701px) and (max-height:660px){
+ body[data-page=learn]{--base:max(560px,100svh);--top:64px}
+ body[data-page=learn] article .banner{padding:6px 0 14px}
+ body[data-page=learn] article .lessonTrack{--sky:72px;--rise:36px;top:0}
+ [data-page=learn] #courseSummary{padding-block:9px;margin-top:10px}
+ [data-page=learn] main{padding-bottom:16px}
+}
+
+/* Sideways phones: fit every menu item without scrolling. */
+@media(min-width:701px) and (max-height:520px){
+ body .sidebar{padding-bottom:6px}
+ body .sidebar .railHeader{height:40px}
+ body .sidebar #mainNav{gap:0;padding-bottom:2px}
+ body .sidebar .utility{padding-top:2px;gap:0}
+ body .sidebar :is(#mainNav,.utility) button{min-height:clamp(26px,(100dvh - 78px)/9,39px);height:auto;padding-block:0}
+ body .sidebar .navGroup{font-size:0;margin:3px 10px;border-top:1px solid #e1e8ea}
+ body .sidebar .navGroup:first-child{display:none}
+ body .sidebar .glyph{width:23px;height:23px}
+ body .sidebar :is(.sidePortrait,.sidePortrait .botFace){width:24px;height:24px}
+}
