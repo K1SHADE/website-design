@@ -1,0 +1,76 @@
+/* The foreground travels with the chapter panorama, below the controls. */
+.trailGround{display:none}
+body[data-page=learn] .trailGround{
+ display:block;position:absolute;inset:38% 0 0;z-index:4;pointer-events:none;
+ background:var(--terrain);mask-image:linear-gradient(transparent,#000 22%,#000 84%,transparent);
+}
+.trailGround::before{
+ content:"";position:absolute;inset:0;background-image:var(--texture);
+ background-position-x:var(--ground-x);opacity:var(--density,.45);
+ mask-image:linear-gradient(#000 20%,#0007 50%,#000 80%);
+}
+#routeBed{fill:none;stroke:var(--bed);stroke-width:var(--bed-width,10px);stroke-linecap:round}
+body[data-page=learn] .courseCurve #trailMark>circle{stroke-opacity:.9;stroke-width:2}
+body[data-page=learn] .lessonTrack .node.locked .disc{
+ background:linear-gradient(150deg,white,var(--tile));color:var(--route-base);
+ outline-color:var(--rim);box-shadow:0 6px var(--depth),0 10px 18px #041b3655
+}
+body[data-page=learn] .lessonTrack .node.done .disc{outline-color:var(--rim)}
+body[data-page=learn] .lessonTrack .node:focus-visible .disc{outline-color:#ffda66}
+body[data-page=learn][data-trail=dots]{
+ --terrain:linear-gradient(#24854f30,#114e3c63);--bed:#0a493e88;--bed-width:9px;
+ --tile:#c8ebd8;--depth:#7fb6a9;--rim:#e2ffee;
+ --texture:url("meadow-tufts.svg");--density:.56;
+}
+body[data-page=learn][data-trail=graph]{
+ --terrain:linear-gradient(#095f8a6b,#073463ca);--bed:#052442;--bed-width:9px;
+ --density:.74;--route-dash:14 6;--route-weight:4;--tile:#a2ddff;--depth:#4a96bf;--rim:#85ecff;
+ --texture:linear-gradient(#a9eaff52 1.5px,transparent 1.5px),linear-gradient(90deg,#a9eaff52 1.5px,transparent 1.5px),radial-gradient(circle at 2px 2px,#a3faff 2px,transparent 2.5px);
+}
+[data-trail=graph] .trailGround::before{background-size:32px 32px,32px 32px,96px 96px}
+body[data-trail=graph] .lessonTrack :is(.node .disc,.stop .current::before){border-radius:22%}
+body[data-page=learn][data-trail=graph] .courseCurve #lessonRoute{stroke-linecap:butt}
+body[data-page=learn][data-trail=honey]{
+ --terrain:linear-gradient(#e8952644,#793b11b3 36%,#482112df);
+ --route-light:#ffdf73;--route-weight:5;--route-dash:1 12;--bed:#a75918;--bed-width:13px;
+ --texture:url("comb.svg");--density:.60;--tile:#ffcb62;--depth:#ad5c14;--rim:#ffe298
+}
+body[data-page=learn][data-trail=honey] .lessonTrack .node .disc{
+ clip-path:polygon(50% 0,94% 24%,94% 76%,50% 100%,6% 76%,6% 24%);
+ border-radius:0;filter:drop-shadow(0 4px #8e460e)
+}
+body[data-page=learn][data-trail=honey] .lessonTrack .node:focus-visible{outline:3px solid white}
+body[data-page=learn][data-trail=honey] .courseCurve{filter:drop-shadow(0 0 2px #ffcb4f)}
+body[data-page=learn][data-trail=stars]{
+ --terrain:radial-gradient(ellipse at 70% 15%,#6346ac80,transparent 64%),linear-gradient(#27185f66,#110e40dd);
+ --texture:url("constellations.svg");--density:.8;
+ --bed:#beb6ffad;--bed-width:2px;--route-dash:.1 19;--route-weight:5;
+ --tile:#c4afff;--rim:#fff1b4;--depth:#7966b9;
+}
+body[data-page=learn][data-trail=stars] .lessonTrack .node .disc::after{
+ content:"";position:absolute;inset:31% -19% 20%;border:2px solid #ffe697;
+ border-top-color:transparent;transform:rotate(-24deg);border-radius:50%;pointer-events:none
+}
+body[data-page=learn][data-trail=frost]{
+ --terrain:linear-gradient(#c2f6ff6b,#136693b0 38%,#103368ce);
+ --texture:url("icefield.svg");--density:.67;--bed:#bfeaff99;--bed-width:12px;
+ --route-dash:9 13;--route-weight:5;--route-light:#fff;--tile:#8cddff;--depth:#549fd1;--rim:#deffff
+}
+body[data-page=learn][data-trail=frost] .lessonTrack .node .disc::after{
+ content:"";position:absolute;inset:-6% 8% 77%;border-radius:50% 50% 32% 42% / 100% 100% 36% 38%;
+ background:#faffff;box-shadow:0 3px #93dff6;pointer-events:none
+}
+body[data-page=learn][data-trail=frost] .panorama .landscape{filter:hue-rotate(43deg) saturate(.68) brightness(1.12)}
+body[data-page=learn][data-trail=frost] .panorama .finish{opacity:.8;mask-image:linear-gradient(black 40%,transparent 75%)}
+@media(prefers-reduced-motion:no-preference){
+ body[data-motion=on][data-page=learn][data-trail=frost] .panorama .finish{animation:flurries 16s linear infinite}
+}
+@keyframes flurries{to{background-position:69px 348px,-35px 216px,0 0}}
+/* Use a single pattern on the ground, leaving the horizon clear. */
+body[data-page=learn]:is([data-trail=graph],[data-trail=honey]) .panorama .finish{background:none}
+
+body[data-page=learn][data-trail=frost] .panorama .finish{
+ background:radial-gradient(circle,#fff 1.8px,transparent 2.5px) 0 0/69px 87px,radial-gradient(circle,#fff 1px,transparent 2px) 10px 11px/45px 41px,linear-gradient(#bdefff50,transparent);
+}
+
+body[data-page=learn][data-trail=stars] .sunrise{visibility:hidden}

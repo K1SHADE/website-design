@@ -1,0 +1,34 @@
+body[data-theme=ocean] {
+ --sky-wash:#52caff; --ridge-wash:#207adb; --base-wash:#05487a;
+}
+body[data-theme=iris] {
+ --sky-wash:#dfaaff; --ridge-wash:#9555df; --base-wash:#513296;
+}
+body[data-theme=peach] {
+ --sky-wash:#ffae65; --ridge-wash:#fa7043; --base-wash:#9b304e;
+}
+/* Recolor only the scenery. Preserve light, shadows and the chapter transitions. */
+body[data-theme]:not([data-theme=forest]) .panorama .themeWash {
+ display:block; position:absolute; inset:0; z-index:3; pointer-events:none;
+ background:linear-gradient(165deg,var(--sky-wash),var(--ridge-wash) 46%,var(--base-wash) 83%);
+ mix-blend-mode:color; opacity:.78;
+}
+body[data-theme]:not([data-theme=forest]) .sidebar {
+ background:linear-gradient(160deg,var(--tint),var(--soft) 68%,color-mix(in srgb,var(--accent) 18%,white));
+}
+body[data-theme]:not([data-theme=forest]) #destination.store {
+ --sheet:var(--tint);
+ background:linear-gradient(150deg,var(--soft),var(--tint) 55%,white);
+}
+body[data-theme]:not([data-theme=forest]) #destination.store .product.active {
+ background:var(--soft); border-color:var(--accent);
+}
+body[data-theme]:not([data-theme=forest]) #courseSummary {background:var(--tint)}
+body[data-theme]:not([data-theme=forest]) #destination.store .tabs [aria-pressed=true] {
+ background:transparent;color:var(--action);border-color:var(--accent);
+}
+#testBadge:not([hidden]) {
+ display:block!important;position:fixed;right:10px;top:4px;z-index:20;
+ background:#35234d;color:#fff;font:800 12px Nunito,sans-serif;
+ border:1px solid #ffffff80;border-radius:20px;padding:3px 10px;cursor:pointer;
+}

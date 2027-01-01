@@ -1,11 +1,19 @@
 // Profile icons share the same drawing in the shop, header and standings.
+// Keep the original color IDs so existing purchases stay available.
+const cacheColors=[
+ ['green','Lime',0,0],['blue','Lagoon',20,111],
+ ['berry','Berry',45,222],['gold','Mango',30,-50]
+]
+const cacheHue=new Map(cacheColors.map(([id,,,hue])=>[id,hue]))
 const portraits=[
- ['cache','Cache',0],['fox','Fox',40],['panda','Panda',45],['luna','Luna',65],
+ ...cacheColors,
+ ['fox','Fox',40],['panda','Panda',45],['luna','Luna',65],
  ['cat','Tabby',25],['penguin','Penguin',40],['frog','Frog',25],['bunny','Bunny',30],
  ['bear','Cub',35],['planet','Saturn',60],['peaks','Summit',55],['waves','Sunset',55],
  ['night','Midnight',50],['bot0','Violet',30],['bot1','Aqua',30],['bot2','Ember',30],['bot4','Mint',30]
 ]
 function portrait(id=state.equipped.avatar,skin){
+ if(cacheHue.has(id))skin=cacheHue.get(id)
  if(id?.startsWith('bot'))return robotIcon(Number(id.slice(3)))
  const circle=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`
  const path=(d,c)=>`<path d="${d}" fill="${c}"/>`

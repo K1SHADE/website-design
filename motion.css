@@ -77,7 +77,7 @@ body[data-motion=off] *{transition:none!important;animation:none!important}
 /* Landscape motion runs in the local coordinate system of the panoramic SVG.
    The parent stays free for the horizontal scroll transform. */
 @media (prefers-reduced-motion:no-preference){
-  body[data-motion=on]:is([data-page=learn],[data-page=study]) .landscape{
+  body[data-motion=on] .panorama .landscape{
     & .sunrise{animation:dawn 9s cubic-bezier(.18,.7,.34,1) both}
     & .halo{animation:sunGlow 8s ease-in-out infinite alternate}
     & .cloudBank{animation:cloudDrift var(--drift,35s) ease-in-out var(--phase,-13s) infinite alternate}
@@ -129,7 +129,7 @@ body[data-motion=off] *{transition:none!important;animation:none!important}
 }
 @keyframes cityLights{0%,27%,80%,100%{opacity:1}35%,72%{opacity:.18}}
 @keyframes towerGlow{0%,48%,100%{opacity:1}70%{opacity:.35}}
-@keyframes crossBridge{0%{transform:translateX(-84px)}60%,100%{transform:translateX(90px)}}
+@keyframes crossBridge{0%{transform:translateX(-88px)}72%,100%{transform:translateX(88px)}}
 @keyframes starlight{
   0%,100%{transform:scale(.66);opacity:.36}
   44%{transform:scale(1.24);opacity:1}
