@@ -33,9 +33,11 @@ function recordStreakDay(){
  const bonus=(s.count===3?30:0)+(weekly?70:0)+(s.count%30===0?300:0)
  state.coins+=bonus
  const prize=[bonus?'+'+bonus+' coins':'',weekly?'+1 Streak Freeze':''].filter(Boolean).join(' · ')
- return '<button class="runNotice" onclick="showStreak()">'+art('Fire')+'<span>'+s.count+'-day streak!<small>'+(prize||'View Streak Rewards')+'</small></span><b>›</b></button>'
+ return '<button class="runNotice" onclick="showStreak()">'+art('Fire')+'<span>'+streakText(s.count)+'-day streak!<small>'+(prize||'View Streak Rewards')+'</small></span><b>›</b></button>'
 }
+const streakText=n=>n===Infinity?'∞':n
 function rewardProgress(count,active,period,prize,color){
+ if(count===Infinity)return `<li><div><strong>${coin} Every ${period} days · ${prize}</strong><b>✓ Reached</b></div>${bar(period,period,color)}</li>`
  const reached=period===3&&count>=3
  const progress=reached?3:count%period
  const remaining=period-progress
@@ -67,7 +69,7 @@ function showStreak(persist=true){
  const list=rewardProgress(s.count,active,3,'30 coins','#eaa239')+
   rewardProgress(s.count,active,7,'70 coins + 1 Freeze','#2398c5')+
   rewardProgress(s.count,active,30,'300 coins','#25ad70')
- displayPage('streak',`<section class="rewardLadder"><div class="runHero">${art('Fire')}<div><strong>${s.count}-day streak</strong><div>${active?'Your streak is safe today!':s.count?'Pass one activity by midnight.':'Pass one activity to start your streak.'}</div></div></div>
+ displayPage('streak',`<section class="rewardLadder"><div class="runHero">${art('Fire')}<div><strong>${streakText(s.count)}-day streak</strong><div>${active?'Your streak is safe today!':s.count?'Pass one activity by midnight.':'Pass one activity to start your streak.'}</div></div></div>
  <ul class="runPrizes">${list}</ul>
  <p class="timerNote">Timers show the earliest day you can earn each reward. Pass an activity that day to collect it.</p>
  </section>

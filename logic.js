@@ -681,8 +681,8 @@ function profile(){
   </label>
   <dl class="profileStats">
    ${stat(draw('zap'),state.total||0,'XP')}
-   ${stat(draw('clockfire'),state.streakInfo.count,'Day streak')}
-   ${stat(coin,state.coins,'Coins')}
+   ${stat(draw('clockfire'),streakText(state.streakInfo.count),'Day streak')}
+   ${stat(coin,state.coins.toLocaleString('en-US'),'Coins')}
   </dl>
   <div class="profileCourse">
    <strong>Course progress <span>${count} / ${course.length}</span></strong>

@@ -41,9 +41,8 @@
    state=structuredClone(state)
    state.done=[...course]
    state.owned=items.map(item=>item[1])
-   state.coins=10000
-   state.streakInfo={count:6,last:dateNumber(day())-1,freezes:1,protected:[]}
-   state.days=Array.from({length:6},(_,i)=>dateString(dateNumber(day())-1-i))
+   state.coins=Infinity
+   state.streakInfo={count:Infinity,last:dateNumber(day()),freezes:1,protected:[]}
    state.answers=state.today=0
    state.claimed=[]
    state.lessonIds=[]
@@ -117,7 +116,7 @@
   previewAnswer=null
   const isSlide=kind==='Slides',lesson=isSlide||kind==='Quiz'
   body.innerHTML=`<button class="go" role="switch" aria-checked="${!!sandbox}" onclick="toggleSandbox()">Unlock everything · ${sandbox?'On':'Off'}</button>
-  <p>Test all levels and shop items with 10,000 coins. Turn off or reload to return to your regular save.</p>
+  <p>Test all levels and shop items with infinite coins and an infinite streak. Turn off or reload to return to your regular save.</p>
   ${sandbox?'<button id="testShop">Test purchases</button> <button id="testEvent">Replay Winter Rescue</button>':''}
   <h3>Quick preview</h3><p>In preview, press L for the correct answer. Press P twice to open or close these tools.</p>
   <label>Chapter<select>${options(chapters.map((v,i)=>[i,v]),c)}</select></label>
@@ -136,7 +135,7 @@
     box.close()
     state.owned=state.owned.filter(id=>id==='frost')
     state.equipped={theme:'forest',trail:'dots',skin:'green',avatar:'green'}
-    state.coins=10000
+    state.coins=Infinity
     shop()
    }
    body.querySelector('#testEvent').onclick=()=>{

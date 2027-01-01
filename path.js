@@ -267,8 +267,8 @@ function showQuests(){
 }
 function renderStats(){
  const s=state.streakInfo
- $('.week h2').textContent=s.count+'-day streak'
- $('#flame').innerHTML=draw('clockfire')+s.count
+ $('.week h2').textContent=streakText(s.count)+'-day streak'
+ $('#flame').innerHTML=draw('clockfire')+streakText(s.count)
  $('#xp').innerHTML=draw('zap')+(state.total||0)+' XP'
  const today=dateNumber(day()),monday=today-(new Date().getDay()+6)%7
  const strip=Array.from('MTWTFSS',(label,i)=>{
