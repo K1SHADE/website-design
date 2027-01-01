@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cache Climb</title>
+<link rel="icon" href="cache.png">
 <meta name="claude:search" content="A side-view parkour game starring Cache the Chameleon, in the style of quiz platformers. Move with WASD, spend energy, and answer easy animal trivia to refill it. Three maps: Jungle Canopy, Crystal Cave and Sky Summit.">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<link href="nunito.css" rel="stylesheet">
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   [hidden]{display:none!important}
@@ -130,6 +131,42 @@
     #touch{bottom:20px}
   }
   @media (pointer:coarse){.keys,button kbd{display:none}.answers button kbd{display:inline-block}}
+  @media (pointer:coarse) and (max-width:540px){
+    #touch button{width:min(18vw,60px);height:min(18vw,60px)}
+    #touch div{gap:6px}
+  }
+  @media (pointer:coarse) and (max-height:520px){
+    #touch button{width:min(12vw,54px);height:min(12vw,54px)}
+    #touch div{gap:6px}
+    #askBtn{font-size:15px;max-width:40vw;white-space:normal;padding:8px 10px;bottom:24px}
+    #marks{height:32px;gap:5px;top:64px}
+    #flags{gap:2px}
+    #flags svg{width:16px;height:20px}
+    #marks .chip{font-size:13px;padding:3px 5px}
+    #toast{top:102px;font-size:18px}
+  }
+  @media (pointer:coarse) and (max-height:520px) and (max-width:420px){
+    #touch{padding:0 6px}
+    #askBtn{max-width:37vw;font-size:14px;bottom:18px}
+  }
+  @media (pointer:coarse) and (min-width:701px) and (max-height:520px){
+    #marks{position:static}
+  }
+  @media (pointer:coarse) and (max-height:360px) and (max-width:700px){
+    #energyBox{height:48px;top:6px;left:6px}
+    #marks{top:52px}
+    #rightBox{top:6px;right:6px}
+    #menuBtn{height:46px}
+    #toast{top:88px;font-size:16px}
+  }
+  @media (max-height:420px){
+    .slab{max-height:100%}
+    #quiz:not([hidden]),#win:not([hidden]){padding:8px}
+    body:has(#quiz:not([hidden])) #hud{visibility:hidden}
+    .foot{min-height:0;gap:6px}
+    .foot button{padding:8px 10px;font-size:15px}
+    #feedback{font-size:15px;flex-basis:140px}
+  }
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -667,9 +704,10 @@ let cam = {x:0,y:0}, view = {w:960,h:540,scale:1}, particles = [], emptyTimer = 
 let prev = {x:0,y:0}, pos = {x:0,y:0}, tapped = false, fade = 0, hudSeen = '';
 const rig = { look:55, anchor:0 };                              // camera
 const anim = { flip:1, tilt:0, sq:0, sqv:0, phase:0, stride:0 };   // Cache's body
+const temporary = new URLSearchParams(location.search).has('temporary');
 const best = {};                          // best time per beaten map, kept in this browser
 try { const b = JSON.parse(localStorage.getItem('cache-climb-best')); for (const L of LEVELS) if (b && b[L.id] > 0) best[L.id] = b[L.id]; } catch {}
-const unlocked = i => LEVELS.slice(0,i).every(L => best[L.id]);
+const unlocked = i => temporary || LEVELS.slice(0,i).every(L => best[L.id]);
 
 const img = new Image(); let sprite = null;
 img.onload = () => {                                   // add a white outline so Cache shows up on any map
@@ -713,6 +751,7 @@ function show(name){
   measureSlab();
   $('touch').hidden = !(name==='play' && matchMedia('(pointer: coarse)').matches);
   keys.left = keys.right = keys.up = keys.down = false;
+  tapped = false;
   if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
 }
 function start(i){
@@ -740,6 +779,7 @@ function nextQuestion(){
   $('answers').replaceChildren(...current.options.map((o,i)=>{
     const b = document.createElement('button'); const n = document.createElement('kbd'); n.textContent = i+1; b.append(n, o); b.onclick = () => answer(i); return b;
   }));
+  $('quiz').firstElementChild.scrollTop = 0;
   measureSlab();
 }
 function openQuiz(){ if (screen!=='play') return; $('toast').classList.remove('show'); toastTimer = 0; show('quiz'); nextQuestion(); }
@@ -752,7 +792,11 @@ function answer(i){
     if (current.options[k]===current.answer) b.classList.add('right');
     else b.classList.add(k===i?'wrong':'dim');
   });
-  if (good){ stats.correct++; S.energy = Math.min(MAX_ENERGY, S.energy+REWARD); $('feedback').textContent = S.energy>=MAX_ENERGY ? 'Correct! Energy is full' : `Correct! +${REWARD} energy`; }
+  if (good){
+    stats.correct++;
+    S.energy = Math.min(MAX_ENERGY, S.energy+REWARD);
+    $('feedback').textContent = S.energy>=MAX_ENERGY ? 'Correct! Energy is full' : `Correct! +${REWARD} energy`;
+  }
   else $('feedback').textContent = `Not quite. It’s ${current.answer}`;
   $('nextQ').hidden = false; measureSlab(); $('nextQ').scrollIntoView({ block:'nearest' });
 }
@@ -775,11 +819,14 @@ addEventListener('keydown', e => {
       e.preventDefault(); if (!e.repeat) nextQuestion();
     }
     else if ((e.code==='KeyQ'||e.code==='Escape') && !e.repeat) closeQuiz();
-    else if (e.code==='Space') e.preventDefault();
+    else if (e.code==='Space' && !e.target.closest('button')) e.preventDefault();
   }
 });
 addEventListener('keyup', e => { if (MAP[e.code]) keys[MAP[e.code]] = false; });
-addEventListener('blur', () => { keys.left = keys.right = keys.up = keys.down = false; });
+addEventListener('blur', () => {
+  keys.left = keys.right = keys.up = keys.down = tapped = false;
+  if (screen==='play') openMenu();
+});
 document.querySelectorAll('#touch button').forEach(b => {
   const k = b.dataset.k, set = v => e => { e.preventDefault(); keys[k] = v; if (v && k==='up') tapped = true; };
   b.addEventListener('pointerdown', set(true));
@@ -824,7 +871,7 @@ function finish(){
   const t = stats.time, id = level.id, record = !best[id] || t < best[id];
   const first = !best[id], next = LEVELS[li+1];
   if (record) best[id] = t;
-  try { localStorage.setItem('cache-climb-best', JSON.stringify(best)); } catch {}
+  try { if (!temporary) localStorage.setItem('cache-climb-best', JSON.stringify(best)); } catch {}
   $('winTitle').textContent = `${level.name} climbed in ${fmt(t)}`;
   $('winStats').innerHTML = (first && next ? `<span class="chip purple">${icon('unlock')}${next.name} unlocked</span>` : '') + `<span class="chip yellow">${icon('time')}${record?'Best time':'Best '+fmt(best[id])}</span><span class="chip green">${icon('check')}${stats.correct} of ${stats.asked} right</span><span class="chip peach">${icon('fall')}${stats.falls} fall${stats.falls===1?'':'s'}</span>`;
   $('nextBtn').textContent = 'Climb ' + LEVELS[(li+1)%LEVELS.length].name;
@@ -838,7 +885,7 @@ function camTarget(p){
   const lw = level.w*T, lh = level.h*T;
   let x = p.x+PW/2 - view.w/2 + rig.look, y = rig.anchor+PH/2 - (slabH ? Math.max(90, (view.h - slabH/view.scale)*0.72) : view.h*0.56);
   x = view.w>=lw ? (lw-view.w)/2 : Math.max(0, Math.min(lw-view.w, x));
-  const pad = slabH ? slabH/view.scale : matchMedia('(pointer: coarse)').matches ? 190/view.scale : 0;   // keep Cache above the panel or touch buttons
+  const pad = slabH ? slabH/view.scale : matchMedia('(pointer: coarse)').matches ? (innerHeight<=520 ? 85 : 190)/view.scale : 0;   // keep Cache above the panel or touch buttons
   const maxY = lh + pad - view.h;
   y = maxY<0 ? maxY : Math.max(0, Math.min(maxY, y));
   return {x,y};

@@ -34,8 +34,16 @@ function cleanSave(data){
   if(Number.isFinite(n))data[k]=n
   else delete data[k]
  }
+ data.done=[...new Set(data.done.filter(id=>course.includes(id)))]
+ if(data.scores)for(const [id,score] of Object.entries(data.scores)){
+  if(!Number.isFinite(score)||score<0||score>(Number(id)>=24?200:50))delete data.scores[id]
+ }
+ for(const k of ['volume','lastVolume']){
+  if(k in data&&(!Number.isFinite(data[k])||data[k]<0||data[k]>100))delete data[k]
+ }
  const s=data.streakInfo
- if(s&&!(Number.isFinite(s.count)&&Number.isFinite(s.freezes)&&Array.isArray(s.protected)))delete data.streakInfo
+ if(s&&!(Number.isSafeInteger(s.count)&&s.count>=0&&Number.isSafeInteger(s.freezes)&&s.freezes>=0&&
+  (s.last===null||Number.isInteger(s.last)&&Math.abs(s.last)<100000000)&&Array.isArray(s.protected)))delete data.streakInfo
  return data
 }
 function readProgress(){
@@ -61,10 +69,10 @@ function readProgress(){
  }
  return {}
 }
+const course=maps.flat()
 let state={done:[],days:[],answers:0,date:day(),today:0,sound:true,c:0,...readProgress()}
 // Older saves persisted the muted default even when sound was never configured.
 if(!state.soundConfigured && state.volume == null)state.sound=true
-const course=maps.flat()
 const levelOf=i=>course.indexOf(i)+1
 const pending=()=>course.find(i=>!done(i))
 const activityName=i=>i>=24?'Chapter '+(i-23)+' Test':lessons[i]
@@ -82,18 +90,34 @@ function unlockHint(i){
  const next=nextAfter(i)
  return target(i)/xpPerAnswer+' of '+questionSet(i).length+' correct to '+(next===undefined?'finish':'unlock Level '+levelOf(next))
 }
-// A half-finished quiz is kept so a reload can continue it.
+// Store each activity separately so starting a review cannot erase an unfinished test.
 const roundKey=key+'-round'
-function saveRound(){writeValue(roundKey,JSON.stringify(attempt))}
-function loadRound(){
+const roundSlot=(id,c)=>roundKey+'-'+(id<0?'practice-'+c:id)
+function saveRound(){
+ const finished=attempt.answered===attempt.questions.length
+ writeValue(roundSlot(attempt.id,attempt.c),JSON.stringify(finished?null:attempt))
+}
+function loadRound(id,c){
  try{
-  const round=JSON.parse(readValue(roundKey))
-  const ok=Array.isArray(round.questions)&&Array.isArray(round.marks)&&round.answered<round.questions.length&&
-   round.questions.every(Array.isArray)
-  return ok?round:null
+  const slot=roundSlot(id,c)
+  // An explicit null marks a completed round and supersedes the old shared save.
+  const raw=sandbox?sandbox.values.get(slot):readValue(slot)??readValue(roundKey)
+  const round=JSON.parse(raw??'null')
+  if(!round||round.id!==id||round.c!==c)return null
+  const {questions,marks,answered,options}=round
+  if(!Array.isArray(questions)||questions.length!==(id>=24?20:5)||
+     !questions.every(row=>Array.isArray(row)&&row.length===5&&row.every(x=>typeof x==='string'))||
+     !Array.isArray(marks)||marks.length!==answered||answered>=questions.length||
+     !marks.every(x=>typeof x==='boolean')||round.xp!==marks.filter(Boolean).length*xpPerAnswer)return null
+  const choices=questions[answered].slice(1)
+  if(options&&(!Array.isArray(options)||options.length!==4||
+     !choices.every(label=>options.some(o=>o?.label===label&&o.correct===(label===choices[0]))))){
+   round.options=null
+  }
+  return round
  }catch{return null}
 }
-let attempt=loadRound()
+let attempt=null
 let pendingStats=false
 function render(persist=true){
  pendingStats=false
@@ -160,14 +184,15 @@ function resumeLevel(){
 }
 function home(){
  if(routes.includes(location.hash.slice(1)))history.pushState(null,'','#learn')
+ else if(history.state?.mapStop!=null)history.replaceState(null,'',location.href)
  modal.close()
  displayPage('learn')
  resumeLevel()
 }
 function go(c){
- modal.close()
- displayPage('learn')
- revealLesson(maps[c][0],true)
+ if(location.hash!=='#'+routes[c])history.pushState(null,'','#'+routes[c])
+ else history.replaceState(null,'',location.href)
+ route()
 }
 function showLockedActivity(stop,title,kind){
  effects.play('lock')
@@ -209,7 +234,8 @@ function launch(i){
  </section>`)
 }
 function offerResume(i,c){
- if(attempt?.id!==i||attempt.c!==c||attempt.answered>=attempt.questions.length)return false
+ attempt=loadRound(i,c)
+ if(!attempt)return false
  const q=attempt.answered
  const kind=i<0?'practice':i>=24?'test':'quiz'
  studyPage('Continue your '+kind,`<section class="resumePanel">
@@ -363,12 +389,13 @@ function quiz(i,q=0,c,resuming=false){
  if(resuming&&attempt.options)options=attempt.options
  attempt.options=options
  saveRound()
- const buttons=options.map(({label,correct},index)=>btn('<span class="letter">'+ 'ABCD'[index]+'</span><span>'+label+'</span>','answer(this,'+i+','+q+','+correct+')')).join('')
+ const buttons=options.map(({correct},index)=>btn('<span class="letter">'+ 'ABCD'[index]+'</span><span></span>','answer(this,'+i+','+q+','+correct+')')).join('')
  const review=i>=0&&i<24?btn(icon('book')+'Review Slides','slide('+i+',0,'+q+')'):''
  const label=(i<0?'Practice':i<24?'Quiz':'Test')+' · '+(q+1)+' of '+bank.length
  const stats=`<div class="roundMeta"><span>${draw('zap')}${attempt.xp} XP</span>${roundTrack()}<span>80% to pass</span></div>`
  studyPage(label,stats+'<p id="prompt"></p><div class="answerGrid" role="group" aria-labelledby="prompt">'+buttons+'</div>'+review)
  $('#prompt').textContent=prompt
+ document.querySelectorAll('.answerGrid button span:last-child').forEach((el,k)=>el.textContent=options[k].label)
 }
 function answer(b,i,q,correct){
  if(!attempt||attempt.id!==i||attempt.answered!==q)return
@@ -533,14 +560,14 @@ function practice(){
   </section>`)
  }
  const event=winterPhase()==='live'&&winterStep()<4
- const resume=attempt?.id===-1&&attempt.answered<attempt.questions.length?attempt.c:null
- const selected=resume??defaultPractice()
+ const unfinished=completedChapters().map(list=>list.at(-1)-24).filter(c=>loadRound(-1,c))
+ const selected=unfinished.includes(state.lastPractice)?state.lastPractice:unfinished[0]??defaultPractice()
  const options=completedChapters().map(list=>list.at(-1)-24)
   .sort((a,b)=>Number(b===selected)-Number(a===selected))
   .map(c=>`<button class="practiceRow" data-chapter="${c}" onclick="beginPractice(${c})">
     ${art(['brain','bot','target'][c])}
     <span class="practiceName"><small>Chapter ${c+1}</small>${chapters[c]}</span>
-    <span class="practiceGo">${c===resume?'Resume':'Start'} ${icon('down')}</span>
+    <span class="practiceGo">${unfinished.includes(c)?'Resume':'Start'} ${icon('down')}</span>
    </button>`).join('')
  displayPage('practice',`<section class="practiceMenu">
    <div class="practiceLead">
@@ -597,7 +624,6 @@ function showProgress(){
   </div>`)
  const extras=$('.progressExtras')
  extras.append(...document.querySelectorAll('main aside > section'))
- extras.querySelector('.week h2').textContent=state.streakInfo.count+'-day streak'
 }
 function positionUtility(isSettings=false){
  const side=$(isSettings?'.utility [data-icon=gear]':'.utility .avatar').getBoundingClientRect()
@@ -666,7 +692,10 @@ function searchLessons(){
  }
  field.oninput()
  field.onkeydown=event=>{
-  if(event.key==='Enter'&&!event.isComposing)results.querySelector('button')?.click()
+  if(event.key==='Enter'&&!event.isComposing){
+   event.preventDefault()
+   results.querySelector('button')?.click()
+  }
  }
 }
 window.addEventListener('storage',e=>{
@@ -688,12 +717,25 @@ window.addEventListener('storage',e=>{
     paintVolume(slider)
    }
   }
+  if($('#level .speaker')&&(state.sound!==previous.sound||state.volume!==previous.volume))$('#level .speaker').outerHTML=speaker()
   if(document.body.dataset.page==='streak'&&!modal.open)showStreak(false)
   else if(document.body.dataset.page==='events'&&!modal.open){render(false);winter()}
   else if(document.body.dataset.page==='shop'&&!modal.open)shop(modal.dataset.category||'theme','',false)
-  else {render(false);if(document.body.dataset.page==='leaderboard'&&!modal.open)ranks.open(true)}
+  else {
+   render(false)
+   if(!modal.open){
+    if(document.body.dataset.page==='leaderboard')ranks.open(true)
+    else if(document.body.dataset.page==='practice')practice()
+    else if(location.hash==='#course-progress')showProgress()
+    else if(location.hash==='#daily-quests')showQuests()
+   }
+  }
  }
 })
 render()
 setInterval(()=>{if(day()!==state.date){if(document.body.dataset.page==='shop'&&!modal.open)shop(modal.dataset.category)
- else if(document.body.dataset.page==='streak'&&!modal.open)showStreak();else render()}},30000)
+ else if(document.body.dataset.page==='streak'&&!modal.open)showStreak()
+ else {
+  render()
+  if(location.hash==='#daily-quests'&&!modal.open)showQuests()
+ }}},30000)

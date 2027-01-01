@@ -15,7 +15,7 @@ const items=[
 function daily(){
  return [
   ['bolt','Earn 30 XP',state.answers*10,30,'#ffc126',20],
-  ['book','Pass 2 lessons',state.today,2,'#5299ff',40],
+  ['book','Pass 2 different lessons',state.today,2,'#5299ff',40],
   ['target','Get 5 correct answers',state.answers,5,'#ff726e',25]
  ]
 }

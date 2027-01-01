@@ -1,4 +1,5 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>Chameleon's Flight</title>
+<link rel="icon" href="cache.png">
 <style>*{margin:0}canvas{display:block;width:100vw;height:100dvh;touch-action:none;background:#adebfa;cursor:pointer}
 dialog{margin:auto;box-sizing:border-box;width:min(440px,92vw);padding:clamp(18px,5vw,32px);border:0;border-radius:28px;background:#fffef8;color:#194933;text-align:center;font:600 17px "Avenir Next",system-ui;box-shadow:0 8px 0 #19493322,0 22px 70px #19493326;max-height:94dvh}
 dialog::backdrop{background:#14483f38;backdrop-filter:blur(5px)}
@@ -988,6 +989,12 @@ button.wrong{background:#ffe5db;border-color:#ed957c;color:#853926}
 <script>
 const bank=document.getElementById('bank')
 const facts=JSON.parse(bank.textContent)
+const params=new URLSearchParams(location.search)
+const volume=Math.min(1,Math.max(0,Number(params.get('volume')??100)/100))
+function enableAudio(){
+ if(!volume||audio||!window.AudioContext)return
+ try{audio=new AudioContext()}catch{/* Audio is optional. */}
+}
 
 const c=document.querySelector('canvas'),g=c.getContext('2d'),ink='#194933',lime='#a5df2c',green='#299f49',white='#fffef5',pi=Math.PI
 let W,H=800,X,y=400,v=0,t=0,mode='ready',score=0,best=0,poles=[],audio,dead=0
@@ -997,7 +1004,7 @@ function recordCorrectAnswer(){
  score++
  if(score>best){
    best=score
-   try{localStorage.chromaQuizBest=best}catch{}
+   try{if(!params.has('temporary'))localStorage.chromaQuizBest=best}catch{}
  }
 }
 function resize(){
@@ -1108,7 +1115,7 @@ function draw(){
 function beep(hz,end){
  if(!audio)return
  let o=audio.createOscillator(),a=audio.createGain(),n=audio.currentTime
- o.frequency.value=hz;o.frequency.exponentialRampToValueAtTime(end,n+.13);a.gain.value=.07;a.gain.exponentialRampToValueAtTime(.001,n+.16);o.connect(a).connect(audio.destination);o.start();o.stop(n+.17)
+ o.frequency.value=hz;o.frequency.exponentialRampToValueAtTime(end,n+.13);a.gain.value=.07*volume;a.gain.exponentialRampToValueAtTime(.001,n+.16);o.connect(a).connect(audio.destination);o.start();o.stop(n+.17)
 }
 const quiz=document.querySelector('dialog[aria-labelledby=question]'),choices=document.querySelector('#choices'),resume=document.querySelector('#resume'),result=document.querySelector('#result')
 let pool=[],lastQuestion,correct,answered=false
@@ -1167,7 +1174,7 @@ function act(){
  v=-329;beep(340,700)
 }
 c.onpointerdown=e=>{
- audio??=new AudioContext()
+ enableAudio()
  let x=e.clientX*W/innerWidth,a=e.clientY*H/innerHeight
  if(mode==='playing'&&a<82&&x>W-82)pause()
  else act()
@@ -1175,15 +1182,18 @@ c.onpointerdown=e=>{
 onkeydown=e=>{
  // Leave browser shortcuts such as Ctrl+F alone.
  if(e.ctrlKey||e.metaKey||e.altKey)return
- if(e.repeat){if(mode==='quiz')e.preventDefault();return}
+ if(e.repeat){if(mode==='quiz'||e.code==='Space'||e.code==='ArrowUp')e.preventDefault();return}
  if(mode==='quiz'){
-   if(!answered&&e.code==='Space')e.preventDefault()
+   if(!answered&&e.code==='Space'&&!e.target.matches('button'))e.preventDefault()
    if(/^[123]$/.test(e.key))choices.children[Number(e.key)-1].click()
    return
  }
- if(['Space','ArrowUp','Enter'].includes(e.code)){audio??=new AudioContext();act()}
+ if(['Space','ArrowUp','Enter'].includes(e.code)){e.preventDefault();enableAudio();act()}
  if(e.code==='KeyP')pause()
- if(e.code==='KeyF')document.fullscreenElement?document.exitFullscreen():c.requestFullscreen()
+ if(e.code==='KeyF'&&document.fullscreenEnabled){
+   const change=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
+   change?.catch(()=>{})
+ }
 }
 onblur=()=>{if(mode==='playing')pause()}
 // Leave three seconds of flight before the leading collision edge.

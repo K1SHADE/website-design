@@ -263,10 +263,11 @@ function updateClock(){
  $('#timeLeft').textContent=Math.floor(minutes/60)+'h '+minutes%60+'m'
 }
 function showQuests(){
- studyOverview('daily-quests','Daily Quests','<p>Earn coins automatically as you learn. Quests reset at midnight.</p>'+daily().map(([id,title,v,goal,color,amount])=>`<div class="reward questDetail">${art(id)}<div>${id==="book"?"Pass 2 different lessons":title}<small>${Math.min(v,goal)} / ${goal} · ${amount} coins ${state.claimed.includes(id)?'earned':''}</small>${bar(v,goal,color)}</div></div>`).join('')+btn('Go to Lesson','launch('+(pending()??0)+')',true))
+ studyOverview('daily-quests','Daily Quests','<p>Earn coins automatically as you learn. Quests reset at midnight.</p>'+daily().map(([id,title,v,goal,color,amount])=>`<div class="reward questDetail">${art(id)}<div>${title}<small>${Math.min(v,goal)} / ${goal} · ${amount} coins ${state.claimed.includes(id)?'earned':''}</small>${bar(v,goal,color)}</div></div>`).join('')+btn('Go to Lesson','launch('+(pending()??0)+')',true))
 }
 function renderStats(){
  const s=state.streakInfo
+ $('.week h2').textContent=s.count+'-day streak'
  $('#flame').innerHTML=draw('clockfire')+s.count
  $('#xp').innerHTML=draw('zap')+(state.total||0)+' XP'
  const today=dateNumber(day()),monday=today-(new Date().getDay()+6)%7

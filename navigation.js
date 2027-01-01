@@ -1,10 +1,14 @@
 function paperwork(){
- displayPage('paperwork','<div aria-hidden="true"></div>'.repeat(4))
+ displayPage('paperwork',`<div class="emptyResources">
+  ${draw('paperwork')}<h2>No documents available yet</h2>
+  ${btn('Back to Learning Path','home()',true)}
+ </div>`)
 }
 function openGame(c){
  if(!gameUnlocked(c))return showLockedActivity(maps[c].at(-1),'Chapter '+(c+1)+' Game','game')
  history.replaceState({mapStop:track.scrollLeft/pitch},'',location.href)
- location.hash='game-'+(c+1)
+ history.pushState({fromMap:true},'','#game-'+(c+1))
+ route()
 }
 const destinations = {
  game: ['Game','book'],
@@ -27,7 +31,9 @@ function displayPage(name,html=''){
  if(leavingStudy){
   $('#studyHeader').replaceChildren()
   reading=null
-  if(pendingStats){renderShopUI();renderStats();ranks.summary();pendingStats=false}
+ }
+ if(pendingStats&&(leavingStudy||activity?.overview)){
+  renderShopUI();renderStats();ranks.summary();pendingStats=false
  }
  const [title,iconName]=destinations[name==='study'&&activity?.overview?'progress':name]
  const activeIcon=name==='study'&&activity?.id===-1?'practice':iconName
@@ -91,12 +97,15 @@ function studyOverview(slug,title,html){
 function studyPage(title,html){
  const {c,slug,label,overview}=activity
  const body=document.body
- if(body.dataset.page==='learn'&&pitch&&location.hash!=='#'+slug)activity.mapStop=track.scrollLeft/pitch
+ if(body.dataset.page==='learn'&&pitch&&location.hash!=='#'+slug){
+  activity.mapStop=track.scrollLeft/pitch
+  activity.fromMap=true
+ }
  if(location.hash!=='#'+slug){
   if(body.dataset.page==='learn'){
    history.replaceState({mapStop:activity.mapStop},'',location.href)
   }
-  history[body.dataset.page==='study'&&!overview&&location.hash!=='#course-progress'?'replaceState':'pushState'](null,'','#'+slug)
+  history[body.dataset.page==='study'&&!overview&&!['#course-progress','#daily-quests'].includes(location.hash)?'replaceState':'pushState'](activity.fromMap?{fromMap:true}:null,'','#'+slug)
  }
  reading=null
  displayPage('study',html)
@@ -124,6 +133,7 @@ function positionStudyScene(){
 }
 new ResizeObserver(positionStudyScene).observe($('.panorama'))
 function backToMap(){
+ if(history.state?.fromMap)return history.back()
  const id=activity.id<0?pending():activity.id
  displayPage('learn')
  if(Number.isFinite(activity.mapStop))track.scrollLeft=activity.mapStop*track.firstElementChild.getBoundingClientRect().width
@@ -131,18 +141,30 @@ function backToMap(){
 }
 // One game per chapter, opened directly from the map.
 const chapterGames=[
- {title:'Cache Climb',file:'cache-climb.html?v=2'},
- {title:'Chameleon’s Flight',file:'chameleons-flight.html'},
- {title:'Fly Game',file:'chapter-1.html?chapter=3'}
+ {title:'Cache Climb',file:'cache-climb.html?v=3'},
+ {title:'Chameleon’s Flight',file:'chameleons-flight.html?v=2'},
+ {title:'Fly Game',file:'chapter-1.html?chapter=3&v=2'}
 ]
 function showChapterGame(c){
  const {title,file}=chapterGames[c]
  const game=document.createElement('section')
  game.id='flyGame'
  document.title=title+' | Cache AI'
- game.innerHTML=`<a href="#learn">← Back to map</a><iframe title="${title}" src="${file}" allowfullscreen></iframe>`
+ game.innerHTML=`<a href="#${routes[c]}">← Back to map</a><iframe title="${title}" allowfullscreen></iframe>`
+ const frame=game.querySelector('iframe')
+ const src=new URL(file,location.href)
+ if(c===1)src.searchParams.set('volume',state.sound?effects.volume():0)
+ if(sandbox)src.searchParams.set('temporary','1')
+ frame.src=src.href
+ game.querySelector('a').onclick=event=>{
+  if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return
+  event.preventDefault()
+  if(history.state?.fromMap)return history.back()
+  history.replaceState(null,'','#'+routes[c])
+  route()
+ }
  document.body.append(game)
- game.querySelector('iframe').focus({preventScroll:true})
+ frame.focus({preventScroll:true})
 }
 function route(){
  const name=location.hash.slice(1)
@@ -164,6 +186,7 @@ function route(){
  const match=/^(level|practice)-(\d+)$/.exec(name)
  if(match){
   const n=Number(match[2])
+  if(match[2]!==String(n))history.replaceState(history.state,'','#'+match[1]+'-'+n)
   if(match[1]==='level'&&course[n-1]!==undefined)return launch(course[n-1])
   if(match[1]==='practice'&&maps[n-1]){
    // Replace locked practice links so Back does not return to them.
