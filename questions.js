@@ -70,7 +70,7 @@ How can workers help evaluate a new AI system?|Identify errors that matter in th
 What can help a worker move into a different role?|Retraining for the skills the new role needs|Removing all training opportunities|Assuming old tasks never change|Avoid learning tools used in the new role
 How can someone challenge an AI-assisted decision?|Request an explanation and human review|Accept every result as final|Assume software is always neutral|Submit the same input until the score changes
 Why does data center location matter?|Power sources and cooling needs differ by region|All locations have identical resources|Location determines the language of a prompt|The location sets the number of questions a model can answer
-Which choice can reduce unnecessary AI resource use?|Use a smaller suitable tool for a simple task|Generate many unused drafts|Always use the largest model available|Request a long report for every one-word answer`
+Two caption tools meet the same accuracy goal. How should a school compare their electricity use?|Run both on the same hour of audio|Compare only their monthly user counts|Choose the one with the shorter name|Compare a minute of audio with an hour`
 
 // Separate chapter assessments, 20 items per chapter.
 const finals = `A program predicts bus delays but cannot translate a sentence. What kind of AI is it?|Narrow AI|General AI|A human judge|Artificial superintelligence
@@ -81,7 +81,7 @@ A coach adapts a strategy from basketball to a new sport. What ability does this
 A judge uses typed messages to distinguish a person from software. Which idea is being tested?|The imitation game|Data cleaning|Reward design|Image segmentation
 A bot fools a judge while telling a false story. What conclusion is justified?|Human-like conversation can include errors|The bot has proven the story true|The judge measured the bot’s emotions|The chatbot can now solve every reasoning task
 A system stores “Rae is a member” and “members get discounts.” What can it infer?|Rae qualifies for a discount|Rae already paid|All customers are members|Every member has already used a discount
-A door opens if a card is valid OR a visitor has approval. Only approval is present. What happens?|The door opens|The door stays closed|The rule requires two cards|The system waits for both conditions
+A door opens only with a valid card AND approval. Only approval is present. What follows?|The door stays closed|Approval alone opens the door|The system infers a valid card|The rule changes automatically
 A library now lends books for 21 days instead of 14. Why are reminders still arriving early?|The system may still use the old rule|The books have different covers|The system needs a new keyboard|Changing a policy automatically updates all software
 A scientist asks AI to group rocks with no labels. What learning approach fits?|Unsupervised learning|Supervised classification|A fixed eligibility rule|Reinforcement learning with a reward signal
 A model predicts the number of tickets sold. What kind of output is this?|A numerical estimate|A category label|A reward policy|A binary decision
@@ -99,7 +99,7 @@ An AI supplies a precise historical quote. What is the strongest check?|Find the
 Two chatbots repeat a claim with no source. What is still missing?|Independent evidence|A third writing style|A longer answer|A more confident tone
 A vision model marks every pedestrian with a rectangle. What task is it performing?|Object detection|Image-level classification only|Speech recognition|Text generation
 A camera fails in fog. How could you measure the problem?|Compare predictions on labeled clear and foggy images|Rename every picture so the file names mention the weather|Check only clear images|Measure the camera’s file size
-A graph shows both ice cream sales and temperatures rising. What can you conclude from that graph alone?|Both rose during the observed period|Ice cream sales caused warmer weather|The same pattern must occur every year|Warmer weather was the only cause of higher sales
+What should each dot represent when comparing daily temperature and ice cream sales in a scatterplot?|Temperature and sales for the same day|A month’s sales without temperatures|Two temperatures from unrelated days|A flavor name with no sales data
 A club has 12 new members out of 60. What percentage should a correct AI report show?|20%|12%|48%|5%
 Survey entries use both “Grade 10” and “10th” for the same group. How should you prepare them?|Standardize both to one category|Treat them as different grades|Delete the larger group|Assign each spelling a different numerical code
 A dataset lacks examples from rural schools. Where should you be especially careful about applying its results?|Rural schools|Only the best represented group|Nowhere because sample coverage never matters|Only schools with the largest training samples

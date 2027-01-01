@@ -16,7 +16,7 @@ A judge sees a robot’s face before chatting. Why is that a problem?|Appearance
 Two judges disagree about the same transcript. What might vary?|Their expectations of human replies|The number of messages in the transcript|The words already typed|The original topic
 Which statement is a fact a rule engine can store about a particular item?|Box 7 weighs 3 kg|If heavy, charge extra|Calculate shipping|Check all boxes
 A rule gives free entry to children under 12. Who qualifies?|An 11-year-old|A 12-year-old|A 13-year-old|A 15-year-old
-Every finalist gets an invitation. Mina got one. What else must we know to conclude she is a finalist?|Whether only finalists get invitations|The exact time the invitation arrived|The color of the envelope|How many finalists attended
+Finalists get invitations. Invited students can reserve seats. What can the system infer about finalist Mina?|She can reserve a seat|She already reserved a seat|She has to pay for a seat|She must send the invitations
 Examples pair apartment features with rent. What is the target when predicting rent?|Monthly rent|Floor area|Neighborhood|Number of bedrooms
 A music service groups songs by sound before anyone names the groups. What did it do?|Clustering|Translation|Speech recognition|Rule chaining
 A model predicts quiz scores from hours studied. Which is a useful input at prediction time?|Hours already studied|The future quiz score|The final answer key alone|The grade being predicted
@@ -25,7 +25,7 @@ A game agent repeats its best known move. What is it doing?|Using a strategy it 
 Which part of a neural network produces its final prediction?|Output layer|Input layer|Training folder|First hidden layer
 What does training adjust to reduce repeated prediction errors?|Connection weights|The correct labels to fit guesses|The test results|The user’s prompt history
 Which unit might represent part of a word in an LLM?|Token|Pixel|Frame|Row
-Which tool can help a reader hear a written article?|Text-to-speech|Face detection|Speech-to-text|Image clustering
+A student wants to read along during a live talk. Which task converts the speaker’s words into captions?|Speech recognition|Route prediction|Image labeling|Book recommendation
 A map estimates travel time using recent traffic. What benefit does that provide?|Better departure planning|Guaranteed empty roads|Control of all traffic lights|A fixed arrival time`,
 // Fundamentals C
 `An app guesses the language of a message. What is the output?|A language category|A travel time|An image region|A reward
@@ -40,7 +40,7 @@ A model processes a million records quickly. Which human ability does that speed
 In a text imitation game, which observation favors the machine’s success?|The judge identifies the machine as human|The machine has more memory|The human types first|The judge knows the answer beforehand
 Why might a machine deliberately include casual expressions in a Turing Test?|To sound more human|To prove a theorem|To reduce the number of judges|To label its training data
 A bot wins an imitation game but fails arithmetic. What did the game evaluate?|Conversational resemblance|Numerical accuracy|All academic skills|Mathematical reasoning alone
-In a transit map represented as a graph, what could a link between stops mean?|A direct route|A passenger name|A ticket price category|The date of travel
+A system stores course names but cannot check prerequisites. What relationship should it add?|Which courses must be passed before others|Which courses have the longest names|How many letters are in each title|Which classrooms have windows
 If a device is offline, send an alert. The device is online. What does this rule alone require?|No action|Send two alerts|Disconnect the device|Send the offline alert
 A student must submit a form AND pay a fee. Which case satisfies the rule?|Both steps completed|Only the form submitted|Only the fee paid|Neither step completed
 Why can a rules-only system struggle with a new exception?|Its rules may omit that case|It automatically learns every change|It cannot store facts|It cannot compare values
@@ -52,7 +52,7 @@ How might a robot learn that a longer route is safer?|Receive penalties for coll
 What do hidden layers do between input and output?|Transform information into useful features|Keep a copy of the official answer key|Collect user permissions|Set the screen brightness
 How does deep learning help recognize speech?|Layers can combine sound patterns into larger units|Every voice is forced into one fixed pitch|It eliminates accents|It ignores the audio signal
 Two prompts end in “bank” but describe fishing and savings. What can help distinguish the meaning?|Surrounding words|Word length alone|Number of letters in bank|Text color
-A factory flags unusual scratches in product photos. What task is it supporting?|Quality inspection|Voice synthesis|Language translation|Route planning`,
+An app recommends a bird species after examining wing stripes. What task is it performing?|Recognizing patterns in an image|Predicting a bus arrival|Transcribing a recording|Ranking practice questions`,
 // Fundamentals D
 `A coach combines an AI estimate with knowledge of team morale. What does the coach add?|Human judgment|More pixels|A faster processor|A file conversion
 What is the judge comparing in the original text imitation setup?|Replies from hidden participants|Two hardware prices|Two test datasets|Different camera lenses
@@ -63,19 +63,19 @@ Which example uses AI to recognize a pattern rather than just display stored inf
 A scheduling tool cannot answer a biology question. What best explains that limit?|Its design focuses on scheduling|Its answers must all be random|It has general intelligence|It cannot process dates
 Which challenge would test transfer to a new situation?|Apply a learned strategy to an unfamiliar puzzle|Repeat a memorized answer to the same puzzle|Replay the training examples|Copy the last move
 A tutor notices a learner is frustrated and changes the activity. What is the tutor responding to?|Emotional cues|A file extension|The number of tokens alone|The device model
-Which question best invites an open-ended conversational reply?|How would you describe a rainy afternoon?|How much RAM is installed on the judge’s laptop?|Which cable connects the keyboard?|What is the hidden device’s serial number?
+A hidden participant gives an unusual answer. What can the Turing Test judge do next?|Ask a written follow-up about the reply|Request a video of the participant|Listen for a mechanical voice|Inspect the participant’s computer
 A judge correctly spots a bot. What follows from that single trial?|The judge distinguished it in that exchange|No machine can ever pass|The bot cannot perform any useful task|The human answered every fact correctly
-Which representation makes family relationships easy to trace?|A tree connecting relatives|A count of letters in each name|A list of favorite colors|An average birth year
+A system must infer which students may book a studio. What should its records connect?|Each student to their completed training|Each studio to a wall color|Each student to their favorite song|Each microphone to its price
 If a book is reserved, hold it. If held, notify staff. What follows for a reserved book?|Staff receive a notice|The reservation is canceled|The book is sold|The book becomes unreserved
 An alarm sounds at 80 degrees or higher. Which is the lowest triggering value?|80|79|81|78
-Two rules recommend opposite actions for the same case. What could resolve the conflict?|Specify which rule takes priority|Run both in a random order|Duplicate both rules|Remove the input facts
+A club starts admitting guests, but its rule still requires membership. What should change?|The entry condition in the rule|Every guest’s membership record|The spelling of the club name|The recorded number of rooms
 What does it mean for a model to generalize well?|It performs well on new relevant examples|It repeats the training set exactly|It solves every possible problem|It avoids making predictions
 A school trains a model to estimate lunch demand. Which historical outcome could label each day?|Number of meals served|Day of the week|Menu description|Forecast temperature
 Which project starts by discovering similarities without target answers?|Finding patterns in unlabeled exercise logs|Predicting marks from graded work|Recognizing digits from tagged photos|Learning moves from game points
 Why might training on only sunny roads hurt a driving model?|It has little experience with rainy conditions|More sunshine makes every label wrong|Rain changes the meaning of every sign|Roads cannot be represented as images
 A maze agent gets 10 points for finishing and loses 1 per step. Which successful route scores highest?|4 steps|6 steps|7 steps|9 steps
 A drone considers future turns before choosing a route. What is it using?|Planning|Transcription|Labeling|Image compression
-A positive input has a weight of 0.8. What happens to its contribution if the weight drops to 0.2?|It becomes one quarter as large|It becomes four times as large as before|It becomes negative|It stays the same
+A digit model scores 1 above the correct label 7. What tells the network how far its scores missed the target?|A loss function|The image file name|The number of hidden layers|A list of possible digits
 Which sequence describes information flow in a basic feedforward network?|Input → hidden layers → output|Output → input → labels|Reward → prompt → file|Label → output → keyboard
 Why can two LLM replies start alike but end differently?|Several next tokens can be plausible|The input must have changed|Only one sentence can fit a prompt|Every reply is a fixed database entry
 A store predicts which products will run out soon. How could staff use this?|Plan restocking|Guarantee every sale|Replace price labels with guesses|Stop tracking inventory`,
@@ -93,12 +93,12 @@ A summary gives two conflicting dates. How should you resolve them?|Compare both
 A robot must pick up a specific box. Which vision output gives its position?|A rectangle around the box|A label saying boxes exist|A spoken description of the room color|The image’s file size
 Why test an object detector on dim photos if it will run at night?|To measure performance under expected lighting|To change how many object categories exist|To guarantee perfect daytime results|To make all photos identical
 A survey records 8 votes for red, 6 for blue and 6 for green. What share chose red?|40%|8%|60%|80%
-A graph’s vertical axis starts at 98. Why might a change from 99 to 100 look dramatic?|The displayed range is narrow|The values have doubled|The labels must be reversed|The chart has no categories
+One club gains 20 members from 100 visitors and another gains 12 from 30. How should an AI compare their signup rates?|20% versus 40%|20% versus 12%|80% versus 60%|40% versus 20%
 A spreadsheet uses a blank to mean unknown attendance. Why avoid replacing every blank with 0?|Unknown and absent mean different things|A zero always raises the mean|Blank cells already count as students|All students must be present
 A form records the same submission twice. What should you check before removing one?|Submission ID and time|Font size alone|Which row is longer on screen|Which answer you prefer
 SET total to 4, then add 3 twice. What is total?|10|7|14|6
 IF score is at least 90, print High. ELSE print Standard. What prints for 89?|Standard|High|Both messages|Nothing
-An AI writes a function to find a maximum. Which test catches a starting maximum incorrectly set to zero?|−8, −3, −5|2, 3, 4|0, 5, 6|1, 1, 1
+An AI sum method returns after processing the first item. Which test exposes the mistake?|Expect 7 for [3, 4]|Expect 3 for [3]|Expect 0 for [0]|Expect 5 for [5, 0]
 A system correctly classifies 72 of 80 pictures. How many are errors?|8|10|12|72
 A detector labels an empty frame “person present.” What happened?|False positive|False negative|True negative|True positive
 Which set should remain untouched until the model is chosen?|Final test set|Training examples|Validation examples|Examples used for tuning
@@ -117,7 +117,7 @@ An AI gives five paragraphs when you need a checklist. What is the most direct f
 A chatbot describes an event that the supplied report never mentions. What is safest?|Flag the statement as unsupported|Assume it came from the report|Use it as a direct quotation|Remove the report from the bibliography
 What evidence best supports an AI claim about a school’s enrollment trend?|Official enrollment counts across the stated years|One student’s opinion about how full halls feel|The confidence of the response|A chart with no dates
 What would a camera model use to distinguish striped fabric from solid fabric?|Patterns of pixel values|The buyer’s age|The store’s hours|The camera’s purchase price
-A sports app must follow a ball across frames. What must it track?|The ball’s changing location|Only the sport’s name|The first frame’s file size|The date of the game
+A coach wants every pixel belonging to a ball marked in a photo. Which vision task fits?|Segmentation|Whole-image classification|Text recognition|Drawing a box around the ball
 A tool reports 30% of 200 students walk to school. How many is that?|60|30|70|140
 Which chart is best for showing a temperature reading each hour over one day?|Line chart|Single pie chart|Word cloud|A list of student names
 A survey samples only chess club members. What should limit the AI’s conclusion?|It may not represent the whole school|All school surveys are equally representative|The largest answer must be wrong|The results cannot describe even the club
@@ -145,15 +145,15 @@ Why open a link supplied by a chatbot before using it as evidence?|The page migh
 A model recognizes school buses only when a playground appears behind them. What may it have learned?|An unreliable background cue|The full meaning of transportation|A perfect bus shape|A language translation
 How can a team isolate the effect of camera angle?|Photograph the same objects from different angles in similar light|Change the lighting, objects and camera settings all at the same time|Use only front views|Compare file names
 Attendance rises from 40 to 50 students. What is the percent increase relative to 40?|25%|10%|20%|50%
-Averages for two classes are 80 and 90. What else is needed for the combined student average?|Number of students in each class|The names of both class teachers|Classroom locations|The school colors
-A graph shows students who read more often score higher. What cannot be established from this association alone?|Reading caused the difference|The plotted variables vary together|The sample includes different scores|The graph compares reading and scores
+An AI calls 6 the median of 2, 6 and 13. How do you check that result?|Sort the values and identify the middle one|Divide their sum by three|Use the largest value|Subtract the smallest from the largest
+Which chart would help check whether longer lunch lines go with longer waits?|A scatterplot pairing line length with wait time|A bar chart of total meals by weekday|A line chart of daily menu prices|A table of student names
 A table lists a student age as 150. What is the appropriate first step?|Check the source for an entry error|Silently change it to 15|Delete everyone older than 14|Duplicate the row
 A program doubles a starting value of 3 three times. What is the result?|24|9|12|18
 Which test is most useful for a function that averages a list but assumes it has entries?|An empty list|Three positive numbers|Four equal values|Two different numbers
-A coding assistant uses an unfamiliar method. How can a learner check its purpose?|Read its documentation and try a small example|Trust it because the method name sounds right|Rename it without testing|Delete the expected output
+An AI writes a Java sum method. How can you check that its loop follows your pseudocode?|Trace the running total for a short list|Count the lines in the program|Accept it if the code compiles|Check only the method name
 A model gets 18 of 20 correct on a tiny sample. What remains uncertain?|How well it works on the wider population|The exact number of mistakes in that sample|The size of the sample|The sample accuracy
 How could a model reach 95% accuracy but miss every rare defect?|95% of products are fine and it always predicts fine|Every product is defective and it predicts them all as fine|It catches every defect|The test contains only defects
-Two classifiers must run on a basic phone. What matters alongside correctness?|Memory use and speed on the phone|Number of letters in the name|The developer’s favorite color|How many slides describe it
+Two photo classifiers use different training backgrounds. What makes their validation scores comparable?|Use the same photos and scoring rule|Test each on its own training photos|Give one model easier examples|Count only each model’s best class
 A student labels a guitar photo as a violin. How can that affect training?|It teaches a misleading connection|It automatically creates a new test set|It guarantees higher accuracy|It removes the photo from training
 A team improves a model by adding examples of missed cases. How should it confirm progress?|Compare on separate representative cases|Report only the new training score|Test one added example repeatedly|Assume more data always works
 What should a team prepare in case a new release performs worse?|A way to restore the previous working version|A rule to ignore all failures|A larger launch poster|An automatic deletion of all earlier versions`,
@@ -188,7 +188,7 @@ Why might saving a useful response reduce resource use?|It avoids repeating the 
 What should be removed from a public example of student work?|Private contact details|The general topic|Anonymous headings|The assignment instructions
 Which clue suggests a clip may be out of context?|An earlier upload describes another event|It has subtitles added along the bottom|It is short|It has a quiet speaker
 Why check assignment rules before using a chatbot?|Allowed assistance varies by assignment|Every teacher bans all software|A chatbot sets the grading policy|All uses are automatically permitted
-What does retraining a worker involve?|Learning skills for changed responsibilities|Hiding job changes until after they happen|Eliminating instruction|Repeating an obsolete task forever
+A worker learns to check AI drafts in the same job. What is that called?|Upskilling|Reskilling for a different job|Full automation|A transfer to a new position
 A club selection tool favors students with afternoon availability. Who might be unfairly excluded?|Students with after-school caregiving duties|Students free every afternoon|Students who prefer afternoon meetings|Students with no time conflicts
 Two groups each have 10 errors. One has 50 cases and the other 200. Which has the higher error rate?|The group with 50 cases|The group with 200 cases|They are equal|The total number of mistakes is unknown
 Why involve users from different backgrounds when testing an app?|They may uncover different failure cases|It guarantees the app will never make a mistake|It removes the need for data|It forces everyone to agree
@@ -207,7 +207,7 @@ A chatbot invents an interview for a report. What should the student do?|Remove 
 A company replaces routine data entry with automation. Which new responsibility might remain?|Investigating unusual entries|Typing every identical record twice|Avoiding all quality checks|Assuming every entry is accurate
 Why consult workers before automating a task?|They understand exceptions in the work|They can guarantee no cost|They all have identical needs|They can replace every evaluation
 A human reviewer clicks approve without reading any evidence. What is missing?|Independent judgment|A faster button|More automatic approvals|A larger screen alone
-A student asks why a recommendation changed. What record would help explain it?|The relevant inputs and model version|The office wall color|An unrelated student’s full record|Only the app’s logo
+An AI placement decision seems wrong. What does the student need to challenge it?|The records used and a reviewer to contact|Only the model’s name|The school’s total enrollment|Other students’ private grades
 Two tools meet the same classroom need. Which comparison helps limit resource use?|Energy per completed task at similar quality|The number of colors used in each menu|Length of each brand name|Number of icons`,
 // Ethics D
 `A tool works for one group but frequently fails another. What should you examine?|Differences in data coverage|Only the overall score|The company’s logo|The release date alone

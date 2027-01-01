@@ -61,6 +61,6 @@ A clip claims school is canceled. What should you do first?|Verify it through of
 What determines whether AI brainstorming is permitted?|The assignment rules and teacher guidance|Whether the tool is free|How quickly it responds|Whether classmates use the same tool
 What should you do when paraphrasing a source?|Explain it in your own words and credit the source|Change a few words and omit credit|Assume AI rewriting removes the need for credit|List the source but copy its sentences without quotation marks
 Why might automating routine tasks affect new workers?|They may lose chances to practice basic skills|Every job disappears on the same day it is automated|Training becomes unnecessary|It guarantees more entry-level tasks
-Which example shows upskilling?|Learning to review AI drafts in your current role|Ignoring new tools|Letting a chatbot make all decisions|Repeating the same task without new training
+Which example shows upskilling in a current job?|A clerk learns to verify AI-read bills|A clerk retrains as a mechanic|A bot sends every invoice on its own|A manager cuts a shift by two hours
 What does meaningful human oversight require?|A reviewer who can check and change an AI decision|Automatic acceptance of every recommendation|Keeping the reason for a decision secret|A reviewer who cannot override the output
 When does AI use electricity?|During training and when generating answers|Only when a user creates an account|Only when a model is first trained|Only while a response is displayed`.split('\n').map(line=>line.split('|'))

@@ -35,7 +35,7 @@ function ethicsRound() {
   ['An AI suggests a reference. What comes next?', 'Find and verify it', 'Trust the title', 'Invent a date', 'Cite it unseen'],
   ['AI practice is allowed. What helps you build skill?', 'Solve practice tasks', 'Copy the key', 'Skip practice', 'Hide AI use'],
 
-  ['What is upskilling?', 'Learning new skills', 'Ending training', 'Skipping reviews', 'Avoiding change'],
+  ['What does upskilling improve?', 'Current job skills', 'A different job', 'Fewer paid hours', 'Full automation'],
   ['Which task can help new workers gain experience?', 'Supervised practice', 'No feedback', 'Automatic approval', 'Skipping training'],
   ['How can workers help evaluate a new AI tool?', 'Report real errors', 'Ignore mistakes', 'Hide failed tests', 'Count buttons'],
   ['If AI saves time on routine tasks, what might change?', 'Job duties', 'Hours in a day', 'Every job vanishes', 'Accuracy is perfect'],
@@ -44,7 +44,7 @@ function ethicsRound() {
   ['How can someone challenge an automated decision?', 'Ask for a review', 'Accept it silently', 'Hide evidence', 'Change the font'],
   ['When does an AI model use electricity?', 'Training and use', 'Only at signup', 'Only when wrong', 'Only at launch'],
   ['Why does a data center’s location matter?', 'Local energy mix', 'Prompt grammar', 'Font choices', 'Answer length'],
-  ['Which choice can reduce unnecessary computing?', 'Use a suitable tool', 'Repeat every task', 'Always use more AI', 'Make unused drafts']
+  ['How can a school compare two caption tools fairly?', 'Use the same clip', 'App name', 'Logo color', 'Launch date']
  ]
  return rows.map(([question,...answers])=>{
   const key=answers[0]
